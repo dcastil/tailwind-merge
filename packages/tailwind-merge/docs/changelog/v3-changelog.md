@@ -1,5 +1,17 @@
 # Changelog for v3 releases
 
+## v3.7.2
+
+### Bug Fixes
+
+- Restore font sizes overriding preceding `leading-*` classes until the next major version by [@dcastil](https://github.com/dcastil) in [#769](https://github.com/dcastil/tailwind-merge/pull/769)
+    - v3.7.1 stopped font sizes without a line-height modifier like `text-lg` from removing preceding `leading-*` classes, which matches Tailwind CSS v4 but changed merge results that projects relied on in a patch release. `twMerge('text-xs leading-none text-sm')` returns `'text-sm'` again, like in v3.7.0.
+    - You can opt into the Tailwind CSS v4 behavior from v3.7.1 with a config override, see [Font sizes and `leading-*` classes](https://github.com/dcastil/tailwind-merge/blob/tailwind-merge@3.7.2/packages/tailwind-merge/docs/configuration.md#font-sizes-and-leading--classes). The next major version will make it the default.
+
+**Full Changelog**: [`tailwind-merge@3.7.1...tailwind-merge@3.7.2`](https://github.com/dcastil/tailwind-merge/compare/tailwind-merge@3.7.1...tailwind-merge@3.7.2)
+
+Thanks to [@manavm1990](https://github.com/manavm1990), [@roboflow](https://github.com/roboflow), [@syntaxfm](https://github.com/syntaxfm), [@getsentry](https://github.com/getsentry), [@codecov](https://github.com/codecov), [@block](https://github.com/block), [@openclaw](https://github.com/openclaw), [@sourcegraph](https://github.com/sourcegraph), [@jbisasky](https://github.com/jbisasky), [@frontendmasters](https://github.com/frontendmasters) and more via [@thnxdev](https://github.com/thnxdev) for sponsoring tailwind-merge! ❤️
+
 ## v3.7.1
 
 ### Bug Fixes
