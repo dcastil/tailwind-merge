@@ -4,7 +4,7 @@ const fs = require('node:fs')
 
 const closesMatcher = /aria-label="This (?:commit|pull request) closes issue #(\d+)\."/g
 const releaseTagMarkerRegex = /<!--\s*release-commenter:\s*tag=([^;\s>]+)(?:;[^>]*)?\s*-->/i
-const releaseTagUrlRegex = /https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/releases\/tag\/([^)\s]+)/i
+const releaseTagUrlRegex = /https:\/\/github\.com\/([^/\s]+)\/([^/\s]+)\/releases\/tag\/([^)\s]+)/gi
 
 const defaultCommentTemplate = 'This was addressed in release {release_link}.'
 
@@ -340,6 +340,7 @@ async function main() {
             targets,
             currentPackageName,
             fallbackPackageName,
+            `${owner}/${repo}`,
             async (issueNumber) =>
                 requestPaginated(token, `/repos/${owner}/${repo}/issues/${issueNumber}/comments`),
         )
@@ -687,6 +688,7 @@ async function hasPackageChanges(token, pathname, packagePaths) {
  * @param {number[]} targetNumbers
  * @param {string} currentPackageName
  * @param {string} fallbackPackageName
+ * @param {string} repository `owner/repo` of the repository whose release links count as release comments
  * @param {(issueNumber: number) => Promise<IssueComment[]>} loadComments
  * @returns {Promise<number[]>}
  */
@@ -694,6 +696,7 @@ async function filterTargetsWithoutReleaseComments(
     targetNumbers,
     currentPackageName,
     fallbackPackageName,
+    repository,
     loadComments,
 ) {
     /** @type {number[]} */
@@ -707,6 +710,7 @@ async function filterTargetsWithoutReleaseComments(
             comments,
             currentPackageName,
             fallbackPackageName,
+            repository,
         )
 
         if (existingReleaseComment) {
@@ -738,11 +742,12 @@ async function filterTargetsWithoutReleaseComments(
  * @param {IssueComment[]} comments
  * @param {string} currentPackageName
  * @param {string} fallbackPackageName
+ * @param {string} repository `owner/repo` of the repository whose release links count as release comments
  * @returns {ReleaseComment | null}
  */
-function findReleaseComment(comments, currentPackageName, fallbackPackageName) {
+function findReleaseComment(comments, currentPackageName, fallbackPackageName, repository) {
     for (const comment of comments) {
-        const existingTag = extractReleaseTagFromComment(comment.body || '')
+        const existingTag = extractReleaseTagFromComment(comment.body || '', repository)
         if (!existingTag) continue
 
         const existingVersion = parseTag(existingTag)
@@ -818,7 +823,7 @@ async function checkGuardViolations(
         const issueComments = comments
 
         for (const comment of issueComments) {
-            const existingTag = extractReleaseTagFromComment(comment.body || '')
+            const existingTag = extractReleaseTagFromComment(comment.body || '', `${owner}/${repo}`)
             if (!existingTag) continue
 
             const existingVersion = parseTag(existingTag)
@@ -1346,17 +1351,24 @@ function decodeTag(rawTag) {
 /**
  * Extracts a previously-commented release tag from marker or release URL.
  *
+ * The URL fallback recognizes release comments posted before the marker existed, which link to the release in this repository. Links to other repositories' releases are ignored: un-prefixed tags count as the fallback package's legacy tags, so a maintainer comment linking to a dependency's release like `v6.0.0` would otherwise look like an earlier release comment and fail the stable-release guard.
+ *
  * @param {string | null | undefined} body
+ * @param {string} repository `owner/repo` of the repository whose release links count
  * @returns {string | null}
  */
-function extractReleaseTagFromComment(body) {
+function extractReleaseTagFromComment(body, repository) {
     if (!body) return null
 
     const markerMatch = body.match(releaseTagMarkerRegex)
     if (markerMatch) return decodeTag(markerMatch[1])
 
-    const urlMatch = body.match(releaseTagUrlRegex)
-    if (urlMatch) return decodeTag(urlMatch[1])
+    for (const [, linkOwner, linkRepo, tag] of body.matchAll(releaseTagUrlRegex)) {
+        // GitHub owner and repository names are case-insensitive.
+        if (`${linkOwner}/${linkRepo}`.toLowerCase() === repository.toLowerCase()) {
+            return decodeTag(tag)
+        }
+    }
 
     return null
 }
