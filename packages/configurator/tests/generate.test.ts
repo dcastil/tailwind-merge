@@ -61,7 +61,6 @@ describe('generate from vanilla Tailwind CSS', () => {
             'text-sm text-lg',
             'text-lg text-red-500',
             'text-red-500 text-lg',
-            'text-base leading-7 text-lg',
             'text-xl text-[2rem]',
             'text-center text-left',
             'font-bold font-sans',
@@ -111,6 +110,17 @@ describe('generate from vanilla Tailwind CSS', () => {
         // The default config's permissive color scale swallows any `bg-*` value, so a typo conflicts away a real class. The generated config knows the theme exactly and leaves unknown classes alone, like any non-Tailwind class.
         expect(defaultTwMerge('bg-doesnotexist bg-red-500')).toBe('bg-red-500')
         expect(generatedTwMerge('bg-doesnotexist bg-red-500')).toBe('bg-doesnotexist bg-red-500')
+    })
+
+    test('intentionally diverges from default twMerge on font sizes after leading', () => {
+        // The default config keeps the `font-size` → `leading` conflict only for compatibility. In Tailwind CSS v4 an earlier `leading-*` keeps applying after a font size without a line-height modifier, and the generated config follows that.
+        expect(defaultTwMerge('text-base leading-7 text-lg')).toBe('text-lg')
+        expect(generatedTwMerge('text-base leading-7 text-lg')).toBe('leading-7 text-lg')
+        expect(generatedTwMerge('leading-7 text-[2rem]')).toBe('leading-7 text-[2rem]')
+
+        // A line-height modifier still overrides `leading-*` in both
+        expect(defaultTwMerge('leading-7 text-lg/8')).toBe('text-lg/8')
+        expect(generatedTwMerge('leading-7 text-lg/8')).toBe('text-lg/8')
     })
 
     test('chooses the expected scale encodings', () => {
