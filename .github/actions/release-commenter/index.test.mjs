@@ -76,6 +76,7 @@ test('filters prerelease targets that already have release comments', async () =
         [669, 670, 671],
         'tailwind-merge',
         'tailwind-merge',
+        'dcastil/tailwind-merge',
         async (issueNumber) => commentsByIssueNumber.get(issueNumber) || [],
     )
 
@@ -94,6 +95,7 @@ test('keeps prerelease targets whose existing release comments belong to another
         [700],
         'tailwind-merge',
         'tailwind-merge',
+        'dcastil/tailwind-merge',
         async () => comments,
     )
 
@@ -111,8 +113,50 @@ test('ignores release-commenter markers when the tag is not semver-compatible', 
             ],
             'tailwind-merge',
             'tailwind-merge',
+            'dcastil/tailwind-merge',
         ),
     ).toBeNull()
+})
+
+test('only counts release links to the current repository as release comments', () => {
+    const findTag = (body) =>
+        findReleaseComment(
+            [
+                {
+                    body,
+                    html_url: 'https://github.com/dcastil/tailwind-merge/pull/741#issuecomment-1',
+                },
+            ],
+            'tailwind-merge',
+            'tailwind-merge',
+            'dcastil/tailwind-merge',
+        )?.tag ?? null
+
+    // A maintainer comment linking to a dependency's release must not look like an earlier tailwind-merge release comment
+    expect(
+        findTag(
+            'See [CodSpeed 6.0.0](https://github.com/CodSpeedHQ/codspeed-node/releases/tag/v6.0.0).',
+        ),
+    ).toBeNull()
+
+    // Release comments posted before the marker existed link to this repository's release, in any letter case
+    expect(
+        findTag(
+            'This was addressed in release [v3.6.0](https://github.com/dcastil/tailwind-merge/releases/tag/v3.6.0).',
+        ),
+    ).toBe('v3.6.0')
+    expect(
+        findTag(
+            'This was addressed in release [v3.6.0](https://github.com/DCastil/Tailwind-Merge/releases/tag/v3.6.0).',
+        ),
+    ).toBe('v3.6.0')
+
+    // A link to this repository's release still counts after a link to another repository's release
+    expect(
+        findTag(
+            'Like [6.0.0](https://github.com/CodSpeedHQ/codspeed-node/releases/tag/v6.0.0), addressed in [v3.6.0](https://github.com/dcastil/tailwind-merge/releases/tag/v3.6.0).',
+        ),
+    ).toBe('v3.6.0')
 })
 
 test('parses namespaced, scoped, legacy, and plain tags with their package names', () => {
@@ -251,6 +295,30 @@ test('stable-release guard ignores existing comments from other packages', async
     expect(violationsForSamePackage).toMatchObject([
         { issueNumber: 701, kind: 'previous-release', existingTag: 'v3.6.0' },
     ])
+})
+
+test('stable-release guard ignores release links to other repositories', async () => {
+    const commentsPage = [
+        {
+            body: '- [CodSpeed for Node.js 6.0.0](https://github.com/CodSpeedHQ/codspeed-node/releases/tag/v6.0.0) lists a breaking change.',
+            html_url: 'https://github.com/dcastil/tailwind-merge/pull/741#issuecomment-1',
+        },
+    ]
+    globalThis.fetch = vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => commentsPage,
+    }))
+
+    const violations = await checkGuardViolations(
+        'token',
+        'dcastil',
+        'tailwind-merge',
+        [741],
+        parseVersion('tailwind-merge@3.7.2'),
+        'tailwind-merge',
+    )
+    expect(violations).toEqual([])
 })
 
 test('keeps every candidate from previous core version for first dev release after version bump', () => {
