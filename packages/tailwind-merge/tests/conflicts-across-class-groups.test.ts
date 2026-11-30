@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { twMerge } from '../src'
+import { extendTailwindMerge, twMerge } from '../src'
 
 test('handles conflicts across class groups correctly', () => {
     expect(twMerge('inset-1 inset-x-1')).toBe('inset-1 inset-x-1')
@@ -78,7 +78,29 @@ test('touch classes do create conflicts correctly', () => {
     expect(twMerge('touch-pan-x touch-pan-y touch-pinch-zoom touch-auto')).toBe('touch-auto')
 })
 
-test('font-size classes only override leading with a line-height modifier', () => {
+test('font-size classes override leading by default', () => {
+    // Tailwind CSS v4 doesn't need this conflict, but it's kept for compatibility until the next major version
+    expect(twMerge('text-xs leading-none text-sm')).toBe('text-sm')
+    expect(twMerge('leading-6 text-lg')).toBe('text-lg')
+    expect(twMerge('leading-none text-base')).toBe('text-base')
+    expect(twMerge('leading-6 text-[1.5rem]')).toBe('text-[1.5rem]')
+    expect(twMerge('leading-6 text-[length:12px]')).toBe('text-[length:12px]')
+    expect(twMerge('leading-6 text-lg/7')).toBe('text-lg/7')
+
+    // leading still overrides the line-height that font sizes set
+    expect(twMerge('text-lg leading-6')).toBe('text-lg leading-6')
+    expect(twMerge('text-lg/7 leading-6')).toBe('text-lg/7 leading-6')
+})
+
+test('font-size classes only override leading with a line-height modifier when opting into the Tailwind CSS v4 behavior', () => {
+    const twMerge = extendTailwindMerge({
+        override: {
+            conflictingClassGroups: {
+                'font-size': [],
+            },
+        },
+    })
+
     // Arbitrary font sizes only set `font-size`, so they don't affect `leading-*`
     expect(twMerge('leading-6 text-[1.5rem]')).toBe('leading-6 text-[1.5rem]')
     expect(twMerge('leading-[1.75rem] text-[1.5rem]')).toBe('leading-[1.75rem] text-[1.5rem]')
@@ -89,6 +111,7 @@ test('font-size classes only override leading with a line-height modifier', () =
     expect(twMerge('leading-6 text-lg')).toBe('leading-6 text-lg')
     expect(twMerge('leading-none text-base')).toBe('leading-none text-base')
     expect(twMerge('text-sm leading-6 text-lg')).toBe('leading-6 text-lg')
+    expect(twMerge('text-xs leading-none text-sm')).toBe('leading-none text-sm')
 
     // A line-height modifier sets `line-height` directly and overrides `leading-*`
     expect(twMerge('leading-6 text-lg/7')).toBe('text-lg/7')

@@ -18,7 +18,7 @@ This repository is a pnpm monorepo hosting `tailwind-merge` — a TypeScript lib
 
 ## Agent Docs Map
 
-- `agents/tailwind-merge-internals.md`: library architecture, file ownership, shared testing/build behavior, and CI/security guardrails.
+- `agents/tailwind-merge-internals.md`: library architecture, file ownership, shared testing/build behavior, CI/security guardrails, and planned breaking changes for the next major version.
 - `agents/configurator.md`: configurator goals, strategy, generation/classification architecture, correctness gates, and development follow-ups.
 - `agents/plugin-core.md`: the shared plugin core — discovery, generation, and session invariants, testing, and its inlined packaging.
 - `agents/vite-plugin.md`: Vite integration goals, runtime resolution, watching/failure contracts, packaging, and test coverage.

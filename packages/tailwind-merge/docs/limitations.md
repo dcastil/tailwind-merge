@@ -113,6 +113,16 @@ twMerge('text-[theme(myCustomScale.value)] text-lg')
 twMerge('text-[length:theme(myCustomScale.value)] text-lg') // → 'text-lg'
 ```
 
+## Font sizes remove preceding `leading-*` classes
+
+By default, font-size classes remove preceding `leading-*` classes, as they did in Tailwind CSS v3. In Tailwind CSS v4, the `leading-*` class still applies unless the font size has a line-height modifier like `text-lg/7`.
+
+```ts
+twMerge('leading-6 text-lg') // → 'text-lg' (Tailwind CSS v4 applies both)
+```
+
+This stays the default until the next major version so that existing merge results don't change. See [Font sizes and `leading-*` classes](./configuration.md#font-sizes-and-leading--classes) to opt into the Tailwind CSS v4 behavior.
+
 ## Arbitrary properties don't merge with standard classes
 
 tailwind-merge does not resolve conflicts between arbitrary properties and their matching Tailwind classes to keep bundle size small.

@@ -167,7 +167,10 @@ export function buildPlan({ snapshot, cacheSize, encoding = 'compact' }: BuildPl
                 { items: encoding.items, comment: describeScale(themeKey, encoding.strategy) },
             ]),
         ),
-        conflictingClassGroups: filterConflictMap(skeleton.conflictingClassGroups, classGroups),
+        conflictingClassGroups: filterConflictMap(
+            withoutCompatibilityConflicts(skeleton.conflictingClassGroups),
+            classGroups,
+        ),
         conflictingClassGroupModifiers: filterConflictMap(
             skeleton.conflictingClassGroupModifiers,
             classGroups,
@@ -379,6 +382,32 @@ const UTILITY_STATIC_CLASSES: Record<string, string[]> = {
     accent: ['accent-auto'],
     leading: ['leading-none'],
     perspective: ['perspective-none'],
+}
+
+/**
+ * Conflicts the default config keeps only so that existing merge results don't change within a major version, although Tailwind CSS v4 doesn't apply them. The configurator generates configs from the project's actual CSS and has no such compatibility to keep, so it leaves them out.
+ *
+ * `font-size` → `leading`: a font size without a line-height modifier doesn't override an earlier `leading-*` class, because theme font sizes set `line-height: var(--tw-leading, …)` and arbitrary ones set no line-height at all. The modifier conflict in `conflictingClassGroupModifiers` still lets `text-lg/7` override `leading-*`.
+ */
+const COMPATIBILITY_CONFLICTS: Record<string, string[]> = {
+    'font-size': ['leading'],
+}
+
+/**
+ * Returns the conflict map without the entries in `COMPATIBILITY_CONFLICTS`, leaving the skeleton's map untouched.
+ */
+function withoutCompatibilityConflicts(
+    conflictMap: Partial<Record<string, readonly string[]>>,
+): Partial<Record<string, readonly string[]>> {
+    return Object.fromEntries(
+        Object.entries(conflictMap).map(([classGroupId, conflicts]) => {
+            const dropped = COMPATIBILITY_CONFLICTS[classGroupId]
+            return [
+                classGroupId,
+                dropped ? conflicts?.filter((conflictId) => !dropped.includes(conflictId)) : conflicts,
+            ]
+        }),
+    )
 }
 
 /**
