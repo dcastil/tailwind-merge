@@ -1726,7 +1726,7 @@ export const getDefaultConfig = () => {
             'mask-image-radial-size': [
                 { 'mask-radial': [{ closest: ['side', 'corner'], farthest: ['side', 'corner'] }] },
             ],
-            'mask-image-radial-pos': [{ 'mask-radial-at': scalePosition() }],
+            'mask-image-radial-pos': [{ 'mask-radial-at': scalePositionWithArbitrary() }],
             'mask-image-conic-pos': [{ 'mask-conic': [isNumber] }],
             'mask-image-conic-from-pos': [{ 'mask-conic-from': scaleMaskImagePosition() }],
             'mask-image-conic-to-pos': [{ 'mask-conic-to': scaleMaskImagePosition() }],

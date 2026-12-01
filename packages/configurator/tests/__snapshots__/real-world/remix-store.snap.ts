@@ -1956,6 +1956,8 @@ export const getConfig = () => {
                         'right-bottom',
                         'bottom-left',
                         'left-bottom',
+                        isArbitraryVariable,
+                        isArbitraryValue,
                     ],
                 },
             ],
