@@ -1963,6 +1963,7 @@ export const getConfig = () => {
                 },
             ],
             'transform-style': [{ transform: ['3d', 'flat'] }],
+            'transform-box': [{ transform: ['content', 'border', 'fill', 'stroke', 'view'] }],
             translate: [
                 {
                     translate: [isFraction, 'full', isArbitraryVariable, isArbitraryValue, ...scaleSpacing],

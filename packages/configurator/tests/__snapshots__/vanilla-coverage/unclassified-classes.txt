@@ -1,2 +1,1 @@
-transform: transform-border transform-content transform-fill transform-stroke transform-view
 translate: translate-3d

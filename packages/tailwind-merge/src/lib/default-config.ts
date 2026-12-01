@@ -2145,6 +2145,11 @@ export const getDefaultConfig = () => {
              */
             'transform-style': [{ transform: ['3d', 'flat'] }],
             /**
+             * Transform Box
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+             */
+            'transform-box': [{ transform: ['content', 'border', 'fill', 'stroke', 'view'] }],
+            /**
              * Translate
              * @see https://tailwindcss.com/docs/translate
              */

@@ -37,6 +37,14 @@ When docs for a just-released Tailwind version are not deployed yet, use the `ta
 - Does it only change generated CSS for an existing class without changing class syntax or conflicts? It may not require a tailwind-merge change.
 - Does it remove or rename classes? Check whether keeping old classes would create incorrect merges for the supported Tailwind range.
 
+## Which utilities the default config supports
+
+The default config supports every utility that ships in a stable Tailwind CSS release, including ones that exist in Tailwind's source but have no page on the docs site. Before December 2026 the rule was to follow the docs only, and undocumented utilities were declined. That was loosened after looking at the `contain-*` and `transform-*` box utilities (`transform-content`, `transform-border`, …): they were added for v4 in early 2024 (tailwindlabs/tailwindcss#12993 and #13248), shipped in 4.0.0, stayed unchanged since, and simply never got docs. Changing them would be a breaking change for Tailwind users too, so supporting them carries little risk, while leaving them out produces wrong merges for anyone who finds them through editor autocomplete.
+
+- Don't add utilities that only exist in an unreleased or prerelease Tailwind version.
+- For an undocumented utility, point the `@see` comment at the Tailwind PR that added it and place the group next to its closest documented relative.
+- The configurator's vanilla coverage snapshot (`packages/configurator/tests/__snapshots__/vanilla-coverage/unclassified-classes.txt`) lists every class Tailwind suggests that the default config doesn't classify, so it is the list of remaining gaps.
+
 ## Default config ordering and links
 
 Keep `src/lib/default-config.ts` ordered according to the Tailwind CSS docs sidebar, not alphabetically and not by implementation convenience.
