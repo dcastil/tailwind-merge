@@ -80,7 +80,6 @@ test.each([
     await writeFile(path.join(root, 'main.ts'), importsRuntime
         ? `import { twMerge } from '${RUNTIME_SPECIFIER}';\ndocument.body.className = twMerge('text-huge text-sm')\n`
         : 'document.body.textContent = "No runtime import"\n')
-    let watched: string[] = []
     let code = ''
     const watcher = await build({
         root,
@@ -90,9 +89,6 @@ test.each([
             tailwindMerge({ css: 'app.css', prune }),
             {
                 name: 'observe-watch-build',
-                buildEnd() {
-                    watched = this.getWatchFiles()
-                },
                 generateBundle(_, bundle) {
                     code = Object.values(bundle)
                         .filter((chunk) => chunk.type === 'chunk')
@@ -102,19 +98,18 @@ test.each([
             },
         ],
         resolve: { alias: libraryAliases },
-        build: { write: false, minify: false, watch: { chokidar: { usePolling: true } } },
+        build: { write: false, minify: false, watch: { watcher: { usePolling: true } } },
     }) as Rollup.RollupWatcher
     try {
         const firstBuild = nextWatchBuild(watcher)
         await expect(firstBuild).rejects.toThrow(dependency)
-        await expect(firstBuild).rejects.toMatchObject({ watchFiles: expect.arrayContaining([themePath]) })
-        expect(watched).toContain(themePath)
+        // Vite 8 (Rolldown) exposes the watched files neither on the build error nor in the plugin context, so the change event below is what proves the missing dependency is watched: the watcher only reports changes to files the plugin registered.
         let observed = false
         watcher.on('change', (file) => {
             observed ||= file === themePath
         })
         const recovered = nextWatchBuild(watcher)
-        // Rollup's END precedes polling initialization and it exposes no ready event. Recreate only the missing dependency until its parent watcher observes creation, then let that cycle finish without touching the CSS or relying on another plugin's watches.
+        // The bundler's END precedes polling initialization and it exposes no ready event. Recreate only the missing dependency until its parent watcher observes creation, then let that cycle finish without touching the CSS or relying on another plugin's watches.
         await vi.waitFor(async () => {
             if (!observed) {
                 await rm(themePath, { force: true })

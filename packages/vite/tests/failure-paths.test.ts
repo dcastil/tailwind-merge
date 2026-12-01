@@ -49,8 +49,8 @@ test('a watch rebuild fails on generation errors and recovers after the CSS is f
         logLevel: 'silent',
         plugins: [tailwindMerge({ prune: false })],
         resolve: { alias: libraryAliases },
-        // A failed generation can finish before Chokidar's native-event throttle expires, swallowing an immediate repair on Linux. Polling keeps these deliberately back-to-back edits observable without sleeps or longer test timeouts.
-        build: { write: false, watch: { chokidar: { usePolling: true } } },
+        // A failed generation can finish before the file watcher's native-event throttle expires, swallowing an immediate repair on Linux. Polling keeps these deliberately back-to-back edits observable without sleeps or longer test timeouts.
+        build: { write: false, watch: { watcher: { usePolling: true } } },
     }) as Rollup.RollupWatcher
 
     try {
