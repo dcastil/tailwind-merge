@@ -160,3 +160,28 @@ test('mask radial shapes use the class names Tailwind generates', () => {
     )
     expect(twMerge('mask-circle mask-none mask-add')).toBe('mask-circle mask-none mask-add')
 })
+
+test.each([
+    [
+        'mask-linear-50 mask-linear-[70deg,transparent_10%,black,transparent_80%]',
+        'mask-linear-[70deg,transparent_10%,black,transparent_80%]',
+    ],
+    ['mask-linear-[70deg] mask-linear-50', 'mask-linear-50'],
+    ['mask-linear-(--my-mask) mask-linear-50', 'mask-linear-50'],
+    ['-mask-linear-45 mask-linear-(--my-mask)', 'mask-linear-(--my-mask)'],
+    [
+        'mask-conic-50 mask-conic-[from_45deg,black,transparent]',
+        'mask-conic-[from_45deg,black,transparent]',
+    ],
+    ['mask-conic-(--my-mask) mask-conic-50', 'mask-conic-50'],
+    [
+        'mask-linear-[70deg,transparent_10%,black,transparent_80%] mask-conic-50',
+        'mask-linear-[70deg,transparent_10%,black,transparent_80%] mask-conic-50',
+    ],
+    [
+        'mask-linear-from-20% mask-linear-(--my-mask) mask-linear-to-80%',
+        'mask-linear-from-20% mask-linear-(--my-mask) mask-linear-to-80%',
+    ],
+])('merges values within a mask gradient family: %s', (classes, expected) => {
+    expect(twMerge(classes)).toBe(expected)
+})

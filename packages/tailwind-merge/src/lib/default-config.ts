@@ -1688,7 +1688,9 @@ export const getDefaultConfig = () => {
              * Mask Image
              * @see https://tailwindcss.com/docs/mask-image
              */
-            'mask-image-linear-pos': [{ 'mask-linear': [isNumber] }],
+            'mask-image-linear-pos': [
+                { 'mask-linear': [isNumber, isArbitraryVariable, isArbitraryValue] },
+            ],
             'mask-image-linear-from-pos': [{ 'mask-linear-from': scaleMaskImagePosition() }],
             'mask-image-linear-to-pos': [{ 'mask-linear-to': scaleMaskImagePosition() }],
             'mask-image-linear-from-color': [{ 'mask-linear-from': scaleColor() }],
@@ -1727,7 +1729,9 @@ export const getDefaultConfig = () => {
                 { 'mask-radial': [{ closest: ['side', 'corner'], farthest: ['side', 'corner'] }] },
             ],
             'mask-image-radial-pos': [{ 'mask-radial-at': scalePosition() }],
-            'mask-image-conic-pos': [{ 'mask-conic': [isNumber] }],
+            'mask-image-conic-pos': [
+                { 'mask-conic': [isNumber, isArbitraryVariable, isArbitraryValue] },
+            ],
             'mask-image-conic-from-pos': [{ 'mask-conic-from': scaleMaskImagePosition() }],
             'mask-image-conic-to-pos': [{ 'mask-conic-to': scaleMaskImagePosition() }],
             'mask-image-conic-from-color': [{ 'mask-conic-from': scaleColor() }],
