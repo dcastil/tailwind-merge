@@ -401,6 +401,33 @@ export const getDefaultConfig = () => {
              */
             isolation: ['isolate', 'isolation-auto'],
             /**
+             * Contain
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            contain: [
+                { contain: ['none', 'content', 'strict', isArbitraryVariable, isArbitraryValue] },
+            ],
+            /**
+             * Contain Size
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-size': [{ contain: ['size', 'inline-size'] }],
+            /**
+             * Contain Layout
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-layout': ['contain-layout'],
+            /**
+             * Contain Paint
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-paint': ['contain-paint'],
+            /**
+             * Contain Style
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-style': ['contain-style'],
+            /**
              * Object Fit
              * @see https://tailwindcss.com/docs/object-fit
              */
@@ -2638,6 +2665,11 @@ export const getDefaultConfig = () => {
             ],
             'scroll-px': ['scroll-ps', 'scroll-pe', 'scroll-pr', 'scroll-pl'],
             'scroll-py': ['scroll-pbs', 'scroll-pbe', 'scroll-pt', 'scroll-pb'],
+            contain: ['contain-size', 'contain-layout', 'contain-paint', 'contain-style'],
+            'contain-size': ['contain'],
+            'contain-layout': ['contain'],
+            'contain-paint': ['contain'],
+            'contain-style': ['contain'],
             touch: ['touch-x', 'touch-y', 'touch-pz'],
             'touch-x': ['touch'],
             'touch-y': ['touch'],
