@@ -605,6 +605,7 @@ export type DefaultClassGroupIds =
     | 'transform'
     | 'transition-behavior'
     | 'transition'
+    | 'translate-3d'
     | 'translate-none'
     | 'translate-x'
     | 'translate-y'
