@@ -162,6 +162,15 @@ test('mask radial shapes use the class names Tailwind generates', () => {
 })
 
 test.each([
+    ['mask-radial-at-bottom-left mask-radial-at-[35%_35%]', 'mask-radial-at-[35%_35%]'],
+    ['mask-radial-at-[35%_35%] mask-radial-at-center', 'mask-radial-at-center'],
+    ['mask-radial-at-center mask-radial-at-(--mask-position)', 'mask-radial-at-(--mask-position)'],
+    ['mask-center mask-radial-at-[35%_35%]', 'mask-center mask-radial-at-[35%_35%]'],
+])('merges radial mask center utilities: %s', (classes, expected) => {
+    expect(twMerge(classes)).toBe(expected)
+})
+
+test.each([
     [
         'mask-linear-50 mask-linear-[70deg,transparent_10%,black,transparent_80%]',
         'mask-linear-[70deg,transparent_10%,black,transparent_80%]',

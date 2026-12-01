@@ -147,13 +147,22 @@ Check whether private active sponsors exist:
 gh api graphql -f query='query($login:String!){ user(login:$login){ public: sponsorshipsAsMaintainer(first:100, activeOnly:true, includePrivate:false){ totalCount } all: sponsorshipsAsMaintainer(first:100, activeOnly:true, includePrivate:true){ totalCount } } }' -F login=dcastil
 ```
 
+## Unreleased changelog section
+
+Changelog entries are written when a change lands, not at release time. Each changelog that is in use keeps an `## Unreleased` section at the top, above the latest released version, collecting entries for everything merged since that release.
+
+- Add or update the entry in the same session that merges a PR, approves it, or pushes changes to it, while the review context is fresh: what users will notice, behavior changes that need a mention (for example a merge result that changes), and caveats for custom configs. When pushing fixes to a PR branch anyway, the entry can go into that branch; otherwise commit it to `main` right after the merge.
+- Don't ask contributors to write entries in their PRs: every PR would edit the same lines at the top of the changelog and conflict with the next merge, and the entries need to match the existing style anyway.
+- Use the format of released entries (category headings, `by [@author](…) in [#123](…)`, indented sub-bullets for details). Leave out the Full Changelog line and the sponsor sentence; both are added at release time.
+- Links to docs that will be pinned to a tag use the upcoming release tag (for example `blob/tailwind-merge@3.7.3/packages/tailwind-merge/docs/...`). They don't resolve until the release, and `scripts/update-pinned-links.mjs` never rewrites them because it skips changelog directories, so pick the version the release will actually get and correct it at release time if the bump type changes.
+- Changes that affect no published package (CI, repo tooling, tests only) get no entry. Plugins get their own `Unreleased` section once they have a changelog.
+
 ## Changelog authoring rules
 
 1. Update the matching major-version changelog file:
     - v3 releases: `packages/tailwind-merge/docs/changelog/v3-changelog.md`
     - v2 releases: `packages/tailwind-merge/docs/changelog/v2-changelog.md`
-2. Add new version section at the top:
-    - `## vX.Y.Z`
+2. Rename the `## Unreleased` section to the new version (`## vX.Y.Z`), or add a new version section at the top if there is none. Cross-check it against the release draft so no merged PR is missing, and leave no `Unreleased` section behind; the next entry after the release starts a new one.
 3. Keep category headings from draft release:
     - `### Bug Fixes`, `### New Features`, `### Documentation`, `### Other`, etc.
 4. Keep full compare link in docs style, using the real tag names:

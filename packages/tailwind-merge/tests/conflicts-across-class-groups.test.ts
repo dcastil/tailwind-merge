@@ -128,6 +128,19 @@ test('line-clamp classes do create conflicts correctly', () => {
     expect(twMerge('line-clamp-1 overflow-auto inline')).toBe('line-clamp-1 overflow-auto inline')
 })
 
+test('truncate overrides the properties it sets', () => {
+    expect(twMerge('text-clip truncate')).toBe('truncate')
+    expect(twMerge('text-ellipsis truncate')).toBe('truncate')
+    expect(twMerge('md:text-clip md:truncate')).toBe('md:truncate')
+    expect(twMerge('overflow-visible overflow-x-auto overflow-y-scroll truncate')).toBe('truncate')
+    expect(twMerge('whitespace-normal truncate')).toBe('truncate')
+    expect(twMerge('truncate text-clip')).toBe('truncate text-clip')
+    expect(twMerge('truncate text-ellipsis')).toBe('truncate text-ellipsis')
+    expect(twMerge('truncate overflow-visible')).toBe('truncate overflow-visible')
+    expect(twMerge('truncate whitespace-normal')).toBe('truncate whitespace-normal')
+    expect(twMerge('whitespace-normal md:truncate')).toBe('whitespace-normal md:truncate')
+})
+
 test('sr utilities override the properties they reset', () => {
     // Tailwind emits `relative` after `sr-only`, so both classes leave the element in flow.
     expect(twMerge('relative sr-only')).toBe('sr-only')
@@ -172,4 +185,49 @@ test('sr utilities override the properties they reset', () => {
         'min-inline-full max-block-screen sr-only',
     )
     expect(twMerge('min-w-full sr-only md:not-sr-only')).toBe('min-w-full sr-only md:not-sr-only')
+})
+
+test('translate-none conflicts with the translate classes in both directions', () => {
+    expect(twMerge('translate-x-4 translate-none')).toBe('translate-none')
+    expect(twMerge('translate-4 translate-y-2 translate-z-1 translate-none')).toBe('translate-none')
+
+    // `translate-none` comes after the axis classes in Tailwind's stylesheet, so it would win in the browser if both were kept.
+    expect(twMerge('translate-none translate-4')).toBe('translate-4')
+    expect(twMerge('translate-none translate-x-4')).toBe('translate-x-4')
+    expect(twMerge('translate-none translate-y-4')).toBe('translate-y-4')
+    expect(twMerge('translate-none translate-z-4')).toBe('translate-z-4')
+    expect(twMerge('translate-none -translate-x-1/2')).toBe('-translate-x-1/2')
+    expect(twMerge('translate-none translate-x-[10px]')).toBe('translate-x-[10px]')
+    expect(twMerge('translate-none translate-y-(--offset)')).toBe('translate-y-(--offset)')
+    expect(twMerge('translate-none translate-x-4 translate-y-2')).toBe(
+        'translate-x-4 translate-y-2',
+    )
+    expect(twMerge('hover:translate-none hover:translate-x-4')).toBe('hover:translate-x-4')
+
+    // The axis classes still combine with each other, and other variants are left alone.
+    expect(twMerge('translate-x-4 translate-y-2 translate-z-1')).toBe(
+        'translate-x-4 translate-y-2 translate-z-1',
+    )
+    expect(twMerge('translate-none hover:translate-x-4')).toBe('translate-none hover:translate-x-4')
+})
+
+test('contain classes do create conflicts correctly', () => {
+    expect(twMerge('contain-none contain-strict')).toBe('contain-strict')
+    expect(twMerge('contain-content contain-[size_layout]')).toBe('contain-[size_layout]')
+    expect(twMerge('contain-strict contain-(--my-contain)')).toBe('contain-(--my-contain)')
+    expect(twMerge('contain-size contain-inline-size')).toBe('contain-inline-size')
+    expect(twMerge('contain-none contain-layout')).toBe('contain-layout')
+    expect(twMerge('contain-layout contain-none')).toBe('contain-none')
+    expect(twMerge('contain-size contain-layout contain-paint contain-style')).toBe(
+        'contain-size contain-layout contain-paint contain-style',
+    )
+    expect(twMerge('contain-strict contain-size contain-layout contain-paint contain-style')).toBe(
+        'contain-size contain-layout contain-paint contain-style',
+    )
+    expect(twMerge('contain-size contain-layout contain-paint contain-style contain-content')).toBe(
+        'contain-content',
+    )
+    expect(twMerge('contain-layout object-contain bg-contain')).toBe(
+        'contain-layout object-contain bg-contain',
+    )
 })
