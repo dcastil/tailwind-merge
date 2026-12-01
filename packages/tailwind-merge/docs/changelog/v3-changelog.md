@@ -1,6 +1,6 @@
 # Changelog for v3 releases
 
-## Unreleased
+## v3.7.3
 
 ### Bug Fixes
 
@@ -18,6 +18,10 @@
     - `truncate` sets `overflow`, `text-overflow` and `white-space` at once, so a later `truncate` now removes earlier classes for those properties: `twMerge('overflow-visible truncate')` returns `'truncate'`.
     - `twMerge('truncate text-clip')` now keeps both classes instead of returning `'text-clip'`, because `text-clip` only replaces the ellipsis and the text still gets truncated.
     - `truncate` moved from the `text-overflow` class group into its own `truncate` class group. Custom configs that referenced the `text-overflow` group to reach `truncate` need to reference the `truncate` group as well.
+
+**Full Changelog**: [`tailwind-merge@3.7.2...tailwind-merge@3.7.3`](https://github.com/dcastil/tailwind-merge/compare/tailwind-merge@3.7.2...tailwind-merge@3.7.3)
+
+Thanks to [@manavm1990](https://github.com/manavm1990), [@roboflow](https://github.com/roboflow), [@syntaxfm](https://github.com/syntaxfm), [@getsentry](https://github.com/getsentry), [@codecov](https://github.com/codecov), [@block](https://github.com/block), [@openclaw](https://github.com/openclaw), [@sourcegraph](https://github.com/sourcegraph), [@jbisasky](https://github.com/jbisasky), [@frontendmasters](https://github.com/frontendmasters) and more via [@thnxdev](https://github.com/thnxdev) for sponsoring tailwind-merge! ❤️
 
 ## v3.7.2
 
