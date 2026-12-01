@@ -1122,7 +1122,7 @@ export const getConfig = () => {
                 'mask-no-clip',
             ],
             'mask-composite': [{ mask: ['add', 'subtract', 'intersect', 'exclude'] }],
-            'mask-image-linear-pos': [{ 'mask-linear': [isNumber] }],
+            'mask-image-linear-pos': [{ 'mask-linear': [isNumber, isArbitraryVariable, isArbitraryValue] }],
             'mask-image-linear-from-pos': [
                 {
                     'mask-linear-from': [isNumber, isPercent, isArbitraryVariableMaskPosition, isArbitraryMaskPosition],
@@ -1243,7 +1243,7 @@ export const getConfig = () => {
                     ],
                 },
             ],
-            'mask-image-conic-pos': [{ 'mask-conic': [isNumber] }],
+            'mask-image-conic-pos': [{ 'mask-conic': [isNumber, isArbitraryVariable, isArbitraryValue] }],
             'mask-image-conic-from-pos': [
                 {
                     'mask-conic-from': [isNumber, isPercent, isArbitraryVariableMaskPosition, isArbitraryMaskPosition],
