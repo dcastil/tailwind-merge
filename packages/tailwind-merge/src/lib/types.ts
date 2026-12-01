@@ -594,6 +594,7 @@ export type DefaultClassGroupIds =
     | 'touch-y'
     | 'touch'
     | 'tracking'
+    | 'transform-box'
     | 'transform-origin'
     | 'transform-style'
     | 'transform'
