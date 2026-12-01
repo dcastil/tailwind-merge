@@ -1,20 +1,28 @@
 import vitestPlugin from '@vitest/eslint-plugin'
-import importPlugin from 'eslint-plugin-import'
+import { createNodeResolver, importX } from 'eslint-plugin-import-x'
 import typescriptPlugin from 'typescript-eslint'
 
 /**
- * Shared ESLint config chunk for every workspace package and the repo root. Each eslint.config.mjs spreads this array and appends its own ignores and package-specific overrides, so packages lint independently (`pnpm --recursive lint`) while rules and plugin registrations stay identical everywhere. Named export on purpose: a default export here would trip the import/no-default-export rule this config itself enables, since the file name doesn't match the config-file override pattern.
+ * Shared ESLint config chunk for every workspace package and the repo root. Each eslint.config.mjs spreads this array and appends its own ignores and package-specific overrides, so packages lint independently (`pnpm --recursive lint`) while rules and plugin registrations stay identical everywhere. Named export on purpose: a default export here would trip the import-x/no-default-export rule this config itself enables, since the file name doesn't match the config-file override pattern.
  */
 export const baseConfig = typescriptPlugin.config(
     {
         files: ['**/*.?(m|c)@(t|j)s'],
     },
     typescriptPlugin.configs.base,
-    importPlugin.configs.typescript,
     vitestPlugin.configs.recommended,
     {
         plugins: {
-            import: importPlugin,
+            'import-x': importX,
+        },
+        settings: {
+            // The plugin's TypeScript preset expects `eslint-import-resolver-typescript`. Its built-in Node resolver also finds the `.ts` files behind our extensionless imports, which is all the import rules below need.
+            'import-x/resolver-next': [
+                createNodeResolver({
+                    extensions: ['.ts', '.mts', '.cts', '.js', '.mjs', '.cjs', '.json'],
+                }),
+            ],
+            'import-x/parsers': { '@typescript-eslint/parser': ['.ts', '.mts', '.cts'] },
         },
 
         rules: {
@@ -50,12 +58,12 @@ export const baseConfig = typescriptPlugin.config(
             'dot-location': ['warn', 'property'],
             eqeqeq: ['warn', 'smart'],
             'getter-return': 'warn',
-            'import/first': 'error',
-            'import/no-default-export': 'warn',
-            'import/no-named-as-default': 'warn',
-            'import/no-named-as-default-member': 'warn',
-            'import/no-duplicates': 'warn',
-            'import/order': [
+            'import-x/first': 'error',
+            'import-x/no-default-export': 'warn',
+            'import-x/no-named-as-default': 'warn',
+            'import-x/no-named-as-default-member': 'warn',
+            'import-x/no-duplicates': 'warn',
+            'import-x/order': [
                 'warn',
                 {
                     groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
@@ -170,7 +178,7 @@ export const baseConfig = typescriptPlugin.config(
         // Config files (vitest, rollup, eslint, …) conventionally use default exports, at any directory depth.
         files: ['**/*.config.?(m|c)@(t|j)s'],
         rules: {
-            'import/no-default-export': 'off',
+            'import-x/no-default-export': 'off',
         },
     },
 )

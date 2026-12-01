@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+
 import { type TailwindMergeOptions, withTailwindMerge } from '@tailwind-merge/next'
 import {
     type ClassNameValue,
