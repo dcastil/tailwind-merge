@@ -87,7 +87,7 @@ The hot paths are `src/lib/merge-classlist.ts` and `src/lib/class-group-utils.ts
 - `tests/tailwind-css-versions.test.ts` is the compatibility anchor for Tailwind feature coverage by version.
 - `tests/docs-examples.test.ts` enforces that documented `twMerge(...) // -> ...` examples stay correct. Its extraction regex supports a limited set of characters (for example, `/` in arguments is excluded); verify new examples are collected and update the assertion count when adding supported examples.
 - `tests/public-api.test.ts` guards runtime exports and broad type usage.
-- `tests/tw-merge.benchmark.ts` is for performance benchmarking (`pnpm bench`), not correctness gating in CI.
+- `tests/tw-merge.benchmark.ts` is for performance benchmarking (`pnpm bench`), not correctness gating in CI. Since Vitest 5, each benchmark is a `test()` that runs `bench(...).run()` from the test context; the top-level `bench()` export is gone. Vitest 5 also warns that the benchmarks access module export getters too often: the benchmarks import from `src/`, so every internal import goes through the module runner's getters. That overhead existed before and is part of every measurement, so results stay comparable over time; benchmarking the built `dist/` instead would remove it but change all baselines. When Vitest detects that it runs inside an AI coding agent, it switches to a minimal reporter that hides benchmark tables and console output; pass `--reporter=verbose` to see them.
 
 Run a single test file or test by name with Vitest's filter syntax: `pnpm --filter tailwind-merge test:watch tests/modifiers.test.ts` or `pnpm --filter tailwind-merge test:watch -t "test name pattern"`.
 

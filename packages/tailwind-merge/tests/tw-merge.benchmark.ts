@@ -1,4 +1,4 @@
-import { afterAll, bench, describe } from 'vitest'
+import { afterAll, describe, test } from 'vitest'
 
 import { extendTailwindMerge } from '../src'
 
@@ -94,57 +94,57 @@ afterAll(() => {
     console.log(lines.join('\n'))
 })
 
-function benchWithMemory(
-    name: string,
-    fn: () => void,
-    options?: { iterations?: number; time?: number },
-) {
+/**
+ * Registers a test that benchmarks `fn` and records its memory usage for the summary printed after all benchmarks.
+ *
+ * Vitest 5 creates benchmarks through the `bench` fixture of a test instead of a top-level `bench()`, so each benchmark gets its own test with the same name.
+ */
+function benchWithMemory(name: string, fn: () => void) {
     let iterationBefore: MemoryStats | null = null
     let peakMemoryDelta = 0
 
-    bench(
-        // eslint-disable-next-line vitest/valid-title -- This is a valid title.
-        name,
-        () => {
-            const beforeExecution = getMemoryUsage()
-            fn()
-            const afterExecution = getMemoryUsage()
+    // eslint-disable-next-line vitest/valid-title, vitest/expect-expect -- The title is a string variable, and a benchmark has nothing to assert.
+    test(name, async ({ bench }) => {
+        await bench(
+            name,
+            {
+                // Runs once before the warmup and once before the measured iterations, like the `setup` hook of earlier Vitest versions.
+                beforeAll: async () => {
+                    // Memory measurement strategy: Force GC twice to establish a clean baseline. The first GC collects garbage from previous benchmark runs, and the second ensures we're at a stable, minimal memory state before taking the baseline measurement. This prevents interference from lingering allocations between benchmarks.
+                    await forceGarbageCollection()
+                    await forceGarbageCollection()
 
-            const data = memoryData.get(name)
-            if (data && iterationBefore) {
-                const executionDelta = afterExecution.heapUsed - beforeExecution.heapUsed
-                if (executionDelta > peakMemoryDelta) {
-                    peakMemoryDelta = executionDelta
-                    data.after = {
-                        ...afterExecution,
-                        heapUsed: iterationBefore.heapUsed + peakMemoryDelta,
+                    const currentMemory = getMemoryUsage()
+
+                    if (!memoryData.has(name)) {
+                        iterationBefore = currentMemory
+                        memoryData.set(name, {
+                            before: iterationBefore,
+                            after: iterationBefore,
+                        })
+                    }
+                },
+                afterAll: forceGarbageCollection,
+            },
+            () => {
+                const beforeExecution = getMemoryUsage()
+                fn()
+                const afterExecution = getMemoryUsage()
+
+                const data = memoryData.get(name)
+                if (data && iterationBefore) {
+                    const executionDelta = afterExecution.heapUsed - beforeExecution.heapUsed
+                    if (executionDelta > peakMemoryDelta) {
+                        peakMemoryDelta = executionDelta
+                        data.after = {
+                            ...afterExecution,
+                            heapUsed: iterationBefore.heapUsed + peakMemoryDelta,
+                        }
                     }
                 }
-            }
-        },
-        {
-            ...options,
-            setup: async () => {
-                // Memory measurement strategy: Force GC twice to establish a clean baseline.
-                // First GC collects garbage from previous benchmark runs. Second GC ensures
-                // we're at a stable, minimal memory state before taking our baseline measurement.
-                // This prevents interference from lingering allocations between benchmarks.
-                await forceGarbageCollection()
-                await forceGarbageCollection()
-
-                const currentMemory = getMemoryUsage()
-
-                if (!memoryData.has(name)) {
-                    iterationBefore = currentMemory
-                    memoryData.set(name, {
-                        before: iterationBefore,
-                        after: iterationBefore,
-                    })
-                }
             },
-            teardown: forceGarbageCollection,
-        },
-    )
+        ).run()
+    })
 }
 
 type TestDataItem = Exclude<(typeof testDataCollection)[number][number], true>[]
