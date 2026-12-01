@@ -2618,6 +2618,9 @@ export const getDefaultConfig = () => {
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': ['translate', 'translate-x', 'translate-y', 'translate-z'],
+            'translate-x': ['translate-none'],
+            'translate-y': ['translate-none'],
+            'translate-z': ['translate-none'],
             'scroll-m': [
                 'scroll-mx',
                 'scroll-my',
