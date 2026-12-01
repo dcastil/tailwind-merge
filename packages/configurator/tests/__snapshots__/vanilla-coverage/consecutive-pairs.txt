@@ -1,4 +1,3 @@
-(unclassified) → (unclassified)  |  contain-strict contain-style  |  kept both, Tailwind: merge
 (unclassified) → translate  |  translate-3d translate-4  |  kept both, Tailwind: merge
 duration → duration  |  duration-1000 duration-initial  |  merged, Tailwind: keep both
 ease → ease  |  ease-in-out ease-initial  |  merged, Tailwind: keep both

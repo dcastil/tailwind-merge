@@ -109,6 +109,11 @@ export const getConfig = () => {
             float: [{ float: ['right', 'left', 'none', 'start', 'end'] }],
             clear: [{ clear: ['left', 'right', 'both', 'none', 'start', 'end'] }],
             isolation: ['isolate', 'isolation-auto'],
+            contain: [{ contain: ['none', 'content', 'strict', isArbitraryVariable, isArbitraryValue] }],
+            'contain-size': [{ contain: ['size', 'inline-size'] }],
+            'contain-layout': ['contain-layout'],
+            'contain-paint': ['contain-paint'],
+            'contain-style': ['contain-style'],
             'object-fit': [{ object: ['contain', 'cover', 'fill', 'none', 'scale-down'] }],
             'object-position': [
                 {
@@ -2483,6 +2488,11 @@ export const getConfig = () => {
             'scroll-p': ['scroll-px', 'scroll-py', 'scroll-ps', 'scroll-pe', 'scroll-pbs', 'scroll-pbe', 'scroll-pt', 'scroll-pr', 'scroll-pb', 'scroll-pl'],
             'scroll-px': ['scroll-ps', 'scroll-pe', 'scroll-pr', 'scroll-pl'],
             'scroll-py': ['scroll-pbs', 'scroll-pbe', 'scroll-pt', 'scroll-pb'],
+            contain: ['contain-size', 'contain-layout', 'contain-paint', 'contain-style'],
+            'contain-size': ['contain'],
+            'contain-layout': ['contain'],
+            'contain-paint': ['contain'],
+            'contain-style': ['contain'],
             touch: ['touch-x', 'touch-y', 'touch-pz'],
             'touch-x': ['touch'],
             'touch-y': ['touch'],

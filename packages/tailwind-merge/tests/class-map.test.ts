@@ -94,6 +94,7 @@ test('class map has correct class groups at first part', () => {
         col: ['col-end', 'col-start', 'col-start-end'],
         collapse: ['visibility'],
         columns: ['columns'],
+        contain: ['contain', 'contain-layout', 'contain-paint', 'contain-size', 'contain-style'],
         container: ['container'],
         content: ['align-content', 'content'],
         contents: ['display'],

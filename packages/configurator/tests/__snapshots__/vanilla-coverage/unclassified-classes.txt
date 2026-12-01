@@ -1,2 +1,1 @@
-contain: contain-content contain-inline-size contain-layout contain-none contain-paint contain-size contain-strict contain-style
 translate: translate-3d
