@@ -1,6 +1,6 @@
 {
     "name": "tailwind-merge",
-    "version": "3.7.2",
+    "version": "3.7.3",
     "description": "Merge Tailwind CSS classes without style conflicts",
     "keywords": [
         "tailwindcss",
