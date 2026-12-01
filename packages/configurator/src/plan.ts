@@ -102,16 +102,11 @@ export function buildPlan({ snapshot, cacheSize, encoding = 'compact' }: BuildPl
         return scaleEncoding
     }
 
-    function planGroup(group: ClassGroup<string>, omittedValidator?: ValidatorName): PlanValue[] {
-        return dedupeValues(
-            group.flatMap((definition) => planDefinition(definition, omittedValidator)),
-        )
+    function planGroup(group: ClassGroup<string>): PlanValue[] {
+        return dedupeValues(group.flatMap(planDefinition))
     }
 
-    function planDefinition(
-        definition: ClassGroup<string>[number],
-        omittedValidator: ValidatorName | undefined,
-    ): PlanValue[] {
+    function planDefinition(definition: ClassGroup<string>[number]): PlanValue[] {
         if (typeof definition === 'string') {
             return [{ kind: 'class', value: definition }]
         }
@@ -133,11 +128,11 @@ export function buildPlan({ snapshot, cacheSize, encoding = 'compact' }: BuildPl
                 // Would mean the default config uses a validator that is not exported publicly — a tailwind-merge change the configurator must be updated for.
                 throw new Error('Unknown validator in default config, cannot emit a reference to it')
             }
-            return name === omittedValidator ? [] : [{ kind: 'validator', name }]
+            return [{ kind: 'validator', name }]
         }
 
         const entries = Object.entries(definition)
-            .map(([key, value]): [string, PlanValue[]] => [key, planGroup(value, omittedValidator)])
+            .map(([key, value]): [string, PlanValue[]] => [key, planGroup(value)])
             .filter(([, items]) => items.length > 0)
 
         return entries.length === 0 ? [] : [{ kind: 'object', entries }]
@@ -146,11 +141,8 @@ export function buildPlan({ snapshot, cacheSize, encoding = 'compact' }: BuildPl
     const classGroups = new Map<string, PlanValue[]>()
     const prunedClassGroups: string[] = []
 
-    const hasSpacingMultiplier = snapshot.scales.get('spacing')?.hasBareValue
     for (const [classGroupId, group] of Object.entries(skeleton.classGroups)) {
-        const spacingDependent = classGroupId === 'auto-cols' || classGroupId === 'auto-rows'
-        const omittedValidator = spacingDependent && !hasSpacingMultiplier ? 'isNumber' : undefined
-        const items = planGroup(group, omittedValidator)
+        const items = planGroup(group)
         if (items.length === 0) {
             prunedClassGroups.push(classGroupId)
         } else {

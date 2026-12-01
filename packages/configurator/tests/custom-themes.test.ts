@@ -112,11 +112,6 @@ describe('theme with disabled spacing multiplier', async () => {
         expect(twMerge('p-px p-sm')).toBe('p-sm')
     })
 
-    test('preserves numeric implicit grid classes with the spacing multiplier disabled', () => {
-        expect(twMerge('auto-cols-max auto-cols-16')).toBe('auto-cols-max auto-cols-16')
-        expect(twMerge('auto-rows-max auto-rows-1.5')).toBe('auto-rows-max auto-rows-1.5')
-    })
-
     test('drops the number validator from the spacing scale', () => {
         expect(plan.report.scaleStrategies['spacing']).toBe('enumerated')
     })
