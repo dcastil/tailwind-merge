@@ -12,6 +12,6 @@
         "@actions/github": "^9.1.1",
         "@octokit/webhooks-types": "^7.6.1",
         "esbuild": "^0.28.2",
-        "rollup": "^4.68.2"
+        "rollup": "^4.68.9"
     }
 }

@@ -15,12 +15,12 @@
         "@vitest/eslint-plugin": "^1.6.28",
         "eslint": "catalog:",
         "eslint-plugin-import": "^2.32.0",
-        "prettier": "^3.9.10",
+        "prettier": "^3.10.1",
         "typescript": "catalog:",
-        "typescript-eslint": "^8.73.0",
+        "typescript-eslint": "^8.74.0",
         "vitest": "catalog:"
     },
-    "packageManager": "pnpm@12.21.0",
+    "packageManager": "pnpm@12.24.0",
     "devEngines": {
         "runtime": {
             "name": "node",

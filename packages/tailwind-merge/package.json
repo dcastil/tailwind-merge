@@ -71,8 +71,8 @@
         "postversion": "if [ -n \"$DANYS_MACHINE\" ]; then git push --follow-tags && open https://github.com/dcastil/tailwind-merge/releases; fi"
     },
     "devDependencies": {
-        "@babel/core": "^8.1.0",
-        "@babel/preset-env": "^8.0.7",
+        "@babel/core": "^8.1.4",
+        "@babel/preset-env": "^8.1.4",
         "@codspeed/vitest-plugin": "^6.1.1",
         "@rollup/plugin-babel": "^7.1.0",
         "@rollup/plugin-node-resolve": "^16.0.3",
@@ -82,7 +82,7 @@
         "babel-plugin-polyfill-regenerator": "^1.0.0",
         "eslint": "catalog:",
         "globby": "^16.2.4",
-        "rollup": "^4.68.2",
+        "rollup": "^4.68.9",
         "rollup-plugin-delete": "^3.0.2",
         "rollup-plugin-dts": "^6.5.1",
         "tslib": "^2.9.1",
