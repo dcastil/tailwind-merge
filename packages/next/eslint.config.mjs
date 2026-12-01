@@ -19,7 +19,7 @@ export default [
         // Bundler loaders are default exports by contract.
         files: ['src/loader.ts'],
         rules: {
-            'import/no-default-export': 'off',
+            'import-x/no-default-export': 'off',
         },
     },
     {

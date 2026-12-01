@@ -9,7 +9,7 @@ export default [
         // Vite plugin factories are conventionally default exports, matching @tailwindcss/vite.
         files: ['src/index.ts'],
         rules: {
-            'import/no-default-export': 'off',
+            'import-x/no-default-export': 'off',
         },
     },
     {
