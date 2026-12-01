@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix `translate-x-*`, `translate-y-*` and `translate-z-*` not removing a preceding `translate-none` by [@Shahryartariq](https://github.com/Shahryartariq) in [#777](https://github.com/dcastil/tailwind-merge/pull/777)
 - Fix `translate-3d` not merging with `translate-none` by [@dcastil](https://github.com/dcastil) in [#778](https://github.com/dcastil/tailwind-merge/pull/778)
 - Fix `contain-*` classes not merging by [@ErickGCA](https://github.com/ErickGCA) in [#773](https://github.com/dcastil/tailwind-merge/pull/773)
     - `contain-size`, `contain-inline-size`, `contain-layout`, `contain-paint` and `contain-style` combine with each other, so `twMerge('contain-size contain-layout')` keeps both, while `contain-none`, `contain-content`, `contain-strict` and arbitrary values replace them.
