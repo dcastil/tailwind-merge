@@ -38,6 +38,14 @@ test('handles quarter-millimeter lengths correctly', () => {
     expect(twMerge('outline-[1Q] outline-red-500')).toBe('outline-[1Q] outline-red-500')
 })
 
+test('merges font-relative lengths independently of colors', () => {
+    expect(twMerge('text-red-500 text-[1ic]')).toBe('text-red-500 text-[1ic]')
+    expect(twMerge('text-[1ric] text-red-500')).toBe('text-[1ric] text-red-500')
+    expect(twMerge('text-lg text-[1rcap]')).toBe('text-[1rcap]')
+    expect(twMerge('border-red-500 border-[.5rch]')).toBe('border-red-500 border-[.5rch]')
+    expect(twMerge('text-red-500 text-[var(--1ic)]')).toBe('text-[var(--1ic)]')
+})
+
 test('handles lengths using the --spacing() function correctly', () => {
     expect(twMerge('border-[--spacing(4)] border-transparent')).toBe(
         'border-[--spacing(4)] border-transparent',
