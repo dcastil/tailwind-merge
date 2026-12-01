@@ -1,5 +1,14 @@
 # Changelog for v3 releases
 
+## Unreleased
+
+### Bug Fixes
+
+- Fix `truncate` not overriding preceding `overflow-*`, `text-ellipsis`, `text-clip` and `whitespace-*` classes by [@dibas-np](https://github.com/dibas-np) in [#765](https://github.com/dcastil/tailwind-merge/pull/765)
+    - `truncate` sets `overflow`, `text-overflow` and `white-space` at once, so a later `truncate` now removes earlier classes for those properties: `twMerge('overflow-visible truncate')` returns `'truncate'`.
+    - `twMerge('truncate text-clip')` now keeps both classes instead of returning `'text-clip'`, because `text-clip` only replaces the ellipsis and the text still gets truncated.
+    - `truncate` moved from the `text-overflow` class group into its own `truncate` class group. Custom configs that referenced the `text-overflow` group to reach `truncate` need to reference the `truncate` group as well.
+
 ## v3.7.2
 
 ### Bug Fixes
