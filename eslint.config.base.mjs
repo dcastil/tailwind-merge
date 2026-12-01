@@ -67,6 +67,8 @@ export const baseConfig = typescriptPlugin.config(
                 'warn',
                 {
                     groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+                    // Workspace packages like `@tailwind-merge/next` resolve to their `dist/` once built and count as internal, but count as external before the build. Pinning them to the external group keeps lint results independent of whether the packages were built.
+                    pathGroups: [{ pattern: '@tailwind-merge/**', group: 'external' }],
                     'newlines-between': 'always',
                 },
             ],
