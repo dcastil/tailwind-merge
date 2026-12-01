@@ -40,7 +40,7 @@ test.each([false, true])(
                 },
             ],
             resolve: { alias: libraryAliases },
-            build: { write: false, minify: false, watch: { chokidar: { usePolling: true } } },
+            build: { write: false, minify: false, watch: { watcher: { usePolling: true } } },
         })) as Rollup.RollupWatcher
         // `code` is captured mid-cycle, before Rollup writes the bundle to dist (watch mode writes regardless of `write: false`), and a write in flight when the watcher closes runs to completion — into a directory the harness is about to remove. So the test settles on the END of a cycle whose bundle contains the class, which Rollup emits only after the write, and keeps the listener's result cleanup that `nextWatchBuild` performs per cycle.
         let built = false

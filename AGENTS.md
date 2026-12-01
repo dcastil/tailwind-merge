@@ -103,6 +103,7 @@ Definition of done for every PR/change:
 1. Code and tests are updated.
 2. Relevant docs are updated in the same change set.
 3. `AGENTS.md` and `agents/*` guidance is reviewed, with useful new context added and stale guidance removed whenever the change affects how agents should work in this repo.
+4. User-facing changes to a released package have an entry in the `## Unreleased` section of that package's changelog, written when the PR is merged or approved rather than at release time (see [Unreleased changelog section](./agents/release-workflow.md#unreleased-changelog-section)).
 
 ## Quick Validation Matrix
 
