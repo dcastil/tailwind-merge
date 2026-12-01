@@ -413,3 +413,13 @@ test('supports Tailwind CSS v4.3 tab-size features', () => {
     expect(twMerge('tab-[3] tab-(--tab-size)')).toBe('tab-(--tab-size)')
     expect(twMerge('tab-4 tabular-nums')).toBe('tab-4 tabular-nums')
 })
+
+test('supports numeric implicit grid tracks from Tailwind CSS v4.3.2', () => {
+    expect(twMerge('auto-cols-max auto-cols-16')).toBe('auto-cols-16')
+    expect(twMerge('auto-cols-16 auto-cols-8')).toBe('auto-cols-8')
+    expect(twMerge('auto-rows-max auto-rows-1.5')).toBe('auto-rows-1.5')
+    expect(twMerge('auto-rows-1.25 auto-rows-0')).toBe('auto-rows-0')
+    expect(twMerge('auto-cols-16 auto-rows-8')).toBe('auto-cols-16 auto-rows-8')
+    expect(twMerge('auto-cols-max auto-cols-px')).toBe('auto-cols-max auto-cols-px')
+    expect(twMerge('auto-rows-max auto-rows-card')).toBe('auto-rows-max auto-rows-card')
+})

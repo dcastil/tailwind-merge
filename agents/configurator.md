@@ -7,6 +7,7 @@ Read this for work on `packages/configurator/`. User-facing setup and API docume
 The configurator bridges Tailwind's build-time knowledge and tailwind-merge's runtime classification. A custom font size such as `--text-huge` should not need a hand-maintained merge configuration, and namespace resets, compat sub-namespaces, prefixes, and custom utilities should follow the project's CSS.
 
 - Derive theme-specific knowledge from Tailwind's resolved design system. Keep class-group semantics and conflicts in `default-config.ts` as the single maintained skeleton; do not create a parallel utility-to-namespace table.
+- Numeric implicit grid tracks require the bare `--spacing` multiplier. The plan omits the numeric matcher from the two auto-track groups when the project resets that multiplier.
 - Preserve classification of real theme classes. Compact encoding may overmatch finite scales for size; exact encoding avoids that tradeoff for named values. Both need explicit classification and merge gates, not just comparison with the default config.
 - Keep browser work small: emit a normal config for `createTailwindMerge`, preserve lazy initialization and composability, and avoid importing the default config in the emitted module. Tailwind and scanner dependencies remain build-time only.
 - Keep the library API as the reusable core. CLI and bundler integrations should own their I/O, logging, watching, and failure policy while reusing generation and scanning. Do not implement a bundler feature by invoking the CLI.

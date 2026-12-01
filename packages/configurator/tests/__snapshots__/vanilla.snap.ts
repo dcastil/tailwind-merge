@@ -401,8 +401,16 @@ export const getConfig = () => {
             'row-start': [{ 'row-start': [isInteger, 'auto', isArbitraryVariable, isArbitraryValue] }],
             'row-end': [{ 'row-end': [isInteger, 'auto', isArbitraryVariable, isArbitraryValue] }],
             'grid-flow': [{ 'grid-flow': ['row', 'col', 'dense', 'row-dense', 'col-dense'] }],
-            'auto-cols': [{ 'auto-cols': ['auto', 'min', 'max', 'fr', isArbitraryVariable, isArbitraryValue] }],
-            'auto-rows': [{ 'auto-rows': ['auto', 'min', 'max', 'fr', isArbitraryVariable, isArbitraryValue] }],
+            'auto-cols': [
+                {
+                    'auto-cols': ['auto', 'min', 'max', 'fr', isNumber, isArbitraryVariable, isArbitraryValue],
+                },
+            ],
+            'auto-rows': [
+                {
+                    'auto-rows': ['auto', 'min', 'max', 'fr', isNumber, isArbitraryVariable, isArbitraryValue],
+                },
+            ],
             gap: [{ gap: [isArbitraryVariable, isArbitraryValue, ...scaleSpacing] }],
             'gap-x': [{ 'gap-x': [isArbitraryVariable, isArbitraryValue, ...scaleSpacing] }],
             'gap-y': [{ 'gap-y': [isArbitraryVariable, isArbitraryValue, ...scaleSpacing] }],
