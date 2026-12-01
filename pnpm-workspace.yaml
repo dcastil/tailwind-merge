@@ -5,7 +5,7 @@ packages:
 # Tool versions shared across workspace packages so per-package devDependencies cannot drift. Only tools consumed by more than one workspace project belong here; single-consumer dependencies stay pinned in their package manifest.
 catalog:
   '@types/node': ^26.6.11
-  eslint: ^9.39.5
+  eslint: ^10.16.0
   tsdown: ^0.23.7
   typescript: ^6.0.3
   vitest: ^4.1.12

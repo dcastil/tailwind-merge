@@ -42,7 +42,7 @@ export default [
         // Tailwind's plugin loader expects the plugin function as the module's default export.
         files: ['tests/fixtures/**/*'],
         rules: {
-            'import/no-default-export': 'off',
+            'import-x/no-default-export': 'off',
         },
     },
 ]
