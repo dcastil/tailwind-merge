@@ -2661,6 +2661,9 @@ export const getDefaultConfig = () => {
                 'translate-z',
                 'translate-3d',
             ],
+            'translate-x': ['translate-none'],
+            'translate-y': ['translate-none'],
+            'translate-z': ['translate-none'],
             // `translate-3d` only switches the `translate` property to all three axis variables, so it composes with the axis utilities like `scale-3d` does with the scale ones. Only `translate-none` sets the property to something else.
             'translate-3d': ['translate-none'],
             'scroll-m': [
