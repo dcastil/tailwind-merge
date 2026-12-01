@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix `font-stretch-(--var)` and `font-features-(--var)` being treated as font family classes by [@sagarrsharmaa](https://github.com/sagarrsharmaa) in [#766](https://github.com/dcastil/tailwind-merge/pull/766)
 - Fix `truncate` not overriding preceding `overflow-*`, `text-ellipsis`, `text-clip` and `whitespace-*` classes by [@dibas-np](https://github.com/dibas-np) in [#765](https://github.com/dcastil/tailwind-merge/pull/765)
     - `truncate` sets `overflow`, `text-overflow` and `white-space` at once, so a later `truncate` now removes earlier classes for those properties: `twMerge('overflow-visible truncate')` returns `'truncate'`.
     - `twMerge('truncate text-clip')` now keeps both classes instead of returning `'text-clip'`, because `text-clip` only replaces the ellipsis and the text still gets truncated.
