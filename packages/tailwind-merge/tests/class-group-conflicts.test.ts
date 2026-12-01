@@ -50,3 +50,13 @@ test('merges transform-box classes correctly', () => {
     )
     expect(twMerge('transform-view transform-none')).toBe('transform-view transform-none')
 })
+
+test('merges translate-3d correctly', () => {
+    expect(twMerge('translate-x-4 translate-z-2 translate-3d')).toBe(
+        'translate-x-4 translate-z-2 translate-3d',
+    )
+    expect(twMerge('translate-3d translate-4')).toBe('translate-3d translate-4')
+    expect(twMerge('translate-3d translate-none')).toBe('translate-none')
+    expect(twMerge('translate-none translate-3d')).toBe('translate-3d')
+    expect(twMerge('translate-3d hover:translate-none')).toBe('translate-3d hover:translate-none')
+})

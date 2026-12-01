@@ -2175,6 +2175,11 @@ export const getDefaultConfig = () => {
              */
             'translate-none': ['translate-none'],
             /**
+             * Translate 3D
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+             */
+            'translate-3d': ['translate-3d'],
+            /**
              * Zoom
              * @see https://tailwindcss.com/docs/zoom
              */
@@ -2649,7 +2654,15 @@ export const getDefaultConfig = () => {
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
-            'translate-none': ['translate', 'translate-x', 'translate-y', 'translate-z'],
+            'translate-none': [
+                'translate',
+                'translate-x',
+                'translate-y',
+                'translate-z',
+                'translate-3d',
+            ],
+            // `translate-3d` only switches the `translate` property to all three axis variables, so it composes with the axis utilities like `scale-3d` does with the scale ones. Only `translate-none` sets the property to something else.
+            'translate-3d': ['translate-none'],
             'scroll-m': [
                 'scroll-mx',
                 'scroll-my',
