@@ -38,3 +38,25 @@ test('merges classes from Font Variant Numeric section correctly', () => {
     expect(twMerge('tabular-nums diagonal-fractions normal-nums')).toBe('normal-nums')
     expect(twMerge('tabular-nums proportional-nums')).toBe('proportional-nums')
 })
+
+test('merges transform-box classes correctly', () => {
+    expect(twMerge('transform-content transform-border')).toBe('transform-border')
+    expect(twMerge('transform-fill transform-stroke transform-view')).toBe('transform-view')
+    expect(twMerge('transform-border hover:transform-view')).toBe(
+        'transform-border hover:transform-view',
+    )
+    expect(twMerge('transform-border transform-3d transform-gpu')).toBe(
+        'transform-border transform-3d transform-gpu',
+    )
+    expect(twMerge('transform-view transform-none')).toBe('transform-view transform-none')
+})
+
+test('merges translate-3d correctly', () => {
+    expect(twMerge('translate-x-4 translate-z-2 translate-3d')).toBe(
+        'translate-x-4 translate-z-2 translate-3d',
+    )
+    expect(twMerge('translate-3d translate-4')).toBe('translate-3d translate-4')
+    expect(twMerge('translate-3d translate-none')).toBe('translate-none')
+    expect(twMerge('translate-none translate-3d')).toBe('translate-3d')
+    expect(twMerge('translate-3d hover:translate-none')).toBe('translate-3d hover:translate-none')
+})

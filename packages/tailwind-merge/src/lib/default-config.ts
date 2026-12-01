@@ -401,6 +401,33 @@ export const getDefaultConfig = () => {
              */
             isolation: ['isolate', 'isolation-auto'],
             /**
+             * Contain
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            contain: [
+                { contain: ['none', 'content', 'strict', isArbitraryVariable, isArbitraryValue] },
+            ],
+            /**
+             * Contain Size
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-size': [{ contain: ['size', 'inline-size'] }],
+            /**
+             * Contain Layout
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-layout': ['contain-layout'],
+            /**
+             * Contain Paint
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-paint': ['contain-paint'],
+            /**
+             * Contain Style
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
+             */
+            'contain-style': ['contain-style'],
+            /**
              * Object Fit
              * @see https://tailwindcss.com/docs/object-fit
              */
@@ -2118,6 +2145,11 @@ export const getDefaultConfig = () => {
              */
             'transform-style': [{ transform: ['3d', 'flat'] }],
             /**
+             * Transform Box
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+             */
+            'transform-box': [{ transform: ['content', 'border', 'fill', 'stroke', 'view'] }],
+            /**
              * Translate
              * @see https://tailwindcss.com/docs/translate
              */
@@ -2142,6 +2174,11 @@ export const getDefaultConfig = () => {
              * @see https://tailwindcss.com/docs/translate
              */
             'translate-none': ['translate-none'],
+            /**
+             * Translate 3D
+             * @see https://github.com/tailwindlabs/tailwindcss/pull/13248
+             */
+            'translate-3d': ['translate-3d'],
             /**
              * Zoom
              * @see https://tailwindcss.com/docs/zoom
@@ -2617,10 +2654,18 @@ export const getDefaultConfig = () => {
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
-            'translate-none': ['translate', 'translate-x', 'translate-y', 'translate-z'],
+            'translate-none': [
+                'translate',
+                'translate-x',
+                'translate-y',
+                'translate-z',
+                'translate-3d',
+            ],
             'translate-x': ['translate-none'],
             'translate-y': ['translate-none'],
             'translate-z': ['translate-none'],
+            // `translate-3d` only switches the `translate` property to all three axis variables, so it composes with the axis utilities like `scale-3d` does with the scale ones. Only `translate-none` sets the property to something else.
+            'translate-3d': ['translate-none'],
             'scroll-m': [
                 'scroll-mx',
                 'scroll-my',
@@ -2649,6 +2694,11 @@ export const getDefaultConfig = () => {
             ],
             'scroll-px': ['scroll-ps', 'scroll-pe', 'scroll-pr', 'scroll-pl'],
             'scroll-py': ['scroll-pbs', 'scroll-pbe', 'scroll-pt', 'scroll-pb'],
+            contain: ['contain-size', 'contain-layout', 'contain-paint', 'contain-style'],
+            'contain-size': ['contain'],
+            'contain-layout': ['contain'],
+            'contain-paint': ['contain'],
+            'contain-style': ['contain'],
             touch: ['touch-x', 'touch-y', 'touch-pz'],
             'touch-x': ['touch'],
             'touch-y': ['touch'],

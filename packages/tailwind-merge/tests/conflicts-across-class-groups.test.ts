@@ -210,3 +210,24 @@ test('translate-none conflicts with the translate classes in both directions', (
     )
     expect(twMerge('translate-none hover:translate-x-4')).toBe('translate-none hover:translate-x-4')
 })
+
+test('contain classes do create conflicts correctly', () => {
+    expect(twMerge('contain-none contain-strict')).toBe('contain-strict')
+    expect(twMerge('contain-content contain-[size_layout]')).toBe('contain-[size_layout]')
+    expect(twMerge('contain-strict contain-(--my-contain)')).toBe('contain-(--my-contain)')
+    expect(twMerge('contain-size contain-inline-size')).toBe('contain-inline-size')
+    expect(twMerge('contain-none contain-layout')).toBe('contain-layout')
+    expect(twMerge('contain-layout contain-none')).toBe('contain-none')
+    expect(twMerge('contain-size contain-layout contain-paint contain-style')).toBe(
+        'contain-size contain-layout contain-paint contain-style',
+    )
+    expect(twMerge('contain-strict contain-size contain-layout contain-paint contain-style')).toBe(
+        'contain-size contain-layout contain-paint contain-style',
+    )
+    expect(twMerge('contain-size contain-layout contain-paint contain-style contain-content')).toBe(
+        'contain-content',
+    )
+    expect(twMerge('contain-layout object-contain bg-contain')).toBe(
+        'contain-layout object-contain bg-contain',
+    )
+})

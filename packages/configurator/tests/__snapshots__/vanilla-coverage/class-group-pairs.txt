@@ -82,6 +82,9 @@ scale-3d → scale-y  |  scale-3d -scale-y-50  |  kept both, Tailwind: merge
 scale-z → scale  |  -scale-z-50 -scale-50  |  kept both, Tailwind: merge
 scale-z → scale-x  |  -scale-z-50 -scale-x-50  |  kept both, Tailwind: merge
 scale-z → scale-y  |  -scale-z-50 -scale-y-50  |  kept both, Tailwind: merge
+translate-3d → translate  |  translate-3d -translate-0.5  |  kept both, Tailwind: merge
+translate-3d → translate-x  |  translate-3d -translate-x-0.5  |  kept both, Tailwind: merge
+translate-3d → translate-y  |  translate-3d -translate-y-0.5  |  kept both, Tailwind: merge
 translate-z → translate  |  -translate-z-0.5 -translate-0.5  |  kept both, Tailwind: merge
 translate-z → translate-x  |  -translate-z-0.5 -translate-x-0.5  |  kept both, Tailwind: merge
 translate-z → translate-y  |  -translate-z-0.5 -translate-y-0.5  |  kept both, Tailwind: merge
