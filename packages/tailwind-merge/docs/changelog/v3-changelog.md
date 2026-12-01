@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix arbitrary values with the `ic`, `ric`, `rex`, `rch` and `rcap` units not being recognized as lengths by [@asssslay](https://github.com/asssslay) in [#776](https://github.com/dcastil/tailwind-merge/pull/776)
 - Fix `translate-x-*`, `translate-y-*` and `translate-z-*` not removing a preceding `translate-none` by [@Shahryartariq](https://github.com/Shahryartariq) in [#777](https://github.com/dcastil/tailwind-merge/pull/777)
 - Fix `translate-3d` not merging with `translate-none` by [@dcastil](https://github.com/dcastil) in [#778](https://github.com/dcastil/tailwind-merge/pull/778)
 - Fix `contain-*` classes not merging by [@ErickGCA](https://github.com/ErickGCA) in [#773](https://github.com/dcastil/tailwind-merge/pull/773)
