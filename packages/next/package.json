@@ -47,9 +47,9 @@
         "version": "node ../../scripts/update-pinned-links.mjs && node ../../scripts/pin-readme-links.mjs"
     },
     "peerDependencies": {
-        "@tailwindcss/postcss": "~4.3.5",
-        "next": "^16.4.6",
-        "tailwindcss": "~4.3.5"
+        "@tailwindcss/postcss": "~4.3.3",
+        "next": "^16.0.0",
+        "tailwindcss": "~4.3.3"
     },
     "peerDependenciesMeta": {
         "@tailwindcss/postcss": {

@@ -54,8 +54,8 @@
         "version": "node ../../scripts/update-pinned-links.mjs && node ../../scripts/pin-readme-links.mjs"
     },
     "peerDependencies": {
-        "@tailwindcss/vite": "~4.3.5",
-        "tailwindcss": "~4.3.5",
+        "@tailwindcss/vite": "~4.3.3",
+        "tailwindcss": "~4.3.3",
         "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
     },
     "peerDependenciesMeta": {

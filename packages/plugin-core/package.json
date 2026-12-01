@@ -19,7 +19,7 @@
         "@tailwind-merge/configurator": "workspace:*"
     },
     "peerDependencies": {
-        "@tailwindcss/node": "^4.3.5"
+        "@tailwindcss/node": "^4.3.3"
     },
     "devDependencies": {
         "@tailwindcss/node": "^4.3.5",

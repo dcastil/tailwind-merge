@@ -16,10 +16,10 @@
         "test:types": "tsc --noEmit"
     },
     "peerDependencies": {
-        "@tailwindcss/node": "^4.3.5",
-        "@tailwindcss/oxide": "^4.3.5",
+        "@tailwindcss/node": "^4.3.3",
+        "@tailwindcss/oxide": "^4.3.3",
         "tailwind-merge": "^3.7.0",
-        "tailwindcss": "^4.3.5"
+        "tailwindcss": "^4.3.3"
     },
     "dependencies": {
         "enhanced-resolve": "^5.26.1",
