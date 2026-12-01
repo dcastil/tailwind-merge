@@ -107,7 +107,7 @@ export const getDefaultConfig = () => {
     const scaleGridColRowStartOrEnd = () =>
         [isInteger, 'auto', isArbitraryVariable, isArbitraryValue] as const
     const scaleGridAutoColsRows = () =>
-        ['auto', 'min', 'max', 'fr', isArbitraryVariable, isArbitraryValue] as const
+        ['auto', 'min', 'max', 'fr', isNumber, isArbitraryVariable, isArbitraryValue] as const
     const scaleAlignPrimaryAxis = () =>
         [
             'start',
