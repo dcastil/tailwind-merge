@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix `translate-3d` not merging with `translate-none` by [@dcastil](https://github.com/dcastil) in [#778](https://github.com/dcastil/tailwind-merge/pull/778)
 - Fix `contain-*` classes not merging by [@ErickGCA](https://github.com/ErickGCA) in [#773](https://github.com/dcastil/tailwind-merge/pull/773)
     - `contain-size`, `contain-inline-size`, `contain-layout`, `contain-paint` and `contain-style` combine with each other, so `twMerge('contain-size contain-layout')` keeps both, while `contain-none`, `contain-content`, `contain-strict` and arbitrary values replace them.
 - Fix `transform-content`, `transform-border`, `transform-fill`, `transform-stroke` and `transform-view` not merging by [@ErickGCA](https://github.com/ErickGCA) in [#772](https://github.com/dcastil/tailwind-merge/pull/772)
