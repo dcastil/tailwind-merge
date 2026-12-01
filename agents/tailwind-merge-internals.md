@@ -163,9 +163,23 @@ Treat this section as the source of truth for CI and publish security guardrails
     - keeps the `workflow_run` checkout on trusted default-branch code and reads the triggering main commit's package metadata through the GitHub API instead of checking out the triggering SHA,
     - supports manual `workflow_dispatch` with optional `head_tag`, `base_tag`, `dry_run`, and `npm_package_name`.
 
+## Planned breaking changes for the next major version
+
+Behavior that is wrong for the supported Tailwind CSS versions but stays because changing it would alter merge results that projects rely on. Fixing a merge result is technically a bug fix under `docs/versioning.md`, but [#761](https://github.com/dcastil/tailwind-merge/pull/761) showed that removing a long-standing conflict in a patch release still breaks visual output for real projects ([#768](https://github.com/dcastil/tailwind-merge/issues/768)), so such changes wait for a major version.
+
+How to land each item:
+
+1. Before the major, ship a minor release that adds a named opt-in option for the new behavior, and document it in the docs and the changelog so projects can migrate on their own schedule. A named option is easier to find and to search for in a codebase than a config override that requires knowing class group IDs. It is meant to exist only in the last minor versions of the current major, so adding it and removing it again with the major is fine.
+2. In the major, make the new behavior the default, remove the option, the compatibility code, and their docs, and list the change in the migration guide, including that the option can be deleted from configs.
+
+Items:
+
+- **`font-size` → `leading` conflict.** `conflictingClassGroups['font-size']` in `src/lib/default-config.ts` removes earlier `leading-*` classes although Tailwind CSS v4 keeps them for font sizes without a line-height modifier (`text-lg` sets `line-height: var(--tw-leading, …)`, arbitrary sizes set no line-height). Removed in v3.7.1, restored in v3.7.2. Until the pre-major minor adds a named opt-in option, the documented opt-in is overriding `conflictingClassGroups: { 'font-size': [] }` (`docs/configuration.md`, "Font sizes and `leading-*` classes"); that minor should switch those docs to the option and keep the override working. In the major: delete the conflict and its comment, the option, and the opt-in docs subsection; flip the default test in `tests/conflicts-across-class-groups.test.ts`; and remove `COMPATIBILITY_CONFLICTS` from the configurator's `src/plan.ts` together with the divergence test in its `tests/generate.test.ts`, which then fail or become redundant.
+
 ## Practical guardrails
 
 - Keep `README.md` edits synchronized with `docs/README.md`; source-of-truth is docs.
 - Do not rely on `dist/` as edit target; regenerate instead.
 - Favor targeted tests while iterating, then run full suite before finalizing.
 - Any behavior change should include at least one regression test.
+- Don't change long-standing merge results in a patch release, even to fix them; schedule the default change for the next major and add a named opt-in option in a minor before it (see [Planned breaking changes](#planned-breaking-changes-for-the-next-major-version)).

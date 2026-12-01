@@ -311,7 +311,7 @@ When we think of our example, the `px` class group creates a conflict which is r
 
 ### Postfix modifiers conflicting with class groups
 
-Tailwind CSS allows postfix modifiers for some classes. E.g. you can set font-size and line-height together with `text-lg/7` with `/7` being the postfix modifier. This means that any line-height classes preceding a font-size class with a modifier should be removed. Without the modifier, font-size classes don't set a line-height that overrides `leading-*` classes in Tailwind CSS v4, so they don't conflict with them.
+Tailwind CSS allows postfix modifiers for some classes. E.g. you can set font-size and line-height together with `text-lg/7` with `/7` being the postfix modifier. This means that any line-height classes preceding a font-size class with a modifier should be removed.
 
 For this tailwind-merge has the `conflictingClassGroupModifiers` object in its config with the same shape as `conflictingClassGroups` explained in the [section above](#conflicting-class-groups). This time the key is the ID of a class group whose modifier _creates_ a conflict and the value is an array of IDs of class groups which _receive_ the conflict.
 
@@ -320,6 +320,27 @@ const conflictingClassGroupModifiers = {
     'font-size': ['leading'],
 }
 ```
+
+#### Font sizes and `leading-*` classes
+
+In the default config, font-size classes like `text-lg` also remove preceding `leading-*` classes, with or without a modifier. That's how it worked in Tailwind CSS v3, where every font size set a line-height. In Tailwind CSS v4, an earlier `leading-*` class still applies after a font size without a modifier, because theme font sizes only use their default line-height when no `leading-*` class is set, and arbitrary font sizes like `text-[1.5rem]` set no line-height at all.
+
+The default config keeps the Tailwind CSS v3 behavior until the next major version so that existing merge results don't change. You can opt into the Tailwind CSS v4 behavior by removing the `font-size` conflict from `conflictingClassGroups`. The `conflictingClassGroupModifiers` conflict stays, so font sizes with a modifier still override `leading-*` classes.
+
+```ts
+// tw-merge.ts
+import { extendTailwindMerge } from 'tailwind-merge'
+
+export const twMerge = extendTailwindMerge({
+    override: {
+        conflictingClassGroups: {
+            'font-size': [],
+        },
+    },
+})
+```
+
+With this config, `twMerge('leading-6 text-lg')` and `twMerge('leading-6 text-[1.5rem]')` keep both classes, while `twMerge('leading-6 text-lg/7')` still returns `'text-lg/7'`.
 
 ### Postfix lookup class groups
 

@@ -97,6 +97,7 @@ The workflow `.github/workflows/comment-released-prs-and-issues.yml` uses the lo
     - Other prerelease tags compare to the previous semver tag of the same package (including prereleases).
 - A `0.1.0` release with no same-package history skips commenting gracefully (green run, logged): `0.1.0` is always a package's first version here, so a missing base is the expected state. Trigger manually with an explicit `base_tag` if comments are wanted for a first release. Any other missing-base case still fails loudly, because above `0.1.0` it means release tooling is broken.
 - The action fails before posting if any target issue/PR already has a previous stable release-comment for the same package. Comments from other packages' releases never block — a PR touching two packages legitimately receives one comment per package release. These arrive from separate workflow runs at each package's own release time, and staying separate is deliberate: each comment notifies subscribers about that release, while editing an earlier comment into a combined one would notify nobody.
+- A comment counts as an earlier release comment when it carries the action's hidden `<!-- release-commenter: tag=… -->` marker, or, for comments from before the marker existed, when it links to a release of this repository. Links to other repositories' releases don't count: un-prefixed tags count as legacy tailwind-merge tags, so a maintainer comment linking to a dependency's `v6.0.0` release once failed the guard for `tailwind-merge@3.7.2` on a Renovate PR.
 - For prereleases, targets that already have a release-comment for the same package are skipped so repeated `-dev.*` ranges do not post duplicate dev comments. Later stable releases can still comment after a prerelease.
 - Posted comment URLs are logged and added to the workflow run summary so all comments from one run can be inspected together.
 - Manual trigger supports optional overrides:
@@ -104,6 +105,8 @@ The workflow `.github/workflows/comment-released-prs-and-issues.yml` uses the lo
     - `base_tag`
     - `dry_run`
     - `npm_package_name`
+
+To re-run after a failed release run, start the workflow manually instead of re-running the failed run: a re-run of the `release` event uses the workflow and action code at the release tag, while a manual run uses the code of the ref it is started from. Pass `--ref <branch>` to try a fix to the action from a pushed branch before it is merged, with `dry_run=true` first. The guard fails before posting anything, so a failed run leaves no partial comments behind.
 
 Manual dry run example:
 
