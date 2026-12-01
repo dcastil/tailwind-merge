@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix numeric `auto-cols-*` and `auto-rows-*` classes not merging with other values by [@asssslay](https://github.com/asssslay) in [#779](https://github.com/dcastil/tailwind-merge/pull/779)
 - Fix arbitrary values and CSS variables in `mask-linear-*` and `mask-conic-*` not merging with numeric angles by [@asssslay](https://github.com/asssslay) in [#775](https://github.com/dcastil/tailwind-merge/pull/775)
 - Fix arbitrary values and CSS variables in `mask-radial-at-*` not merging with named positions by [@asssslay](https://github.com/asssslay) in [#774](https://github.com/dcastil/tailwind-merge/pull/774)
 - Fix arbitrary values with the `ic`, `ric`, `rex`, `rch` and `rcap` units not being recognized as lengths by [@asssslay](https://github.com/asssslay) in [#776](https://github.com/dcastil/tailwind-merge/pull/776)
