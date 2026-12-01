@@ -188,8 +188,8 @@ When producing text for GitHub Releases UI, transform docs formatting:
 2. Convert markdown profile links to plain handles:
     - `[@name](https://github.com/name)` -> `@name`
 3. Convert markdown PR links to plain URLs.
-4. Use plain compare URL:
-    - `**Full Changelog**: https://github.com/dcastil/tailwind-merge/compare/tailwind-merge@A.B.C...tailwind-merge@X.Y.Z`
+4. Keep the compare link as a Markdown link, like in the docs. GitHub doesn't turn a plain compare URL with namespaced tags into a working link, because the `@` in `tailwind-merge@A.B.C` breaks its autolinking:
+    - `**Full Changelog**: [\`tailwind-merge@A.B.C...tailwind-merge@X.Y.Z\`](https://github.com/dcastil/tailwind-merge/compare/tailwind-merge@A.B.C...tailwind-merge@X.Y.Z)`
 
 ## Final output contract
 
