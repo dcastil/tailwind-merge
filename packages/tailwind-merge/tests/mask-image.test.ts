@@ -160,3 +160,12 @@ test('mask radial shapes use the class names Tailwind generates', () => {
     )
     expect(twMerge('mask-circle mask-none mask-add')).toBe('mask-circle mask-none mask-add')
 })
+
+test.each([
+    ['mask-radial-at-bottom-left mask-radial-at-[35%_35%]', 'mask-radial-at-[35%_35%]'],
+    ['mask-radial-at-[35%_35%] mask-radial-at-center', 'mask-radial-at-center'],
+    ['mask-radial-at-center mask-radial-at-(--mask-position)', 'mask-radial-at-(--mask-position)'],
+    ['mask-center mask-radial-at-[35%_35%]', 'mask-center mask-radial-at-[35%_35%]'],
+])('merges radial mask center utilities: %s', (classes, expected) => {
+    expect(twMerge(classes)).toBe(expected)
+})
