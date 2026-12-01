@@ -1,4 +1,4 @@
-import { afterAll, describe, test } from 'vitest'
+import { afterAll, type Bench, test } from 'vitest'
 
 import { extendTailwindMerge } from '../src'
 
@@ -21,20 +21,22 @@ for (let i = 0; i < 200; i++) {
     }
 }
 
-describe('twMerge', () => {
-    benchWithMemory('init', () => {
+// All benchmarks run in one test named `twMerge` without a surrounding `describe`. CodSpeed identifies a benchmark by its file, test names and benchmark name, so this keeps the IDs the benchmarks had before Vitest 5 (`tw-merge.benchmark.ts::twMerge::init`), and with them their performance history.
+// eslint-disable-next-line vitest/expect-expect -- A benchmark has nothing to assert.
+test('twMerge', async ({ bench }) => {
+    await benchWithMemory(bench, 'init', () => {
         const twMerge = extendTailwindMerge({})
 
         twMerge()
     })
 
-    benchWithMemory('simple', () => {
+    await benchWithMemory(bench, 'simple', () => {
         const twMerge = extendTailwindMerge({})
 
         twMerge('flex mx-10 px-10', 'mr-5 pr-5')
     })
 
-    benchWithMemory('heavy', () => {
+    await benchWithMemory(bench, 'heavy', () => {
         const twMerge = extendTailwindMerge({})
 
         twMerge(
@@ -51,7 +53,7 @@ describe('twMerge', () => {
         )
     })
 
-    benchWithMemory('collection with cache', () => {
+    await benchWithMemory(bench, 'collection with cache', () => {
         const twMerge = extendTailwindMerge({})
 
         for (let index = 0; index < testDataCollection.length; ++index) {
@@ -59,7 +61,7 @@ describe('twMerge', () => {
         }
     })
 
-    benchWithMemory('collection without cache', () => {
+    await benchWithMemory(bench, 'collection without cache', () => {
         const twMerge = extendTailwindMerge({ cacheSize: 0 })
 
         for (let index = 0; index < testDataCollection.length; ++index) {
@@ -67,13 +69,13 @@ describe('twMerge', () => {
         }
     })
 
-    benchWithMemory('ultra long class list with many conflicts without cache', () => {
+    await benchWithMemory(bench, 'ultra long class list with many conflicts without cache', () => {
         const twMerge = extendTailwindMerge({ cacheSize: 0 })
 
         twMerge(...ultraLongClassList)
     })
 
-    benchWithMemory('ultra long class list with many conflicts with cache', () => {
+    await benchWithMemory(bench, 'ultra long class list with many conflicts with cache', () => {
         const twMerge = extendTailwindMerge({})
 
         twMerge(...ultraLongClassList)
@@ -95,56 +97,51 @@ afterAll(() => {
 })
 
 /**
- * Registers a test that benchmarks `fn` and records its memory usage for the summary printed after all benchmarks.
- *
- * Vitest 5 creates benchmarks through the `bench` fixture of a test instead of a top-level `bench()`, so each benchmark gets its own test with the same name.
+ * Benchmarks `fn` with Vitest's `bench` fixture and records its memory usage for the summary printed after all benchmarks.
  */
-function benchWithMemory(name: string, fn: () => void) {
+function benchWithMemory(bench: Bench, name: string, fn: () => void) {
     let iterationBefore: MemoryStats | null = null
     let peakMemoryDelta = 0
 
-    // eslint-disable-next-line vitest/valid-title, vitest/expect-expect -- The title is a string variable, and a benchmark has nothing to assert.
-    test(name, async ({ bench }) => {
-        await bench(
-            name,
-            {
-                // Runs once before the warmup and once before the measured iterations, like the `setup` hook of earlier Vitest versions.
-                beforeAll: async () => {
-                    // Memory measurement strategy: Force GC twice to establish a clean baseline. The first GC collects garbage from previous benchmark runs, and the second ensures we're at a stable, minimal memory state before taking the baseline measurement. This prevents interference from lingering allocations between benchmarks.
-                    await forceGarbageCollection()
-                    await forceGarbageCollection()
+    return bench(
+        name,
+        {
+            // Runs once before the warmup and once before the measured iterations, like the `setup` hook of earlier Vitest versions. It has to be synchronous: for synchronous benchmarks the CodSpeed plugin calls it without awaiting it, so an async hook would record the baseline only after the measured runs.
+            beforeAll: () => {
+                // Memory measurement strategy: Force GC twice to establish a clean baseline. The first GC collects garbage from previous benchmark runs, and the second ensures we're at a stable, minimal memory state before taking the baseline measurement. This prevents interference from lingering allocations between benchmarks.
+                forceGarbageCollection()
+                forceGarbageCollection()
 
-                    const currentMemory = getMemoryUsage()
+                const currentMemory = getMemoryUsage()
 
-                    if (!memoryData.has(name)) {
-                        iterationBefore = currentMemory
-                        memoryData.set(name, {
-                            before: iterationBefore,
-                            after: iterationBefore,
-                        })
-                    }
-                },
-                afterAll: forceGarbageCollection,
-            },
-            () => {
-                const beforeExecution = getMemoryUsage()
-                fn()
-                const afterExecution = getMemoryUsage()
-
-                const data = memoryData.get(name)
-                if (data && iterationBefore) {
-                    const executionDelta = afterExecution.heapUsed - beforeExecution.heapUsed
-                    if (executionDelta > peakMemoryDelta) {
-                        peakMemoryDelta = executionDelta
-                        data.after = {
-                            ...afterExecution,
-                            heapUsed: iterationBefore.heapUsed + peakMemoryDelta,
-                        }
-                    }
+                if (!memoryData.has(name)) {
+                    iterationBefore = currentMemory
+                    memoryData.set(name, {
+                        before: iterationBefore,
+                        after: iterationBefore,
+                    })
                 }
             },
-        ).run()
-    })
+            afterAll: forceGarbageCollection,
+        },
+        () => {
+            const beforeExecution = getMemoryUsage()
+            fn()
+            const afterExecution = getMemoryUsage()
+
+            const data = memoryData.get(name)
+            if (data && iterationBefore) {
+                const executionDelta = afterExecution.heapUsed - beforeExecution.heapUsed
+                if (executionDelta > peakMemoryDelta) {
+                    peakMemoryDelta = executionDelta
+                    data.after = {
+                        ...afterExecution,
+                        heapUsed: iterationBefore.heapUsed + peakMemoryDelta,
+                    }
+                }
+            }
+        },
+    ).run()
 }
 
 type TestDataItem = Exclude<(typeof testDataCollection)[number][number], true>[]
@@ -178,9 +175,9 @@ function formatBytes(bytes: number): string {
  * Forces garbage collection if available (requires Node.js --expose-gc flag).
  * Used to establish clean memory baselines for accurate memory measurements.
  */
-async function forceGarbageCollection(): Promise<void> {
+function forceGarbageCollection(): void {
     if (typeof globalThis.gc === 'function') {
-        await globalThis.gc()
+        globalThis.gc()
     } else {
         // eslint-disable-next-line no-console -- This is a warning that will be printed to the console if garbage collection is not exposed.
         console.warn(
