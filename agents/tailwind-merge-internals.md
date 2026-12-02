@@ -173,9 +173,7 @@ How to land each item:
 1. Before the major, ship a minor release that adds a named opt-in option for the new behavior, and document it in the docs and the changelog so projects can migrate on their own schedule. A named option is easier to find and to search for in a codebase than a config override that requires knowing class group IDs. It is meant to exist only in the last minor versions of the current major, so adding it and removing it again with the major is fine.
 2. In the major, make the new behavior the default, remove the option, the compatibility code, and their docs, and list the change in the migration guide, including that the option can be deleted from configs.
 
-Items:
-
-- **`font-size` → `leading` conflict.** `conflictingClassGroups['font-size']` in `src/lib/default-config.ts` removes earlier `leading-*` classes although Tailwind CSS v4 keeps them for font sizes without a line-height modifier (`text-lg` sets `line-height: var(--tw-leading, …)`, arbitrary sizes set no line-height). Removed in v3.7.1, restored in v3.7.2. Until the pre-major minor adds a named opt-in option, the documented opt-in is overriding `conflictingClassGroups: { 'font-size': [] }` (`docs/configuration.md`, "Font sizes and `leading-*` classes"); that minor should switch those docs to the option and keep the override working. In the major: delete the conflict and its comment, the option, and the opt-in docs subsection; flip the default test in `tests/conflicts-across-class-groups.test.ts`; and remove `COMPATIBILITY_CONFLICTS` from the configurator's `src/plan.ts` together with the divergence test in its `tests/generate.test.ts`, which then fail or become redundant.
+The items themselves are tracked as GitHub issues with the `breaking` label (for example [#786](https://github.com/dcastil/tailwind-merge/issues/786) for the `font-size` → `leading` conflict), each with its own plan for the opt-in option and the cleanup in the major. When a fix gets deferred to the next major this way, draft such an issue for the maintainer instead of listing the item here.
 
 ## Practical guardrails
 
