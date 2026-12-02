@@ -1665,7 +1665,7 @@ export const getConfig = () => {
             'fvn-figure': ['fvn-normal'],
             'fvn-spacing': ['fvn-normal'],
             'fvn-fraction': ['fvn-normal'],
-            'line-clamp': ['display', 'overflow'],
+            'line-clamp': ['display', 'overflow', 'overflow-x', 'overflow-y'],
             truncate: ['text-overflow', 'overflow', 'overflow-x', 'overflow-y', 'whitespace'],
             sr: ['not-sr', 'position', 'size', 'w', 'h', 'p', 'px', 'py', 'ps', 'pe', 'pbs', 'pbe', 'pt', 'pr', 'pb', 'pl', 'm', 'mx', 'my', 'ms', 'me', 'mbs', 'mbe', 'mt', 'mr', 'mb', 'ml', 'overflow', 'overflow-x', 'overflow-y', 'whitespace'],
             'not-sr': ['sr'],

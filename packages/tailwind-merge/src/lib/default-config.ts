@@ -2563,7 +2563,8 @@ export const getDefaultConfig = () => {
             'fvn-figure': ['fvn-normal'],
             'fvn-spacing': ['fvn-normal'],
             'fvn-fraction': ['fvn-normal'],
-            'line-clamp': ['display', 'overflow'],
+            // Tailwind emits `line-clamp-*` before the `overflow` utilities, so keeping an earlier `overflow-y-auto` undoes the `overflow: hidden` the clamp needs. A later one is meant to override just its own axis.
+            'line-clamp': ['display', 'overflow', 'overflow-x', 'overflow-y'],
             // Tailwind emits `truncate` before the `overflow`, `text-overflow` and `whitespace` utilities, so keeping an earlier `overflow-x-auto` or `whitespace-normal` undoes part of it. A later one is meant to override just its own property.
             truncate: ['text-overflow', 'overflow', 'overflow-x', 'overflow-y', 'whitespace'],
             // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed.
