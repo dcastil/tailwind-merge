@@ -5,7 +5,7 @@ import {
     qualifiedProperty,
     sameDeclarationScope,
 } from '../src/design-system.ts'
-import { propertyCovers } from '../src/property-coverage.ts'
+import { coversLogicalSize, propertyCovers } from '../src/property-coverage.ts'
 
 /**
  * What Tailwind's compiled CSS says a merge of two classes should do: 'merge' when the later class makes the earlier one irrelevant, 'keep' when both still have an effect, and 'either' when removing the earlier class is lossless without being required (the later class re-declares everything the earlier one sets — identical scaffolding plus overridden state, like supabase's `hit-area` vs `hit-area-0`).
@@ -16,7 +16,7 @@ export type MergeVerdict = 'merge' | 'keep' | 'either'
  * The conflict oracle behind the conformance sweeps: decides a pair of classes from their compiled declarations alone, so the verdict is theme-independent and owes nothing to any tailwind-merge config.
  * All coverage checks require sufficient declaration importance, including custom-property state: a normal declaration cannot erase an earlier inline-important one.
  *
- * Identical signatures merge when every earlier declaration has the same render target, enclosing rules, and property name in the later class — color utilities often differ only in custom-property values. Otherwise the later class must control every real declaration of the earlier one: an unconditional element-level declaration by re-declaring the same property with another value or a shorthand of it per `propertyCovers` (`p-4` after `px-2`), a conditional or off-element declaration only by repeating it byte for byte. Control is directional on purpose — a longhand after its shorthand (`px-2` after `p-4`) interferes without controlling, so both stay, the same partial-override rule tailwind-merge applies. Four kinds of overlap are composition rather than control: re-declaring a property with byte-identical text (shared scaffolding like `mask-composite: intersect`), overlap on custom properties alone (`--tw-*` state carriers), declarations on different render targets (a `border-color` on `::after` vs one on the element itself), and a later declaration that reads one of the earlier class's custom properties through `var()` without re-declaring it (`border-2` sets `border-style: var(--tw-border-style)`, which carries an earlier `border-dashed`; `scale-z-*` re-declares `scale:` as `var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z)`, which still carries `scale-y-*`). Conditional declarations (media queries, `:hover`-style guards, dark-mode wrappers) also don't count — they overlap only sometimes, and the generated config conservatively keeps such classes side by side.
+ * Identical signatures merge when every earlier declaration has the same render target, enclosing rules, and property name in the later class — color utilities often differ only in custom-property values. Otherwise the later class must control every real declaration of the earlier one: an unconditional element-level declaration by re-declaring the same property with another value or a shorthand of it per `propertyCovers` (`p-4` after `px-2`), an `inline-size` or `block-size` by declaring both `width` and `height` per `coversLogicalSize` (`size-8` after `inline-16`), a conditional or off-element declaration only by repeating it byte for byte. Control is directional on purpose — a longhand after its shorthand (`px-2` after `p-4`) interferes without controlling, so both stay, the same partial-override rule tailwind-merge applies. Four kinds of overlap are composition rather than control: re-declaring a property with byte-identical text (shared scaffolding like `mask-composite: intersect`), overlap on custom properties alone (`--tw-*` state carriers), declarations on different render targets (a `border-color` on `::after` vs one on the element itself), and a later declaration that reads one of the earlier class's custom properties through `var()` without re-declaring it (`border-2` sets `border-style: var(--tw-border-style)`, which carries an earlier `border-dashed`; `scale-z-*` re-declares `scale:` as `var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z)`, which still carries `scale-y-*`). Conditional declarations (media queries, `:hover`-style guards, dark-mode wrappers) also don't count — they overlap only sometimes, and the generated config conservatively keeps such classes side by side.
  */
 export function mergeVerdict(first: DeclarationEntry[], second: DeclarationEntry[]): MergeVerdict {
     const firstSignature = new Set(first.map(qualifiedProperty))
@@ -71,6 +71,17 @@ export function mergeVerdict(first: DeclarationEntry[], second: DeclarationEntry
             ) {
                 everyDeclarationControlled = false
             }
+            continue
+        }
+        if (
+            coversLogicalSize(
+                second,
+                firstEntry,
+                (value) => !composesThrough(value, firstCustomProperties, secondCustomProperties),
+            )
+        ) {
+            interference = true
+            someDeclarationControlled = true
             continue
         }
         let controlled = false

@@ -2543,7 +2543,7 @@ export const getDefaultConfig = () => {
             m: ['mx', 'my', 'ms', 'me', 'mbs', 'mbe', 'mt', 'mr', 'mb', 'ml'],
             mx: ['ms', 'me', 'mr', 'ml'],
             my: ['mbs', 'mbe', 'mt', 'mb'],
-            size: ['w', 'h'],
+            size: ['w', 'h', 'inline-size', 'block-size'],
             // Kept for compatibility although Tailwind CSS v4 doesn't need it: font sizes without a line-height modifier don't override an earlier `leading-*` class (see `conflictingClassGroupModifiers` below). Removing it in v3.7.1 changed merge results that projects relied on, so it was restored and stays until the next major version. Overriding it with an empty array opts into the Tailwind CSS v4 behavior, see the configuration docs.
             'font-size': ['leading'],
             'fvn-normal': [
@@ -2561,7 +2561,7 @@ export const getDefaultConfig = () => {
             'line-clamp': ['display', 'overflow'],
             // Tailwind emits `truncate` before the `overflow`, `text-overflow` and `whitespace` utilities, so keeping an earlier `overflow-x-auto` or `whitespace-normal` undoes part of it. A later one is meant to override just its own property.
             truncate: ['text-overflow', 'overflow', 'overflow-x', 'overflow-y', 'whitespace'],
-            // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed.
+            // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed, and its `width` and `height` also reset `inline-size` and `block-size`.
             // Border width and min/max sizes stay independent because `not-sr-only` doesn't reset them, so they still apply once the element is revealed. While hidden they don't undo the hide: the element is absolutely positioned and clipped away.
             // `not-sr-only` only conflicts with `sr-only`: Tailwind emits these utilities after it too, so an earlier `relative` or `p-4` is meant to apply once the element is visible.
             sr: [
@@ -2570,6 +2570,8 @@ export const getDefaultConfig = () => {
                 'size',
                 'w',
                 'h',
+                'inline-size',
+                'block-size',
                 'p',
                 'px',
                 'py',
