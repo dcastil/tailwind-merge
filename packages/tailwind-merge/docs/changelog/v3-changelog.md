@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- Fix `line-clamp-*` not removing preceding `overflow-x-*` and `overflow-y-*` classes by [@Shahryartariq](https://github.com/Shahryartariq) in [#784](https://github.com/dcastil/tailwind-merge/pull/784)
 - Fix `scale-none` not merging with `scale-x-*`, `scale-y-*`, `scale-z-*` and `scale-3d` by [@Shahryartariq](https://github.com/Shahryartariq) in [#783](https://github.com/dcastil/tailwind-merge/pull/783)
     - `scale-none` moved from the `scale` class group into its own `scale-none` class group. Custom configs that referenced the `scale` group to reach `scale-none` need to reference the `scale-none` group as well.
 
