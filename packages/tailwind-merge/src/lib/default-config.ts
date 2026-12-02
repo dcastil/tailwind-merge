@@ -232,7 +232,7 @@ export const getDefaultConfig = () => {
             isArbitraryValue,
         ] as const
     const scaleRotate = () => ['none', isNumber, isArbitraryVariable, isArbitraryValue] as const
-    const scaleScale = () => ['none', isNumber, isArbitraryVariable, isArbitraryValue] as const
+    const scaleScale = () => [isNumber, isArbitraryVariable, isArbitraryValue] as const
     const scaleSkew = () => [isNumber, isArbitraryVariable, isArbitraryValue] as const
     const scaleTranslate = () => [isFraction, 'full', ...scaleUnambiguousSpacing()] as const
 
@@ -2112,6 +2112,11 @@ export const getDefaultConfig = () => {
              */
             'scale-z': [{ 'scale-z': scaleScale() }],
             /**
+             * Scale None
+             * @see https://tailwindcss.com/docs/scale
+             */
+            'scale-none': ['scale-none'],
+            /**
              * Scale 3D
              * @see https://tailwindcss.com/docs/scale
              */
@@ -2657,6 +2662,13 @@ export const getDefaultConfig = () => {
             'mask-image-y-to-pos': ['mask-image-t-to-pos', 'mask-image-b-to-pos'],
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
+            // `scale-none` sets the `scale` property that every other scale utility declares as well, and Tailwind emits it after all of them.
+            scale: ['scale-none'],
+            'scale-x': ['scale-none'],
+            'scale-y': ['scale-none'],
+            'scale-z': ['scale-none'],
+            'scale-none': ['scale', 'scale-x', 'scale-y', 'scale-z', 'scale-3d'],
+            'scale-3d': ['scale-none'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': [
                 'translate',

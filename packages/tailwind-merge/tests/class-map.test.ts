@@ -281,7 +281,7 @@ test('class map has correct class groups at first part', () => {
         ],
         row: ['row-end', 'row-start', 'row-start-end'],
         saturate: ['saturate'],
-        scale: ['scale', 'scale-3d', 'scale-x', 'scale-y', 'scale-z'],
+        scale: ['scale', 'scale-3d', 'scale-none', 'scale-x', 'scale-y', 'scale-z'],
         scheme: ['color-scheme'],
         scroll: [
             'scroll-behavior',

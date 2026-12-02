@@ -528,6 +528,7 @@ export type DefaultClassGroupIds =
     | 'row-start'
     | 'saturate'
     | 'scale-3d'
+    | 'scale-none'
     | 'scale-x'
     | 'scale-y'
     | 'scale-z'
