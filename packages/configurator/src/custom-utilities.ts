@@ -11,7 +11,7 @@ import {
     sameDeclarationScope,
 } from './design-system.ts'
 import { type PlanValue, type ValidatorName } from './plan.ts'
-import { propertyCovers } from './property-coverage.ts'
+import { coversLogicalSize, propertyCovers } from './property-coverage.ts'
 
 export interface CustomUtilityPlan {
     /** Self-conflict groups to register (group ID → items), for utilities that are not aliases of a built-in group. */
@@ -631,7 +631,7 @@ function aliasEquivalent(
 }
 
 /**
- * Whether a class fully covers another, meaning: with the coverer coming later, the covered class has no independent effect left, so removing it loses nothing. Each declaration of the target must be accounted for — an unconditional element-level real property by an equal or shorthand property of the coverer, an unconditional element-level custom property (a state carrier like `--hit-area-l`) by the coverer re-declaring the same one, and everything conditional or targeting another element (shared `::before` scaffolding) only by a byte-identical declaration under the same enclosing rules in the coverer. Anything unaccounted for means partial overlap, and partial overlap never justifies removal — the same rule the default config applies between `px` and `p`.
+ * Whether a class fully covers another, meaning: with the coverer coming later, the covered class has no independent effect left, so removing it loses nothing. Each declaration of the target must be accounted for — an unconditional element-level real property by an equal or shorthand property of the coverer (or a logical size by the coverer's `width` and `height` together), an unconditional element-level custom property (a state carrier like `--hit-area-l`) by the coverer re-declaring the same one, and everything conditional or targeting another element (shared `::before` scaffolding) only by a byte-identical declaration under the same enclosing rules in the coverer. Anything unaccounted for means partial overlap, and partial overlap never justifies removal — the same rule the default config applies between `px` and `p`.
  * Every match also needs at least the target declaration's importance: a normal declaration cannot replace an inline-important property or custom-property state, even when the names and values agree.
  */
 export function fullyCovers(
@@ -642,8 +642,11 @@ export function fullyCovers(
         return false
     }
 
-    return target.every((targetEntry) =>
-        coverer.some((entry) => {
+    return target.every((targetEntry) => {
+        if (coversLogicalSize(coverer, targetEntry)) {
+            return true
+        }
+        return coverer.some((entry) => {
             if (targetEntry.important && !entry.important) {
                 return false
             }
@@ -661,8 +664,8 @@ export function fullyCovers(
                 entry.property === targetEntry.property &&
                 entry.value === targetEntry.value
             )
-        }),
-    )
+        })
+    })
 }
 
 /**

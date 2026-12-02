@@ -1,9 +1,36 @@
 import { expect, test } from 'vitest'
 
+import { fullyCovers } from '../src/custom-utilities'
+import { parseDeclarations } from '../src/declarations'
 import { emitModule } from '../src/emit'
 import { propertyCovers } from '../src/property-coverage'
 
 import { css, expectMerges, generateFixture, importEmittedModule } from './fixture-utils'
+import { mergeVerdict } from './oracle'
+
+test('width and height together cover logical sizes in every writing mode', () => {
+    const dimensions = 'width: 1rem; height: 2rem'
+    const cases = [
+        ['inline-size: 3rem', dimensions, true],
+        ['block-size: 3rem', dimensions, true],
+        [dimensions, 'inline-size: 3rem', false],
+        ['inline-size: 3rem', 'width: 1rem', false],
+        ['block-size: 3rem', 'height: 2rem', false],
+        ['min-inline-size: 3rem', dimensions, false],
+        ['inline-size: 3rem !important', 'width: 1rem !important; height: 2rem', false],
+        ['inline-size: 3rem', 'width: 1rem; &:hover { height: 2rem }', false],
+        ['block-size: 3rem', 'width: 1rem; &::after { height: 2rem }', false],
+        ['--side: 3rem; inline-size: 3rem', 'width: var(--side); height: 2rem', false],
+    ] as const
+    for (const [first, second, covered] of cases) {
+        const target = parseDeclarations(`.first { ${first} }`)
+        const coverer = parseDeclarations(`.second { ${second} }`)
+        expect(fullyCovers(coverer, target), `${second} covers ${first}`).toBe(covered)
+        expect(mergeVerdict(target, coverer), `${first} before ${second}`).toBe(
+            covered ? 'merge' : 'keep',
+        )
+    }
+})
 
 test.each(['compact', 'exact'] as const)('%s shorthand coverage preserves unrelated properties', async (encoding) => {
     const stylesheet = css`

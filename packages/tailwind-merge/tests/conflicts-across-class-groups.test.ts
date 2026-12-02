@@ -35,6 +35,19 @@ test('axis shorthands override logical sides', () => {
     expect(twMerge('scroll-pbe-2 scroll-py-4')).toBe('scroll-py-4')
 })
 
+test('size overrides logical sizes', () => {
+    expect(twMerge('inline-16 size-8')).toBe('size-8')
+    expect(twMerge('block-16 size-8')).toBe('size-8')
+    expect(twMerge('inline-16 block-16 size-8')).toBe('size-8')
+    expect(twMerge('hover:inline-16 hover:size-8')).toBe('hover:size-8')
+
+    expect(twMerge('size-8 inline-16')).toBe('size-8 inline-16')
+    expect(twMerge('min-inline-16 size-8')).toBe('min-inline-16 size-8')
+    expect(twMerge('hover:inline-16 size-8')).toBe('hover:inline-16 size-8')
+    expect(twMerge('inline-16 w-8')).toBe('inline-16 w-8')
+    expect(twMerge('block-16 h-8')).toBe('block-16 h-8')
+})
+
 test('place shorthands override align and justify longhands', () => {
     // place-content, place-items and place-self compile to the CSS shorthands that set both their align-* and justify-* longhands.
     expect(twMerge('content-start place-content-center')).toBe('place-content-center')
@@ -161,6 +174,7 @@ test('sr utilities override the properties they reset', () => {
     expect(twMerge('absolute fixed sticky sr-only')).toBe('sr-only')
 
     expect(twMerge('w-full h-screen size-full sr-only')).toBe('sr-only')
+    expect(twMerge('inline-16 block-16 sr-only')).toBe('sr-only')
     expect(twMerge('p-4 px-2 ps-1 pt-1 m-4 mx-2 -mt-1 sr-only')).toBe('sr-only')
     expect(twMerge('overflow-auto overflow-x-visible whitespace-nowrap sr-only')).toBe('sr-only')
 

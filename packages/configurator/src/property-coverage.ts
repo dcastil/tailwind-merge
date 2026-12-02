@@ -1,3 +1,5 @@
+import type { DeclarationEntry } from './declarations.ts'
+
 /**
  * Whether setting one property fully controls another, using only known CSS shorthand relationships. Name resemblance is insufficient: `font` excludes `font-synthesis`, and `border-width` excludes `border-image-width`. Unknown relationships preserve classes conservatively.
  * Logical axis coverage follows the default config's horizontal-tb policy (`padding-inline` covers left/right). Single logical sides remain unrelated to physical sides because their mapping also depends on text direction.
@@ -14,6 +16,31 @@ export function propertyCovers(property: string, target: string): boolean {
     return targetLonghands
         ? [...targetLonghands].every((longhand) => longhands.has(longhand))
         : longhands.has(target)
+}
+
+/** Width and height together control either logical dimension in every writing mode. Both must apply to the element with sufficient importance. */
+export function coversLogicalSize(
+    declarations: DeclarationEntry[],
+    target: DeclarationEntry,
+    acceptsValue?: (value: string) => boolean,
+): boolean {
+    if (
+        (target.property !== 'inline-size' && target.property !== 'block-size') ||
+        target.conditional ||
+        target.context !== ''
+    ) {
+        return false
+    }
+    const hasDimension = (property: string) =>
+        declarations.some(
+            (entry) =>
+                entry.property === property &&
+                !entry.conditional &&
+                entry.context === '' &&
+                (!target.important || entry.important) &&
+                (!acceptsValue || acceptsValue(entry.value)),
+        )
+    return hasDimension('width') && hasDimension('height')
 }
 
 /** Expands the known shorthand graph once, including reset-only longhands. This also handles overlapping shorthands, such as border-inline covering border-left under the horizontal-tb policy, without guessing from property names. */
