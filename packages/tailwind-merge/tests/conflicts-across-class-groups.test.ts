@@ -126,6 +126,19 @@ test('font-size classes only override leading with a line-height modifier when o
 test('line-clamp classes do create conflicts correctly', () => {
     expect(twMerge('overflow-auto inline line-clamp-1')).toBe('line-clamp-1')
     expect(twMerge('line-clamp-1 overflow-auto inline')).toBe('line-clamp-1 overflow-auto inline')
+
+    // `line-clamp-*` sets `overflow`, and Tailwind emits it before the overflow utilities, so an earlier per-axis class would win in the browser if it was kept.
+    expect(twMerge('overflow-x-auto line-clamp-2')).toBe('line-clamp-2')
+    expect(twMerge('overflow-y-auto line-clamp-2')).toBe('line-clamp-2')
+    expect(twMerge('overflow-x-clip overflow-y-visible line-clamp-none')).toBe('line-clamp-none')
+    expect(twMerge('overflow-y-auto line-clamp-[7]')).toBe('line-clamp-[7]')
+    expect(twMerge('overflow-x-auto line-clamp-(--lines)')).toBe('line-clamp-(--lines)')
+    expect(twMerge('hover:overflow-y-auto hover:line-clamp-2')).toBe('hover:line-clamp-2')
+
+    // A later per-axis class overrides only its own axis, and other variants are left alone.
+    expect(twMerge('line-clamp-2 overflow-x-auto')).toBe('line-clamp-2 overflow-x-auto')
+    expect(twMerge('line-clamp-2 overflow-y-auto')).toBe('line-clamp-2 overflow-y-auto')
+    expect(twMerge('overflow-y-auto hover:line-clamp-2')).toBe('overflow-y-auto hover:line-clamp-2')
 })
 
 test('truncate overrides the properties it sets', () => {

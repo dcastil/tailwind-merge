@@ -74,8 +74,6 @@ mask-image → mask-image-y-from-color  |  mask-none mask-y-from-amber-100  |  k
 mask-image → mask-image-y-from-pos  |  mask-none mask-y-from-0%  |  kept both, Tailwind: merge
 mask-image → mask-image-y-to-color  |  mask-none mask-y-to-amber-100  |  kept both, Tailwind: merge
 mask-image → mask-image-y-to-pos  |  mask-none mask-y-to-0%  |  kept both, Tailwind: merge
-overflow-x → line-clamp  |  overflow-x-clip line-clamp-2  |  kept both, Tailwind: merge
-overflow-y → line-clamp  |  overflow-y-clip line-clamp-2  |  kept both, Tailwind: merge
 scale-3d → scale  |  scale-3d -scale-50  |  kept both, Tailwind: merge
 scale-3d → scale-x  |  scale-3d -scale-x-50  |  kept both, Tailwind: merge
 scale-3d → scale-y  |  scale-3d -scale-y-50  |  kept both, Tailwind: merge
