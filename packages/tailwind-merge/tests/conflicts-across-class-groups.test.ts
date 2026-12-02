@@ -231,3 +231,27 @@ test('contain classes do create conflicts correctly', () => {
         'contain-layout object-contain bg-contain',
     )
 })
+
+test('scale-none conflicts with the scale classes in both directions', () => {
+    expect(twMerge('scale-50 scale-none')).toBe('scale-none')
+    expect(twMerge('scale-x-50 scale-none')).toBe('scale-none')
+    expect(twMerge('scale-x-50 scale-y-75 scale-z-125 scale-3d scale-none')).toBe('scale-none')
+
+    // `scale-none` comes after the other scale classes in Tailwind's stylesheet, so it would win in the browser if both were kept.
+    expect(twMerge('scale-none scale-50')).toBe('scale-50')
+    expect(twMerge('scale-none scale-x-50')).toBe('scale-x-50')
+    expect(twMerge('scale-none scale-y-50')).toBe('scale-y-50')
+    expect(twMerge('scale-none scale-z-50')).toBe('scale-z-50')
+    expect(twMerge('scale-none scale-3d')).toBe('scale-3d')
+    expect(twMerge('scale-none -scale-x-100')).toBe('-scale-x-100')
+    expect(twMerge('scale-none scale-x-[1.7]')).toBe('scale-x-[1.7]')
+    expect(twMerge('scale-none scale-y-(--my-scale)')).toBe('scale-y-(--my-scale)')
+    expect(twMerge('scale-none scale-x-50 scale-y-75')).toBe('scale-x-50 scale-y-75')
+    expect(twMerge('hover:scale-none hover:scale-x-50')).toBe('hover:scale-x-50')
+
+    // The other scale classes still combine with each other, and other variants are left alone.
+    expect(twMerge('scale-50 scale-x-75 scale-z-125 scale-3d')).toBe(
+        'scale-50 scale-x-75 scale-z-125 scale-3d',
+    )
+    expect(twMerge('scale-none hover:scale-x-50')).toBe('scale-none hover:scale-x-50')
+})
