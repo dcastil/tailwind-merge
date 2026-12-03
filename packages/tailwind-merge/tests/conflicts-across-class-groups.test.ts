@@ -214,6 +214,12 @@ test('sr utilities override the properties they reset', () => {
     expect(twMerge('min-w-full sr-only md:not-sr-only')).toBe('min-w-full sr-only md:not-sr-only')
 })
 
+test('skew overrides earlier axis-specific skew classes', () => {
+    expect(twMerge('skew-x-12 skew-y-3 skew-6')).toBe('skew-6')
+    expect(twMerge('skew-6 skew-x-12')).toBe('skew-6 skew-x-12')
+    expect(twMerge('hover:skew-x-12 rotate-x-12 skew-6')).toBe('hover:skew-x-12 rotate-x-12 skew-6')
+})
+
 test('translate-none conflicts with the translate classes in both directions', () => {
     expect(twMerge('translate-x-4 translate-none')).toBe('translate-none')
     expect(twMerge('translate-4 translate-y-2 translate-z-1 translate-none')).toBe('translate-none')
