@@ -2672,6 +2672,8 @@ export const getDefaultConfig = () => {
             'scale-z': ['scale-none'],
             'scale-none': ['scale', 'scale-x', 'scale-y', 'scale-z', 'scale-3d'],
             'scale-3d': ['scale-none'],
+            // Tailwind emits the axis-specific skew rules after the two-axis rule.
+            skew: ['skew-x', 'skew-y'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': [
                 'translate',

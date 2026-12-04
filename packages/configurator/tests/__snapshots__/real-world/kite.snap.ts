@@ -1697,6 +1697,7 @@ export const getConfig = () => {
             'scale-z': ['scale-none'],
             'scale-none': ['scale', 'scale-x', 'scale-y', 'scale-z', 'scale-3d'],
             'scale-3d': ['scale-none'],
+            skew: ['skew-x', 'skew-y'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': ['translate', 'translate-x', 'translate-y', 'translate-z', 'translate-3d'],
             'translate-x': ['translate-none'],
