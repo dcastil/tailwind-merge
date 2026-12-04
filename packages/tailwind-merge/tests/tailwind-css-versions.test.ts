@@ -133,8 +133,6 @@ test('supports Tailwind CSS v4.1 features', () => {
     expect(twMerge('mask-add mask-subtract')).toBe('mask-subtract')
     expect(
         twMerge(
-            // mask-image
-            'mask-(--foo) mask-[foo] mask-none',
             // mask-image-linear-pos
             'mask-linear-1 mask-linear-2',
             // mask-image-linear-from-pos
@@ -159,9 +157,11 @@ test('supports Tailwind CSS v4.1 features', () => {
             'mask-radial-to-[position:test] mask-radial-to-3',
             // mask-image-radial-from-color
             'mask-radial-from-color-red mask-radial-from-color-3',
+            // mask-image
+            'mask-(--foo) mask-[foo] mask-none',
         ),
     ).toBe(
-        'mask-none mask-linear-2 mask-linear-from-3 mask-linear-to-3 mask-linear-from-color-3 mask-linear-to-color-3 mask-t-from-3 mask-t-to-3 mask-t-from-color-3 mask-radial-[test] mask-radial-from-3 mask-radial-to-3 mask-radial-from-color-3',
+        'mask-linear-2 mask-linear-from-3 mask-linear-to-3 mask-linear-from-color-3 mask-linear-to-color-3 mask-t-from-3 mask-t-to-3 mask-t-from-color-3 mask-radial-[test] mask-radial-from-3 mask-radial-to-3 mask-radial-from-color-3 mask-none',
     )
     expect(
         twMerge(
