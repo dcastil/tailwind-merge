@@ -1469,7 +1469,7 @@ export const getConfig = () => {
                     ],
                 },
             ],
-            'ring-offset-w': [{ 'ring-offset': [isNumber, isArbitraryLength] }],
+            'ring-offset-w': [{ 'ring-offset': [isNumber, isArbitraryVariableLength, isArbitraryLength] }],
             'ring-offset-color': [
                 {
                     'ring-offset': [
