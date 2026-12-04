@@ -194,3 +194,25 @@ test.each([
 ])('merges values within a mask gradient family: %s', (classes, expected) => {
     expect(twMerge(classes)).toBe(expected)
 })
+
+test('mask gradients override an earlier mask image', () => {
+    // Tailwind emits the `mask-image` utilities after the gradient utilities, which set `mask-image` too, so an earlier `mask-none` would win in the browser if it was kept.
+    expect(twMerge('mask-none mask-b-from-50%')).toBe('mask-b-from-50%')
+    expect(twMerge('mask-none mask-x-to-red-500')).toBe('mask-x-to-red-500')
+    expect(twMerge('mask-none mask-linear-from-20%')).toBe('mask-linear-from-20%')
+    expect(twMerge('mask-none -mask-linear-45')).toBe('-mask-linear-45')
+    expect(twMerge('mask-[url(/mask.png)] mask-radial-to-80%')).toBe('mask-radial-to-80%')
+    expect(twMerge('mask-(--my-mask) mask-radial-[circle,black,transparent]')).toBe(
+        'mask-radial-[circle,black,transparent]',
+    )
+    expect(twMerge('mask-none mask-conic-from-50%')).toBe('mask-conic-from-50%')
+    expect(twMerge('mask-none mask-conic-45')).toBe('mask-conic-45')
+    expect(twMerge('hover:mask-none hover:mask-t-from-50%')).toBe('hover:mask-t-from-50%')
+
+    // A later mask image still wins in the browser, and other variants and the radial shape, size and position utilities don't set `mask-image`.
+    expect(twMerge('mask-b-from-50% mask-none')).toBe('mask-b-from-50% mask-none')
+    expect(twMerge('mask-none hover:mask-t-from-50%')).toBe('mask-none hover:mask-t-from-50%')
+    expect(twMerge('mask-none mask-circle mask-radial-closest-side mask-radial-at-top')).toBe(
+        'mask-none mask-circle mask-radial-closest-side mask-radial-at-top',
+    )
+})
