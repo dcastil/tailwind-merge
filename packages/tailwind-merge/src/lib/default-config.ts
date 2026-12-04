@@ -1652,7 +1652,9 @@ export const getDefaultConfig = () => {
              * @deprecated since Tailwind CSS v4.0.0
              * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
              */
-            'ring-offset-w': [{ 'ring-offset': [isNumber, isArbitraryLength] }],
+            'ring-offset-w': [
+                { 'ring-offset': [isNumber, isArbitraryVariableLength, isArbitraryLength] },
+            ],
             /**
              * Ring Offset Color
              * @see https://v3.tailwindcss.com/docs/ring-offset-color

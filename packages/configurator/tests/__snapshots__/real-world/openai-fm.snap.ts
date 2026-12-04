@@ -1118,7 +1118,7 @@ export const getConfig = () => {
             'ring-w': [{ ring: ['', isNumber, isArbitraryVariableLength, isArbitraryLength] }],
             'ring-w-inset': ['ring-inset'],
             'ring-color': [{ ring: [...scaleColor, isArbitraryVariable, isArbitraryValue] }],
-            'ring-offset-w': [{ 'ring-offset': [isNumber, isArbitraryLength] }],
+            'ring-offset-w': [{ 'ring-offset': [isNumber, isArbitraryVariableLength, isArbitraryLength] }],
             'ring-offset-color': [{ 'ring-offset': [...scaleColor, isArbitraryVariable, isArbitraryValue] }],
             'inset-ring-w': [{ 'inset-ring': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] }],
             'inset-ring-color': [{ 'inset-ring': [...scaleColor, isArbitraryVariable, isArbitraryValue] }],

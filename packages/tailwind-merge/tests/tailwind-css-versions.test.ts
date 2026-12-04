@@ -110,6 +110,15 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('decoration-(color:--my-color) decoration-2')).toBe(
         'decoration-(color:--my-color) decoration-2',
     )
+    expect(twMerge('ring-offset-2 ring-offset-(length:--my-offset)')).toBe(
+        'ring-offset-(length:--my-offset)',
+    )
+    expect(twMerge('ring-offset-white ring-offset-(length:--my-offset)')).toBe(
+        'ring-offset-white ring-offset-(length:--my-offset)',
+    )
+    expect(twMerge('ring-offset-(length:--my-offset) ring-offset-white')).toBe(
+        'ring-offset-(length:--my-offset) ring-offset-white',
+    )
     // shadow-inner is deprecated in v4 but still sets --tw-shadow, so it conflicts with other shadow utilities and not with shadow color utilities
     expect(twMerge('shadow-inner shadow-lg')).toBe('shadow-lg')
     expect(twMerge('shadow-lg shadow-inner')).toBe('shadow-inner')
