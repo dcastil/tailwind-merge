@@ -113,6 +113,8 @@ twMerge('text-[theme(myCustomScale.value)] text-lg')
 twMerge('text-[length:theme(myCustomScale.value)] text-lg') // → 'text-lg'
 ```
 
+Like Tailwind CSS, tailwind-merge treats `text-*` arbitrary values and variables with the `length:`, `size:`, `percentage:`, `absolute-size:` or `relative-size:` label as font sizes, e.g. `text-(size:--my-text-size)` or `text-[absolute-size:large]`.
+
 ## Arbitrary properties don't merge with standard classes
 
 tailwind-merge does not resolve conflicts between arbitrary properties and their matching Tailwind classes to keep bundle size small.

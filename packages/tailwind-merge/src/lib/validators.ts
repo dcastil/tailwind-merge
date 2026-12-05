@@ -61,6 +61,9 @@ export const isArbitraryValue = (value: string) => arbitraryValueRegex.test(valu
 export const isArbitraryLength = (value: string) =>
     getIsArbitraryValue(value, isLabelLength, isLengthOnly)
 
+export const isArbitraryFontSize = (value: string) =>
+    getIsArbitraryValue(value, isLabelFontSize, isLengthOnly)
+
 export const isArbitraryMaskPosition = (value: string) =>
     getIsArbitraryValue(value, isLabelMaskPosition, isMaskPosition)
 
@@ -84,6 +87,9 @@ export const isArbitraryVariable = (value: string) => arbitraryVariableRegex.tes
 
 export const isArbitraryVariableLength = (value: string) =>
     getIsArbitraryVariable(value, isLabelLength)
+
+export const isArbitraryVariableFontSize = (value: string) =>
+    getIsArbitraryVariable(value, isLabelFontSize)
 
 export const isArbitraryVariableMaskPosition = (value: string) =>
     getIsArbitraryVariable(value, isLabelMaskPosition, true)
@@ -151,6 +157,14 @@ const isLabelImage = (label: string) => label === 'image' || label === 'url'
 const isLabelSize = (label: string) => label === 'length' || label === 'size' || label === 'bg-size'
 
 const isLabelLength = (label: string) => label === 'length'
+
+// Labels Tailwind CSS accepts for font sizes in `text-*` classes
+const isLabelFontSize = (label: string) =>
+    label === 'length' ||
+    label === 'size' ||
+    label === 'percentage' ||
+    label === 'absolute-size' ||
+    label === 'relative-size'
 
 const isLabelMaskPosition = (label: string) => label !== 'color'
 

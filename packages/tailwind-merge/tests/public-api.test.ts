@@ -25,6 +25,7 @@ test('has correct export types', () => {
         isAny: expect.any(Function),
         isAnyNonArbitrary: expect.any(Function),
         isArbitraryFamilyName: expect.any(Function),
+        isArbitraryFontSize: expect.any(Function),
         isArbitraryImage: expect.any(Function),
         isArbitraryLength: expect.any(Function),
         isArbitraryMaskPosition: expect.any(Function),
@@ -35,6 +36,7 @@ test('has correct export types', () => {
         isArbitraryValue: expect.any(Function),
         isArbitraryVariable: expect.any(Function),
         isArbitraryVariableFamilyName: expect.any(Function),
+        isArbitraryVariableFontSize: expect.any(Function),
         isArbitraryVariableWeight: expect.any(Function),
         isArbitraryVariableImage: expect.any(Function),
         isArbitraryVariableLength: expect.any(Function),
@@ -50,7 +52,7 @@ test('has correct export types', () => {
         isPercent: expect.any(Function),
         isTshirtSize: expect.any(Function),
     })
-    expect(Object.keys(validators)).toHaveLength(27)
+    expect(Object.keys(validators)).toHaveLength(29)
     expect(mergeConfigs).toStrictEqual(expect.any(Function))
     expect(extendTailwindMerge).toStrictEqual(expect.any(Function))
     expect(twJoin).toStrictEqual(expect.any(Function))

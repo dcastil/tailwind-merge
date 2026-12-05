@@ -4,6 +4,7 @@ import {
     isAny,
     isAnyNonArbitrary,
     isArbitraryFamilyName,
+    isArbitraryFontSize,
     isArbitraryImage,
     isArbitraryLength,
     isArbitraryMaskPosition,
@@ -14,6 +15,7 @@ import {
     isArbitraryValue,
     isArbitraryVariable,
     isArbitraryVariableFamilyName,
+    isArbitraryVariableFontSize,
     isArbitraryVariableImage,
     isArbitraryVariableLength,
     isArbitraryVariableMaskPosition,
@@ -981,7 +983,7 @@ export const getDefaultConfig = () => {
              * @see https://tailwindcss.com/docs/font-size
              */
             'font-size': [
-                { text: ['base', themeText, isArbitraryVariableLength, isArbitraryLength] },
+                { text: ['base', themeText, isArbitraryVariableFontSize, isArbitraryFontSize] },
             ],
             /**
              * Font Smoothing

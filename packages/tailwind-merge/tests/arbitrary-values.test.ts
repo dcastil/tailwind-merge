@@ -146,3 +146,14 @@ test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('font-(weight:--a) font-(--b)')).toBe('font-(--b)')
     expect(twMerge('font-(family-name:--a) font-(--b)')).toBe('font-(family-name:--a) font-(--b)')
 })
+
+test('handles labeled arbitrary font sizes correctly', () => {
+    expect(twMerge('text-(size:--my-size) text-red-500')).toBe('text-(size:--my-size) text-red-500')
+    expect(twMerge('text-lg text-(size:--my-size)')).toBe('text-(size:--my-size)')
+    expect(twMerge('text-lg text-(percentage:--my-size)')).toBe('text-(percentage:--my-size)')
+    expect(twMerge('text-[absolute-size:large] text-(--my-color)')).toBe(
+        'text-[absolute-size:large] text-(--my-color)',
+    )
+    expect(twMerge('text-sm text-[relative-size:larger]')).toBe('text-[relative-size:larger]')
+    expect(twMerge('text-[size:2rem] text-[percentage:50%]')).toBe('text-[percentage:50%]')
+})
