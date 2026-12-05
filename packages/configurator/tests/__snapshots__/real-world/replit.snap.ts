@@ -1429,7 +1429,7 @@ export const getConfig = () => {
                 'border-l-thin',
             ],
             'divide-x': [
-                { 'divide-x': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'divide-x': ['', isNumber, isArbitraryVariable, isArbitraryValue] },
                 'divide-x-regular',
                 'divide-x-thick',
                 'divide-x-thicker',
@@ -1437,7 +1437,7 @@ export const getConfig = () => {
             ],
             'divide-x-reverse': ['divide-x-reverse'],
             'divide-y': [
-                { 'divide-y': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'divide-y': ['', isNumber, isArbitraryVariable, isArbitraryValue] },
                 'divide-y-regular',
                 'divide-y-thick',
                 'divide-y-thicker',

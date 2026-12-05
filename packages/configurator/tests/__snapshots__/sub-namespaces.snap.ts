@@ -1087,12 +1087,12 @@ export const getConfig = () => {
                 'border-l-hairline',
             ],
             'divide-x': [
-                { 'divide-x': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'divide-x': ['', isNumber, isArbitraryVariable, isArbitraryValue] },
                 'divide-x-hairline',
             ],
             'divide-x-reverse': ['divide-x-reverse'],
             'divide-y': [
-                { 'divide-y': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'divide-y': ['', isNumber, isArbitraryVariable, isArbitraryValue] },
                 'divide-y-hairline',
             ],
             'divide-y-reverse': ['divide-y-reverse'],

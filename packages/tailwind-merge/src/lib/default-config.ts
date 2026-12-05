@@ -200,6 +200,8 @@ export const getDefaultConfig = () => {
         ] as const
     const scaleBorderWidth = () =>
         ['', isNumber, isArbitraryVariableLength, isArbitraryLength] as const
+    // Tailwind's `divide-x` and `divide-y` only set widths, so every arbitrary value is a width there.
+    const scaleDivideWidth = () => ['', isNumber, isArbitraryVariable, isArbitraryValue] as const
     const scaleLineStyle = () => ['solid', 'dashed', 'dotted', 'double'] as const
     const scaleBlendMode = () =>
         [
@@ -1472,7 +1474,7 @@ export const getDefaultConfig = () => {
              * Divide Width X
              * @see https://tailwindcss.com/docs/border-width#between-children
              */
-            'divide-x': [{ 'divide-x': scaleBorderWidth() }],
+            'divide-x': [{ 'divide-x': scaleDivideWidth() }],
             /**
              * Divide Width X Reverse
              * @see https://tailwindcss.com/docs/border-width#between-children
@@ -1482,7 +1484,7 @@ export const getDefaultConfig = () => {
              * Divide Width Y
              * @see https://tailwindcss.com/docs/border-width#between-children
              */
-            'divide-y': [{ 'divide-y': scaleBorderWidth() }],
+            'divide-y': [{ 'divide-y': scaleDivideWidth() }],
             /**
              * Divide Width Y Reverse
              * @see https://tailwindcss.com/docs/border-width#between-children
