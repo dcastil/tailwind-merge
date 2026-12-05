@@ -146,3 +146,21 @@ test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('font-(weight:--a) font-(--b)')).toBe('font-(--b)')
     expect(twMerge('font-(family-name:--a) font-(--b)')).toBe('font-(family-name:--a) font-(--b)')
 })
+
+test('handles arbitrary divide widths correctly', () => {
+    expect(twMerge('divide-x-(--my-width) divide-red-500')).toBe(
+        'divide-x-(--my-width) divide-red-500',
+    )
+    expect(twMerge('divide-y-(--my-width) divide-(--my-color)')).toBe(
+        'divide-y-(--my-width) divide-(--my-color)',
+    )
+    expect(twMerge('divide-x-[var(--my-width)] divide-[#f00]')).toBe(
+        'divide-x-[var(--my-width)] divide-[#f00]',
+    )
+    expect(twMerge('divide-x-2 divide-x-(--my-width)')).toBe('divide-x-(--my-width)')
+    expect(twMerge('divide-y divide-y-[var(--my-width)]')).toBe('divide-y-[var(--my-width)]')
+    expect(twMerge('divide-x-(length:--my-width) divide-x-4')).toBe('divide-x-4')
+    expect(twMerge('divide-x-(--my-width) divide-y-(--my-width)')).toBe(
+        'divide-x-(--my-width) divide-y-(--my-width)',
+    )
+})
