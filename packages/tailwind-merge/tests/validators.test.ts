@@ -6,6 +6,7 @@ const {
     isAny,
     isAnyNonArbitrary,
     isArbitraryFamilyName,
+    isArbitraryFontSize,
     isArbitraryImage,
     isArbitraryLength,
     isArbitraryMaskPosition,
@@ -16,6 +17,7 @@ const {
     isArbitraryValue,
     isArbitraryVariable,
     isArbitraryVariableFamilyName,
+    isArbitraryVariableFontSize,
     isArbitraryVariableImage,
     isArbitraryVariableLength,
     isArbitraryVariableMaskPosition,
@@ -82,6 +84,21 @@ test('isArbitraryFamilyName', () => {
     expect(isArbitraryFamilyName('[weight:400]')).toBe(false)
     expect(isArbitraryFamilyName('family-name:test')).toBe(false)
     expect(isArbitraryFamilyName('(family-name:test)')).toBe(false)
+})
+
+test('isArbitraryFontSize', () => {
+    expect(isArbitraryFontSize('[12px]')).toBe(true)
+    expect(isArbitraryFontSize('[3.7%]')).toBe(true)
+    expect(isArbitraryFontSize('[length:var(--arbitrary)]')).toBe(true)
+    expect(isArbitraryFontSize('[size:var(--arbitrary)]')).toBe(true)
+    expect(isArbitraryFontSize('[percentage:var(--arbitrary)]')).toBe(true)
+    expect(isArbitraryFontSize('[absolute-size:large]')).toBe(true)
+    expect(isArbitraryFontSize('[relative-size:larger]')).toBe(true)
+
+    expect(isArbitraryFontSize('[color:var(--arbitrary)]')).toBe(false)
+    expect(isArbitraryFontSize('[#f00]')).toBe(false)
+    expect(isArbitraryFontSize('[var(--arbitrary)]')).toBe(false)
+    expect(isArbitraryFontSize('12px')).toBe(false)
 })
 
 test('isArbitraryImage', () => {
@@ -276,6 +293,18 @@ test('isArbitraryVariableLength', () => {
     expect(isArbitraryVariableLength('(other:test)')).toBe(false)
     expect(isArbitraryVariableLength('(test)')).toBe(false)
     expect(isArbitraryVariableLength('length:test')).toBe(false)
+})
+
+test('isArbitraryVariableFontSize', () => {
+    expect(isArbitraryVariableFontSize('(length:test)')).toBe(true)
+    expect(isArbitraryVariableFontSize('(size:test)')).toBe(true)
+    expect(isArbitraryVariableFontSize('(percentage:test)')).toBe(true)
+    expect(isArbitraryVariableFontSize('(absolute-size:test)')).toBe(true)
+    expect(isArbitraryVariableFontSize('(relative-size:test)')).toBe(true)
+
+    expect(isArbitraryVariableFontSize('(color:test)')).toBe(false)
+    expect(isArbitraryVariableFontSize('(test)')).toBe(false)
+    expect(isArbitraryVariableFontSize('length:test')).toBe(false)
 })
 
 test('isArbitraryVariablePosition', () => {
