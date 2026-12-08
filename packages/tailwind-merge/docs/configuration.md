@@ -462,7 +462,7 @@ For a named utility such as `z-button` from `--z-index-button`, add its suffix t
 // tw-merge.ts
 import { extendTailwindMerge } from 'tailwind-merge'
 
-export const twMerge = extendTailwindMerge({
+const customTwMerge = extendTailwindMerge({
     extend: {
         classGroups: {
             z: [{ z: ['button'] }],
@@ -470,8 +470,10 @@ export const twMerge = extendTailwindMerge({
     },
 })
 
-twMerge('z-button z-0') // → 'z-0'
-twMerge('z-0 z-button') // → 'z-button'
+export { customTwMerge as twMerge }
+
+customTwMerge('z-button z-0') // → 'z-0'
+customTwMerge('z-0 z-button') // → 'z-button'
 ```
 
 #### Note about custom colors
