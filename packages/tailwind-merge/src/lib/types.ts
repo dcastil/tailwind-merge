@@ -298,6 +298,7 @@ export type DefaultClassGroupIds =
     | 'break-after'
     | 'break-before'
     | 'break-inside'
+    | 'break-normal'
     | 'break'
     | 'brightness'
     | 'caption'

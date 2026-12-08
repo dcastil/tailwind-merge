@@ -85,7 +85,7 @@ test('class map has correct class groups at first part', () => {
         ],
         bottom: ['bottom'],
         box: ['box', 'box-decoration'],
-        break: ['break', 'break-after', 'break-before', 'break-inside'],
+        break: ['break', 'break-after', 'break-before', 'break-inside', 'break-normal', 'wrap'],
         brightness: ['brightness'],
         capitalize: ['text-transform'],
         caption: ['caption'],

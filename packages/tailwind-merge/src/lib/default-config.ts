@@ -1224,12 +1224,17 @@ export const getDefaultConfig = () => {
              * Word Break
              * @see https://tailwindcss.com/docs/word-break
              */
-            break: [{ break: ['normal', 'words', 'all', 'keep'] }],
+            break: [{ break: ['all', 'keep'] }],
+            /**
+             * Word Break Normal
+             * @see https://tailwindcss.com/docs/word-break
+             */
+            'break-normal': ['break-normal'],
             /**
              * Overflow Wrap
              * @see https://tailwindcss.com/docs/overflow-wrap
              */
-            wrap: [{ wrap: ['break-word', 'anywhere', 'normal'] }],
+            wrap: [{ wrap: ['break-word', 'anywhere', 'normal'] }, 'break-words'],
             /**
              * Hyphens
              * @see https://tailwindcss.com/docs/hyphens
@@ -2567,6 +2572,8 @@ export const getDefaultConfig = () => {
             'line-clamp': ['display', 'overflow', 'overflow-x', 'overflow-y'],
             // Tailwind emits `truncate` before the `overflow`, `text-overflow` and `whitespace` utilities, so keeping an earlier `overflow-x-auto` or `whitespace-normal` undoes part of it. A later one is meant to override just its own property.
             truncate: ['text-overflow', 'overflow', 'overflow-x', 'overflow-y', 'whitespace'],
+            // `break-normal` sets `overflow-wrap` and `word-break`, and Tailwind emits it before the other utilities for both, so keeping an earlier `wrap-anywhere` or `break-all` undoes the reset. A later one is meant to override just its own property.
+            'break-normal': ['break', 'wrap'],
             // Tailwind emits these utilities after `sr-only`, so keeping an earlier `relative` or `p-4` undoes the hide. Removing them is safe because `not-sr-only` resets the same properties when the element is revealed, and its `width` and `height` also reset `inline-size` and `block-size`.
             // Border width and min/max sizes stay independent because `not-sr-only` doesn't reset them, so they still apply once the element is revealed. While hidden they don't undo the hide: the element is absolutely positioned and clipped away.
             // `not-sr-only` only conflicts with `sr-only`: Tailwind emits these utilities after it too, so an earlier `relative` or `p-4` is meant to apply once the element is visible.
