@@ -454,6 +454,26 @@ customTwMerge('gap-2 gap-gutter') // → 'gap-gutter'
 
 **Note**: The `spacing` theme scale is used by many utilities including padding (`p-*`), margin (`m-*`), gap (`gap-*`), top/right/bottom/left positioning, and more. Adding a value to the `spacing` theme makes it available across all these utilities.
 
+#### Example: Adding custom z-index values
+
+For a named utility such as `z-button` from `--z-index-button`, add its suffix to the existing `z` class group:
+
+```ts
+// tw-merge.ts
+import { extendTailwindMerge } from 'tailwind-merge'
+
+export const twMerge = extendTailwindMerge({
+    extend: {
+        classGroups: {
+            z: [{ z: ['button'] }],
+        },
+    },
+})
+
+twMerge('z-button z-0') // → 'z-0'
+twMerge('z-0 z-button') // → 'z-button'
+```
+
 #### Note about custom colors
 
 Custom colors in the `--color-*` namespace **do not need to be configured** in tailwind-merge. The library uses a permissive validator that accepts any color name, so custom colors work out of the box:
