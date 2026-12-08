@@ -167,6 +167,29 @@ test('truncate overrides the properties it sets', () => {
     expect(twMerge('whitespace-normal md:truncate')).toBe('whitespace-normal md:truncate')
 })
 
+test('break-words sets overflow-wrap and break-normal resets both properties', () => {
+    // `break-words` is the older name of `wrap-break-word`, so it only conflicts with the overflow-wrap utilities.
+    expect(twMerge('break-keep break-words')).toBe('break-keep break-words')
+    expect(twMerge('break-words break-keep')).toBe('break-words break-keep')
+    expect(twMerge('break-words break-all')).toBe('break-words break-all')
+    expect(twMerge('wrap-anywhere break-words')).toBe('break-words')
+    expect(twMerge('break-words wrap-anywhere')).toBe('wrap-anywhere')
+    expect(twMerge('md:wrap-normal md:break-words')).toBe('md:break-words')
+
+    // Tailwind emits `break-normal` before the other utilities, so keeping an earlier one would undo the reset.
+    expect(twMerge('wrap-anywhere break-normal')).toBe('break-normal')
+    expect(twMerge('break-words break-normal')).toBe('break-normal')
+    expect(twMerge('break-all break-normal')).toBe('break-normal')
+    expect(twMerge('break-keep wrap-break-word break-normal')).toBe('break-normal')
+    expect(twMerge('hover:wrap-anywhere hover:break-normal')).toBe('hover:break-normal')
+
+    // A later class overrides only its own property.
+    expect(twMerge('break-normal break-all')).toBe('break-normal break-all')
+    expect(twMerge('break-normal wrap-anywhere')).toBe('break-normal wrap-anywhere')
+    expect(twMerge('break-all break-keep')).toBe('break-keep')
+    expect(twMerge('wrap-anywhere md:break-normal')).toBe('wrap-anywhere md:break-normal')
+})
+
 test('sr utilities override the properties they reset', () => {
     // Tailwind emits `relative` after `sr-only`, so both classes leave the element in flow.
     expect(twMerge('relative sr-only')).toBe('sr-only')
