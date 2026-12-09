@@ -41,6 +41,8 @@ tailwind-merge knows when the order of standard modifiers matters and when not a
 twMerge('bg-black bg-(--my-color) bg-[color:var(--mystery-var)]')
 // → 'bg-[color:var(--mystery-var)]'
 twMerge('grid-cols-[1fr,auto] grid-cols-2') // → 'grid-cols-2'
+twMerge('stroke-red-500 stroke-2 stroke-(number:--width)')
+// → 'stroke-red-500 stroke-(number:--width)'
 ```
 
 #### Type detection for arbitrary values

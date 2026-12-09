@@ -58,7 +58,20 @@ test('supports Tailwind CSS v3.4 features', () => {
     expect(twMerge('*:p-10 *:p-20 hover:*:p-10 hover:*:p-20')).toBe('*:p-20 hover:*:p-20')
 })
 
+test.each(['number', 'percentage', 'length'])(
+    'merges stroke width variables labeled %s separately from stroke colors',
+    (label) => {
+        const width = `stroke-(${label}:--width)`
+
+        expect(twMerge(`stroke-red-500 ${width}`)).toBe(`stroke-red-500 ${width}`)
+        expect(twMerge(`stroke-2 ${width}`)).toBe(width)
+        expect(twMerge(`${width} stroke-2`)).toBe('stroke-2')
+    },
+)
+
 test('supports Tailwind CSS v4.0 features', () => {
+    expect(twMerge('stroke-red-500 stroke-(--color)')).toBe('stroke-(--color)')
+    expect(twMerge('stroke-red-500 stroke-(color:--color)')).toBe('stroke-(color:--color)')
     expect(twMerge('transform-3d transform-flat')).toBe('transform-flat')
     expect(twMerge('rotate-12 rotate-x-2 rotate-none rotate-y-3')).toBe(
         'rotate-x-2 rotate-none rotate-y-3',

@@ -20,6 +20,7 @@ import {
     isArbitraryVariablePosition,
     isArbitraryVariableShadow,
     isArbitraryVariableSize,
+    isArbitraryVariableStrokeWidth,
     isArbitraryVariableWeight,
     isArbitraryWeight,
     isFraction,
@@ -2497,7 +2498,7 @@ export const getDefaultConfig = () => {
                 {
                     stroke: [
                         isNumber,
-                        isArbitraryVariableLength,
+                        isArbitraryVariableStrokeWidth,
                         isArbitraryLength,
                         isArbitraryNumber,
                     ],
