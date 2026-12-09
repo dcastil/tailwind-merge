@@ -17,6 +17,7 @@ import {
     isArbitraryVariableImage,
     isArbitraryVariableLength,
     isArbitraryVariableMaskPosition,
+    isArbitraryVariableNumber,
     isArbitraryVariablePosition,
     isArbitraryVariableShadow,
     isArbitraryVariableSize,
@@ -2498,6 +2499,7 @@ export const getDefaultConfig = () => {
                     stroke: [
                         isNumber,
                         isArbitraryVariableLength,
+                        isArbitraryVariableNumber,
                         isArbitraryLength,
                         isArbitraryNumber,
                     ],

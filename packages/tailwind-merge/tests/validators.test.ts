@@ -19,6 +19,7 @@ const {
     isArbitraryVariableImage,
     isArbitraryVariableLength,
     isArbitraryVariableMaskPosition,
+    isArbitraryVariableNumber,
     isArbitraryVariablePosition,
     isArbitraryVariableShadow,
     isArbitraryVariableSize,
@@ -296,6 +297,15 @@ test('isArbitraryVariableMaskPosition', () => {
     expect(isArbitraryVariableMaskPosition('(color:--color)')).toBe(false)
     expect(isArbitraryVariableMaskPosition('[var(--position)]')).toBe(false)
     expect(isArbitraryVariableMaskPosition('--position')).toBe(false)
+})
+
+test('isArbitraryVariableNumber', () => {
+    expect(isArbitraryVariableNumber('(number:test)')).toBe(true)
+
+    expect(isArbitraryVariableNumber('(other:test)')).toBe(false)
+    expect(isArbitraryVariableNumber('(test)')).toBe(false)
+    expect(isArbitraryVariableNumber('number:test')).toBe(false)
+    expect(isArbitraryVariableNumber('[number:test]')).toBe(false)
 })
 
 test('isArbitraryVariableShadow', () => {

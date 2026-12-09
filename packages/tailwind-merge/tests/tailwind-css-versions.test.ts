@@ -110,6 +110,15 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('decoration-(color:--my-color) decoration-2')).toBe(
         'decoration-(color:--my-color) decoration-2',
     )
+    expect(twMerge('stroke-2 stroke-(number:--my-stroke-width)')).toBe(
+        'stroke-(number:--my-stroke-width)',
+    )
+    expect(twMerge('stroke-red-500 stroke-(number:--my-stroke-width)')).toBe(
+        'stroke-red-500 stroke-(number:--my-stroke-width)',
+    )
+    expect(twMerge('stroke-(number:--my-stroke-width) stroke-(--my-color)')).toBe(
+        'stroke-(number:--my-stroke-width) stroke-(--my-color)',
+    )
     // shadow-inner is deprecated in v4 but still sets --tw-shadow, so it conflicts with other shadow utilities and not with shadow color utilities
     expect(twMerge('shadow-inner shadow-lg')).toBe('shadow-lg')
     expect(twMerge('shadow-lg shadow-inner')).toBe('shadow-inner')

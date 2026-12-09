@@ -33,6 +33,7 @@ export const getConfig = () => {
         isArbitraryShadow,
         isArbitraryVariableMaskPosition,
         isArbitraryMaskPosition,
+        isArbitraryVariableNumber,
         isArbitraryNumber,
         isAny,
     } = v
@@ -2258,7 +2259,13 @@ export const getConfig = () => {
             fill: [{ fill: ['none', ...scaleColor, isArbitraryVariable, isArbitraryValue] }],
             'stroke-w': [
                 {
-                    stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber],
+                    stroke: [
+                        isNumber,
+                        isArbitraryVariableLength,
+                        isArbitraryVariableNumber,
+                        isArbitraryLength,
+                        isArbitraryNumber,
+                    ],
                 },
             ],
             stroke: [{ stroke: ['none', ...scaleColor, isArbitraryVariable, isArbitraryValue] }],
