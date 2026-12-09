@@ -33,6 +33,7 @@ export const getConfig = () => {
         isArbitraryShadow,
         isArbitraryVariableMaskPosition,
         isArbitraryMaskPosition,
+        isArbitraryVariableStrokeWidth,
         isArbitraryNumber,
     } = v
 
@@ -2409,7 +2410,7 @@ export const getConfig = () => {
             ],
             'stroke-w': [
                 {
-                    stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber],
+                    stroke: [isNumber, isArbitraryVariableStrokeWidth, isArbitraryLength, isArbitraryNumber],
                 },
             ],
             stroke: [

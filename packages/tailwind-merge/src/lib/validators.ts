@@ -96,6 +96,9 @@ export const isArbitraryVariablePosition = (value: string) =>
 
 export const isArbitraryVariableSize = (value: string) => getIsArbitraryVariable(value, isLabelSize)
 
+export const isArbitraryVariableStrokeWidth = (value: string) =>
+    getIsArbitraryVariable(value, isLabelStrokeWidth)
+
 export const isArbitraryVariableImage = (value: string) =>
     getIsArbitraryVariable(value, isLabelImage)
 
@@ -155,6 +158,9 @@ const isLabelLength = (label: string) => label === 'length'
 const isLabelMaskPosition = (label: string) => label !== 'color'
 
 const isLabelNumber = (label: string) => label === 'number'
+
+const isLabelStrokeWidth = (label: string) =>
+    label === 'length' || label === 'number' || label === 'percentage'
 
 const isLabelFamilyName = (label: string) => label === 'family-name'
 
