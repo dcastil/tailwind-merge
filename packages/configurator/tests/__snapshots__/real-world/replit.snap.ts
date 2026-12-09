@@ -1286,9 +1286,39 @@ export const getConfig = () => {
                 },
             ],
             'bg-color': [{ bg: [...scaleColor, isArbitraryVariable, isArbitraryValue] }, 'bg-surface'],
-            'gradient-from-pos': [{ from: [isPercent, isArbitraryVariableLength, isArbitraryLength] }],
-            'gradient-via-pos': [{ via: [isPercent, isArbitraryVariableLength, isArbitraryLength] }],
-            'gradient-to-pos': [{ to: [isPercent, isArbitraryVariableLength, isArbitraryLength] }],
+            'gradient-from-pos': [
+                {
+                    from: [
+                        isPercent,
+                        isArbitraryVariableLength,
+                        isArbitraryVariablePosition,
+                        isArbitraryLength,
+                        isArbitraryPosition,
+                    ],
+                },
+            ],
+            'gradient-via-pos': [
+                {
+                    via: [
+                        isPercent,
+                        isArbitraryVariableLength,
+                        isArbitraryVariablePosition,
+                        isArbitraryLength,
+                        isArbitraryPosition,
+                    ],
+                },
+            ],
+            'gradient-to-pos': [
+                {
+                    to: [
+                        isPercent,
+                        isArbitraryVariableLength,
+                        isArbitraryVariablePosition,
+                        isArbitraryLength,
+                        isArbitraryPosition,
+                    ],
+                },
+            ],
             'gradient-from': [
                 { from: [...scaleColor, isArbitraryVariable, isArbitraryValue] },
                 'from-none',

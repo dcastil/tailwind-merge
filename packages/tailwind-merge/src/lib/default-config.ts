@@ -187,7 +187,14 @@ export const getDefaultConfig = () => {
             { size: [isArbitraryVariable, isArbitraryValue] },
         ] as const
     const scaleGradientStopPosition = () =>
-        [isPercent, isArbitraryVariableLength, isArbitraryLength] as const
+        [
+            isPercent,
+            isArbitraryVariableLength,
+            // Tailwind CSS treats `percentage:` labeled values as stop positions, like `length:` labeled ones
+            isArbitraryVariablePosition,
+            isArbitraryLength,
+            isArbitraryPosition,
+        ] as const
     const scaleRadius = () =>
         [
             // Deprecated since Tailwind CSS v4.0.0

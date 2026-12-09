@@ -98,6 +98,17 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('via-red-500 via-(length:--mobile-header-gradient)')).toBe(
         'via-red-500 via-(length:--mobile-header-gradient)',
     )
+    expect(twMerge('from-red-500 from-(percentage:--my-stop)')).toBe(
+        'from-red-500 from-(percentage:--my-stop)',
+    )
+    expect(twMerge('via-(percentage:--my-stop) via-red-500')).toBe(
+        'via-(percentage:--my-stop) via-red-500',
+    )
+    expect(twMerge('to-red-500 to-[percentage:var(--my-stop)]')).toBe(
+        'to-red-500 to-[percentage:var(--my-stop)]',
+    )
+    expect(twMerge('from-10% from-(percentage:--my-stop)')).toBe('from-(percentage:--my-stop)')
+    expect(twMerge('to-(percentage:--my-stop) to-90%')).toBe('to-90%')
     expect(twMerge('decoration-(--my-color) decoration-2')).toBe(
         'decoration-(--my-color) decoration-2',
     )
