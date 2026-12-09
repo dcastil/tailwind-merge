@@ -324,6 +324,7 @@ interface Validators {
     isArbitraryVariableImage(value: string): boolean
     isArbitraryVariableLength(value: string): boolean
     isArbitraryVariableMaskPosition(value: string): boolean
+    isArbitraryVariableNumber(value: string): boolean
     isArbitraryVariablePosition(value: string): boolean
     isArbitraryVariableShadow(value: string): boolean
     isArbitraryVariableSize(value: string): boolean
@@ -386,6 +387,7 @@ These validators check arbitrary CSS variables (values in parentheses `(...)`):
 | --------------------------------- | ----------------------------------------------------------------- | --------------------------------------- | ---------------------------- |
 | `isArbitraryVariable`             | Checks if value is a CSS variable in parentheses                  | `(--my-var)`                            | Generic CSS variable         |
 | `isArbitraryVariableLength`       | Checks for variables with `length` label                          | `(length:--my-length)`                  | Length properties            |
+| `isArbitraryVariableNumber`       | Checks for variables with `number` label                          | `(number:--my-number)`                  | Stroke-width                 |
 | `isArbitraryVariableSize`         | Checks for variables with `size`, `length`, or `percentage` label | `(size:--my-size)`                      | Size properties              |
 | `isArbitraryVariablePosition`     | Checks for variables with `position` label                        | `(position:--my-position)`              | Position properties          |
 | `isArbitraryVariableMaskPosition` | Checks for variables with any label except `color`, or no label   | `(length:--my-stop)`, `(--my-stop)`     | Mask gradient stop positions |

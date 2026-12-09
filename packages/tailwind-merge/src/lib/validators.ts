@@ -88,6 +88,9 @@ export const isArbitraryVariableLength = (value: string) =>
 export const isArbitraryVariableMaskPosition = (value: string) =>
     getIsArbitraryVariable(value, isLabelMaskPosition, true)
 
+export const isArbitraryVariableNumber = (value: string) =>
+    getIsArbitraryVariable(value, isLabelNumber)
+
 export const isArbitraryVariableFamilyName = (value: string) =>
     getIsArbitraryVariable(value, isLabelFamilyName)
 
