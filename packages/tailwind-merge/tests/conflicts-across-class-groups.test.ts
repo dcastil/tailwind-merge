@@ -282,3 +282,82 @@ test('scale-none conflicts with the scale classes in both directions', () => {
     )
     expect(twMerge('scale-none hover:scale-x-50')).toBe('scale-none hover:scale-x-50')
 })
+
+test('filter-none conflicts with the filter classes in both directions', () => {
+    expect(twMerge('blur-sm filter-none')).toBe('filter-none')
+    expect(twMerge('blur-sm brightness-50 drop-shadow-md filter-none')).toBe('filter-none')
+
+    // `filter-none` comes after the other filter classes in Tailwind's stylesheet, so it would win in the browser if both were kept.
+    expect(twMerge('filter-none blur-sm')).toBe('blur-sm')
+    expect(twMerge('filter-none brightness-50')).toBe('brightness-50')
+    expect(twMerge('filter-none contrast-125')).toBe('contrast-125')
+    expect(twMerge('filter-none drop-shadow-md')).toBe('drop-shadow-md')
+    expect(twMerge('filter-none grayscale')).toBe('grayscale')
+    expect(twMerge('filter-none hue-rotate-90')).toBe('hue-rotate-90')
+    expect(twMerge('filter-none invert')).toBe('invert')
+    expect(twMerge('filter-none saturate-150')).toBe('saturate-150')
+    expect(twMerge('filter-none sepia')).toBe('sepia')
+    expect(twMerge('filter-none blur-[2px]')).toBe('blur-[2px]')
+    expect(twMerge('filter-none brightness-(--my-brightness)')).toBe('brightness-(--my-brightness)')
+    expect(twMerge('filter-none blur-sm grayscale')).toBe('blur-sm grayscale')
+    expect(twMerge('hover:filter-none hover:blur-sm')).toBe('hover:blur-sm')
+
+    // `filter-none` still merges with the other `filter` classes.
+    expect(twMerge('filter-none filter')).toBe('filter')
+    expect(twMerge('filter filter-none')).toBe('filter-none')
+    expect(twMerge('filter-none filter-[url(#a)]')).toBe('filter-[url(#a)]')
+    expect(twMerge('filter-(--my-filter) filter-none')).toBe('filter-none')
+
+    // The other filter classes still combine with each other, and other variants are left alone.
+    expect(twMerge('blur-sm brightness-50 grayscale drop-shadow-md')).toBe(
+        'blur-sm brightness-50 grayscale drop-shadow-md',
+    )
+    expect(twMerge('filter-none drop-shadow-none')).toBe('drop-shadow-none')
+    expect(twMerge('drop-shadow-none filter-none')).toBe('filter-none')
+    expect(twMerge('filter blur-sm')).toBe('filter blur-sm')
+    expect(twMerge('blur-sm filter')).toBe('blur-sm filter')
+    expect(twMerge('filter-none drop-shadow-red-500')).toBe('filter-none drop-shadow-red-500')
+    expect(twMerge('drop-shadow-red-500 filter-none')).toBe('drop-shadow-red-500 filter-none')
+    expect(twMerge('filter-none hover:blur-sm')).toBe('filter-none hover:blur-sm')
+    expect(twMerge('filter-none backdrop-blur-sm')).toBe('filter-none backdrop-blur-sm')
+})
+
+test('backdrop-filter-none conflicts with the backdrop filter classes in both directions', () => {
+    expect(twMerge('backdrop-blur-sm backdrop-filter-none')).toBe('backdrop-filter-none')
+    expect(twMerge('backdrop-blur-sm backdrop-opacity-50 backdrop-filter-none')).toBe(
+        'backdrop-filter-none',
+    )
+
+    // `backdrop-filter-none` comes after the other backdrop filter classes in Tailwind's stylesheet, so it would win in the browser if both were kept.
+    expect(twMerge('backdrop-filter-none backdrop-blur-sm')).toBe('backdrop-blur-sm')
+    expect(twMerge('backdrop-filter-none backdrop-brightness-50')).toBe('backdrop-brightness-50')
+    expect(twMerge('backdrop-filter-none backdrop-contrast-125')).toBe('backdrop-contrast-125')
+    expect(twMerge('backdrop-filter-none backdrop-grayscale')).toBe('backdrop-grayscale')
+    expect(twMerge('backdrop-filter-none backdrop-hue-rotate-90')).toBe('backdrop-hue-rotate-90')
+    expect(twMerge('backdrop-filter-none backdrop-invert')).toBe('backdrop-invert')
+    expect(twMerge('backdrop-filter-none backdrop-opacity-50')).toBe('backdrop-opacity-50')
+    expect(twMerge('backdrop-filter-none backdrop-saturate-150')).toBe('backdrop-saturate-150')
+    expect(twMerge('backdrop-filter-none backdrop-sepia')).toBe('backdrop-sepia')
+    expect(twMerge('backdrop-filter-none backdrop-blur-[2px]')).toBe('backdrop-blur-[2px]')
+    expect(twMerge('hover:backdrop-filter-none hover:backdrop-blur-sm')).toBe(
+        'hover:backdrop-blur-sm',
+    )
+
+    // `backdrop-filter-none` still merges with the other `backdrop-filter` classes.
+    expect(twMerge('backdrop-filter-none backdrop-filter')).toBe('backdrop-filter')
+    expect(twMerge('backdrop-filter backdrop-filter-none')).toBe('backdrop-filter-none')
+    expect(twMerge('backdrop-filter-none backdrop-filter-[url(#a)]')).toBe(
+        'backdrop-filter-[url(#a)]',
+    )
+
+    // The other backdrop filter classes still combine with each other, and other variants are left alone.
+    expect(twMerge('backdrop-blur-sm backdrop-brightness-50 backdrop-opacity-50')).toBe(
+        'backdrop-blur-sm backdrop-brightness-50 backdrop-opacity-50',
+    )
+    expect(twMerge('backdrop-filter backdrop-blur-sm')).toBe('backdrop-filter backdrop-blur-sm')
+    expect(twMerge('backdrop-blur-sm backdrop-filter')).toBe('backdrop-blur-sm backdrop-filter')
+    expect(twMerge('backdrop-filter-none hover:backdrop-blur-sm')).toBe(
+        'backdrop-filter-none hover:backdrop-blur-sm',
+    )
+    expect(twMerge('backdrop-filter-none blur-sm')).toBe('backdrop-filter-none blur-sm')
+})
