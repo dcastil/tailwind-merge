@@ -1,4 +1,5 @@
 const arbitraryValueRegex = /^\[(?:(\w[\w-]*):)?(.+)\]$/i
+const arbitraryVariableLengthRegex = /^\(length:.+\)$/
 const arbitraryVariableRegex = /^\((?:(\w[\w-]*):)?(.+)\)$/i
 const fractionRegex = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/
 const tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/
@@ -83,7 +84,7 @@ export const isArbitraryShadow = (value: string) =>
 export const isArbitraryVariable = (value: string) => arbitraryVariableRegex.test(value)
 
 export const isArbitraryVariableLength = (value: string) =>
-    getIsArbitraryVariable(value, isLabelLength)
+    value.startsWith('(length:') && arbitraryVariableLengthRegex.test(value)
 
 export const isArbitraryVariableMaskPosition = (value: string) =>
     getIsArbitraryVariable(value, isLabelMaskPosition, true)
