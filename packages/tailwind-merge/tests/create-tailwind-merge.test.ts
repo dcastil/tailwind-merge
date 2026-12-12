@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { createTailwindMerge } from '../src'
+import { createTailwindMerge, getDefaultConfig } from '../src'
 
 test('createTailwindMerge works with single config function', () => {
     const tailwindMerge = createTailwindMerge(() => ({
@@ -87,4 +87,14 @@ test('createTailwindMerge works with multiple config functions', () => {
     expect(tailwindMerge('second:group second:nother')).toBe('second:nother')
     expect(tailwindMerge('fooKey-bar hello-there')).toBe('fooKey-bar hello-there')
     expect(tailwindMerge('hello-there fooKey-bar')).toBe('fooKey-bar')
+})
+
+test('createTailwindMerge applies the Tailwind CSS v4 font-size option', () => {
+    const tailwindMerge = createTailwindMerge(() => ({
+        ...getDefaultConfig(),
+        tailwindCssV4FontSizeBehavior: true,
+    }))
+
+    expect(tailwindMerge('leading-6 text-lg')).toBe('leading-6 text-lg')
+    expect(tailwindMerge('leading-6 text-lg/7')).toBe('text-lg/7')
 })

@@ -6,13 +6,27 @@ import { AnyClassGroupIds, AnyConfig } from './types'
 
 export type ConfigUtils = ReturnType<typeof createConfigUtils>
 
-export const createConfigUtils = (config: AnyConfig) => ({
-    cache: createLruCache<string, string>(config.cacheSize),
-    parseClassName: createParseClassName(config),
-    sortModifiers: createSortModifiers(config),
-    postfixLookupClassGroupIds: createPostfixLookupClassGroupIds(config),
-    ...createClassGroupUtils(config),
-})
+export const createConfigUtils = (config: AnyConfig) => {
+    // The Tailwind CSS v4 font-size behavior is opt-in until the next major version.
+    // Resolve it here so it also applies to configs that don't pass through `mergeConfigs`.
+    if (config.tailwindCssV4FontSizeBehavior) {
+        config = {
+            ...config,
+            conflictingClassGroups: {
+                ...config.conflictingClassGroups,
+                'font-size': [],
+            },
+        }
+    }
+
+    return {
+        cache: createLruCache<string, string>(config.cacheSize),
+        parseClassName: createParseClassName(config),
+        sortModifiers: createSortModifiers(config),
+        postfixLookupClassGroupIds: createPostfixLookupClassGroupIds(config),
+        ...createClassGroupUtils(config),
+    }
+}
 
 const createPostfixLookupClassGroupIds = (config: AnyConfig) => {
     const lookup: Partial<Record<AnyClassGroupIds, true>> = Object.create(null)

@@ -97,6 +97,8 @@ const tailwindMergeConfig = {
     cacheSize: 500,
     // ↓ Optional prefix from Tailwind config
     prefix: 'tw',
+    // ↓ Opt into the Tailwind CSS v4 font-size behavior until the next major version
+    tailwindCssV4FontSizeBehavior: false,
     theme: {
         // Theme scales are defined here
     },
@@ -325,22 +327,20 @@ const conflictingClassGroupModifiers = {
 
 In the default config, font-size classes like `text-lg` also remove preceding `leading-*` classes, with or without a modifier. That's how it worked in Tailwind CSS v3, where every font size set a line-height. In Tailwind CSS v4, an earlier `leading-*` class still applies after a font size without a modifier, because theme font sizes only use their default line-height when no `leading-*` class is set, and arbitrary font sizes like `text-[1.5rem]` set no line-height at all.
 
-The default config keeps the Tailwind CSS v3 behavior until the next major version so that existing merge results don't change. You can opt into the Tailwind CSS v4 behavior by removing the `font-size` conflict from `conflictingClassGroups`. The `conflictingClassGroupModifiers` conflict stays, so font sizes with a modifier still override `leading-*` classes.
+The default config keeps the Tailwind CSS v3 behavior until the next major version so that existing merge results don't change. Set `tailwindCssV4FontSizeBehavior` to `true` to opt into the Tailwind CSS v4 behavior. The `conflictingClassGroupModifiers` conflict stays, so font sizes with a modifier still override `leading-*` classes.
 
 ```ts
 // tw-merge.ts
 import { extendTailwindMerge } from 'tailwind-merge'
 
 export const twMerge = extendTailwindMerge({
-    override: {
-        conflictingClassGroups: {
-            'font-size': [],
-        },
-    },
+    tailwindCssV4FontSizeBehavior: true,
 })
 ```
 
 With this config, `twMerge('leading-6 text-lg')` and `twMerge('leading-6 text-[1.5rem]')` keep both classes, while `twMerge('leading-6 text-lg/7')` still returns `'text-lg/7'`.
+
+The option removes the `font-size` conflict from `conflictingClassGroups` internally. If you already remove that conflict with an `override`, that keeps working and has the same effect.
 
 ### Postfix lookup class groups
 
