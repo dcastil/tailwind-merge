@@ -1,5 +1,6 @@
 const arbitraryValueRegex = /^\[(?:(\w[\w-]*):)?(.+)\]$/i
 const arbitraryVariableRegex = /^\((?:(\w[\w-]*):)?(.+)\)$/i
+const namedContainerWithArbitraryTypeRegex = /^@container-(?:\[.+\]|\(.+\))\/.+$/
 const fractionRegex = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/
 const tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/
 // Includes Tailwind's `--spacing()` because Tailwind resolves it to `calc(var(--spacing) * n)` before detecting the value's type. Only a value starting with it counts: Tailwind treats an expression like `-1*--spacing(4)` outside of `calc()` as a color.
@@ -52,7 +53,8 @@ export const isNamedContainerQuery = (value: string) =>
     value.startsWith('@container') &&
     ((value[10] === '/' && value[11] !== undefined) ||
         (value[11] === 's' && value[16] !== undefined && value.startsWith('-size/', 10)) ||
-        (value[11] === 'n' && value[18] !== undefined && value.startsWith('-normal/', 10)))
+        (value[11] === 'n' && value[18] !== undefined && value.startsWith('-normal/', 10)) ||
+        (value[10] === '-' && namedContainerWithArbitraryTypeRegex.test(value)))
 
 export const isArbitrarySize = (value: string) => getIsArbitraryValue(value, isLabelSize, isNever)
 

@@ -352,7 +352,7 @@ In rare cases, the slash belongs to the full class name instead. The `postfixLoo
 const postfixLookupClassGroups = ['container-type']
 ```
 
-This is needed for classes like `@container-size/sidebar`, where `@container-size` is a container type class, but `@container-size/sidebar` is a named container query class which should be resolved as a different class group.
+This is needed for classes like `@container-size/sidebar`, where `@container-size` is a container type class, but `@container-size/sidebar` is a named container query class which should be resolved as a different class group. The same distinction applies to arbitrary container types, for example `@container-[size]/sidebar` and `@container-(--container-type)/sidebar`.
 
 ### Order-sensitive modifiers
 
