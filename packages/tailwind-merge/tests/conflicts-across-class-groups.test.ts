@@ -259,6 +259,28 @@ test('contain classes do create conflicts correctly', () => {
     )
 })
 
+test('scale-* removes earlier per-axis scale classes', () => {
+    expect(twMerge('scale-x-50 scale-75')).toBe('scale-75')
+    expect(twMerge('scale-y-50 scale-75')).toBe('scale-75')
+    expect(twMerge('scale-z-50 scale-75')).toBe('scale-75')
+    expect(twMerge('scale-x-50 scale-y-125 scale-z-150 scale-75')).toBe('scale-75')
+    expect(twMerge('-scale-x-100 scale-75')).toBe('scale-75')
+    expect(twMerge('scale-x-50 -scale-75')).toBe('-scale-75')
+    expect(twMerge('scale-x-[1.7] scale-y-(--my-scale) scale-75')).toBe('scale-75')
+    expect(twMerge('scale-x-50 scale-[1.7]')).toBe('scale-[1.7]')
+    expect(twMerge('scale-x-50 scale-(--my-scale)')).toBe('scale-(--my-scale)')
+    expect(twMerge('hover:scale-x-50 hover:scale-75')).toBe('hover:scale-75')
+
+    // A later axis class overrides just its own axis, so both classes stay.
+    expect(twMerge('scale-75 scale-x-50')).toBe('scale-75 scale-x-50')
+    expect(twMerge('scale-75 scale-x-50 scale-y-125')).toBe('scale-75 scale-x-50 scale-y-125')
+    expect(twMerge('scale-x-50 scale-75 scale-y-125')).toBe('scale-75 scale-y-125')
+
+    // `scale-3d` only switches the `scale` property to all three axis variables, and other variants are left alone.
+    expect(twMerge('scale-3d scale-75')).toBe('scale-3d scale-75')
+    expect(twMerge('scale-x-50 hover:scale-75')).toBe('scale-x-50 hover:scale-75')
+})
+
 test('scale-none conflicts with the scale classes in both directions', () => {
     expect(twMerge('scale-50 scale-none')).toBe('scale-none')
     expect(twMerge('scale-x-50 scale-none')).toBe('scale-none')
