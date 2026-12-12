@@ -2442,6 +2442,7 @@ export const getConfig = () => {
             'utility.policy-container': ['policy-container'],
         },
         conflictingClassGroups: {
+            container: ['w'],
             'container-named': ['container-type'],
             overflow: ['overflow-x', 'overflow-y'],
             overscroll: ['overscroll-x', 'overscroll-y'],

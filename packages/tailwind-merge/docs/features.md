@@ -25,6 +25,8 @@ twMerge('bottom-auto inset-y-6') // → 'inset-y-6'
 twMerge('inline block') // → 'block'
 ```
 
+A later `container` overrides an earlier `w-*` utility. In the reverse order, the width utility can refine the container while leaving its breakpoint-specific max widths in place.
+
 ### Supports modifiers and stacked modifiers
 
 ```ts

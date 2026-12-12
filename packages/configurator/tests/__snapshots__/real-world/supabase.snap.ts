@@ -2334,6 +2334,7 @@ export const getConfig = () => {
             'utility.hit-area-y': [{ 'hit-area-y': [isAny] }],
         },
         conflictingClassGroups: {
+            container: ['w'],
             'container-named': ['container-type'],
             overflow: ['overflow-x', 'overflow-y'],
             overscroll: ['overscroll-x', 'overscroll-y'],

@@ -86,4 +86,3 @@ translate-3d → translate-y  |  translate-3d -translate-y-0.5  |  kept both, Ta
 translate-z → translate  |  -translate-z-0.5 -translate-0.5  |  kept both, Tailwind: merge
 translate-z → translate-x  |  -translate-z-0.5 -translate-x-0.5  |  kept both, Tailwind: merge
 translate-z → translate-y  |  -translate-z-0.5 -translate-y-0.5  |  kept both, Tailwind: merge
-w → container  |  w-0.5 container  |  kept both, Tailwind: merge
