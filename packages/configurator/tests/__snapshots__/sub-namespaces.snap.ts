@@ -1731,7 +1731,7 @@ export const getConfig = () => {
             'mask-image-y-to-pos': ['mask-image-t-to-pos', 'mask-image-b-to-pos'],
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
-            scale: ['scale-none'],
+            scale: ['scale-x', 'scale-y', 'scale-z', 'scale-none'],
             'scale-x': ['scale-none'],
             'scale-y': ['scale-none'],
             'scale-z': ['scale-none'],

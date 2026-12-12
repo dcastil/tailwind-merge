@@ -2665,8 +2665,9 @@ export const getDefaultConfig = () => {
             'mask-image-y-to-pos': ['mask-image-t-to-pos', 'mask-image-b-to-pos'],
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
+            // `scale-<number>` sets all three axis variables, but Tailwind emits the axis utilities after it, so an earlier `scale-x-50` would keep its axis if it stayed. A later axis class overrides just its own axis.
             // `scale-none` sets the `scale` property that every other scale utility declares as well, and Tailwind emits it after all of them.
-            scale: ['scale-none'],
+            scale: ['scale-x', 'scale-y', 'scale-z', 'scale-none'],
             'scale-x': ['scale-none'],
             'scale-y': ['scale-none'],
             'scale-z': ['scale-none'],
