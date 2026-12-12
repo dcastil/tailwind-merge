@@ -105,15 +105,7 @@ test('font-size classes override leading by default', () => {
     expect(twMerge('text-lg/7 leading-6')).toBe('text-lg/7 leading-6')
 })
 
-test('font-size classes only override leading with a line-height modifier when opting into the Tailwind CSS v4 behavior', () => {
-    const twMerge = extendTailwindMerge({
-        override: {
-            conflictingClassGroups: {
-                'font-size': [],
-            },
-        },
-    })
-
+const expectTailwindCssV4FontSizeBehavior = (twMerge: (classList: string) => string) => {
     // Arbitrary font sizes only set `font-size`, so they don't affect `leading-*`
     expect(twMerge('leading-6 text-[1.5rem]')).toBe('leading-6 text-[1.5rem]')
     expect(twMerge('leading-[1.75rem] text-[1.5rem]')).toBe('leading-[1.75rem] text-[1.5rem]')
@@ -134,6 +126,37 @@ test('font-size classes only override leading with a line-height modifier when o
     // Font sizes still override each other
     expect(twMerge('text-lg text-[1.5rem]')).toBe('text-[1.5rem]')
     expect(twMerge('text-[1.5rem] text-lg')).toBe('text-lg')
+}
+
+test('font-size classes only override leading with a line-height modifier when opting into the Tailwind CSS v4 behavior', () => {
+    const twMerge = extendTailwindMerge({
+        override: {
+            conflictingClassGroups: {
+                'font-size': [],
+            },
+        },
+    })
+
+    expect.hasAssertions()
+    expectTailwindCssV4FontSizeBehavior(twMerge)
+})
+
+test('font-size classes only override leading with a line-height modifier when enabling the Tailwind CSS v4 option', () => {
+    const twMerge = extendTailwindMerge({
+        tailwindCssV4FontSizeBehavior: true,
+    })
+
+    expect.hasAssertions()
+    expectTailwindCssV4FontSizeBehavior(twMerge)
+})
+
+test('font-size classes override leading when the Tailwind CSS v4 option is disabled', () => {
+    const twMerge = extendTailwindMerge({
+        tailwindCssV4FontSizeBehavior: false,
+    })
+
+    expect(twMerge('leading-6 text-lg')).toBe('text-lg')
+    expect(twMerge('leading-6 text-[1.5rem]')).toBe('text-[1.5rem]')
 })
 
 test('line-clamp classes do create conflicts correctly', () => {

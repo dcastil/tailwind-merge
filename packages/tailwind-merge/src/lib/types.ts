@@ -20,6 +20,16 @@ interface ConfigStaticPart {
      */
     prefix?: string
     /**
+     * Opt into the Tailwind CSS v4 behavior where font sizes without a line-height
+     * modifier don't remove earlier `leading-*` classes.
+     *
+     * This option is temporary and will be removed when the behavior becomes the
+     * default in the next major version.
+     *
+     * @default false
+     */
+    tailwindCssV4FontSizeBehavior?: boolean
+    /**
      * Allows to customize parsing of individual classes passed to `twMerge`.
      * All classes passed to `twMerge` outside of cache hits are passed to this function before it is determined whether the class is a valid Tailwind CSS class.
      *
