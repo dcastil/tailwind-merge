@@ -17,7 +17,7 @@ Links from the library's `docs/` to repository-wide files must traverse three pa
 3. `mergeClassList` in `src/lib/merge-classlist.ts`:
     - parses classes,
     - walks from right to left so "last class wins",
-    - resolves class group IDs and asymmetric conflicts,
+    - resolves class group IDs and asymmetric conflicts; conflict keys encode the variant length and importance so variants cannot alias custom group IDs,
     - keeps non-Tailwind/external classes untouched.
 4. `createClassGroupUtils` in `src/lib/class-group-utils.ts`:
     - compiles class definitions into a recursive map + validator list,
