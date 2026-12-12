@@ -384,6 +384,13 @@ test('supports Tailwind CSS v4.3 container query container features', () => {
     expect(twMerge('@container-size/[sidebar] @container-normal/(--container-name)')).toBe(
         '@container-normal/(--container-name)',
     )
+    expect(twMerge('@container/sidebar @container-[size]/content')).toBe(
+        '@container-[size]/content',
+    )
+    expect(twMerge('@container-(--container-type)/sidebar @container-normal')).toBe(
+        '@container-(--container-type)/sidebar @container-normal',
+    )
+    expect(twMerge('@container-normal @container-[size]/sidebar')).toBe('@container-[size]/sidebar')
     expect(twMerge('hover:@container hover:@container-size/sidebar')).toBe(
         'hover:@container-size/sidebar',
     )
