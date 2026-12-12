@@ -140,3 +140,23 @@ test('extendTailwindMerge overrides and extends correctly', () => {
     expect(tailwindMerge('mx-2 my-2 h-2 m-2')).toBe('m-2')
     expect(tailwindMerge('m-2 mx-2 my-2 h-2')).toBe('m-2 mx-2 my-2 h-2')
 })
+
+test('keeps custom class groups separate from matching variant prefixes', () => {
+    const merge = extendTailwindMerge<'hoveropacity' | 'hoverpx' | '!opacity'>({
+        extend: {
+            classGroups: {
+                hoveropacity: ['animate-emphasis', 'animate-subtle'],
+                hoverpx: ['layout-gutter'],
+                '!opacity': ['animate-fade'],
+            },
+        },
+    })
+
+    expect(merge('hover:opacity-50 animate-emphasis')).toBe('hover:opacity-50 animate-emphasis')
+    expect(merge('animate-emphasis hover:opacity-50')).toBe('animate-emphasis hover:opacity-50')
+    expect(merge('layout-gutter hover:p-2')).toBe('layout-gutter hover:p-2')
+    expect(merge('animate-fade opacity-50!')).toBe('animate-fade opacity-50!')
+    expect(merge('hover:opacity-30 animate-emphasis hover:opacity-50 animate-subtle')).toBe(
+        'hover:opacity-50 animate-subtle',
+    )
+})

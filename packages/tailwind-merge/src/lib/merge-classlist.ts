@@ -12,14 +12,8 @@ export const mergeClassList = (classList: string, configUtils: ConfigUtils) => {
         postfixLookupClassGroupIds,
     } = configUtils
 
-    /**
-     * Set of classGroupIds in following format:
-     * `{importantModifier}{variantModifiers}{classGroupId}`
-     * @example 'float'
-     * @example 'hover:focus:bg-color'
-     * @example 'md:!pr'
-     */
-    const classGroupsInConflict: string[] = []
+    const unmodifiedClassGroupsInConflict: string[] = []
+    let modifiedClassGroupsInConflict: string[] | undefined
     const classNames = classList.trim().split(SPLIT_CLASSES_REGEX)
 
     let result = ''
@@ -88,10 +82,18 @@ export const mergeClassList = (classList: string, configUtils: ConfigUtils) => {
                   ? modifiers[0]!
                   : sortModifiers(modifiers).join(':')
 
-        const modifierId = hasImportantModifier
-            ? variantModifier + IMPORTANT_MODIFIER
-            : variantModifier
-
+        // Encode the variant boundary so a custom group cannot look like a variant + group.
+        // Unmodified classes keep their plain group IDs in a separate array.
+        const modifierId = variantModifier
+            ? variantModifier.length +
+              (hasImportantModifier ? IMPORTANT_MODIFIER : ':') +
+              variantModifier
+            : hasImportantModifier
+              ? IMPORTANT_MODIFIER
+              : ''
+        const classGroupsInConflict = modifierId
+            ? (modifiedClassGroupsInConflict ??= [])
+            : unmodifiedClassGroupsInConflict
         const classId = modifierId + classGroupId
 
         if (classGroupsInConflict.indexOf(classId) > -1) {
