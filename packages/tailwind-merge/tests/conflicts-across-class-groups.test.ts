@@ -282,3 +282,12 @@ test('scale-none conflicts with the scale classes in both directions', () => {
     )
     expect(twMerge('scale-none hover:scale-x-50')).toBe('scale-none hover:scale-x-50')
 })
+
+test('container overrides an earlier width without dropping later width overrides', () => {
+    expect(twMerge('w-1/2 container')).toBe('container')
+    expect(twMerge('container w-1/2')).toBe('container w-1/2')
+    expect(twMerge('w-1/2 md:container')).toBe('w-1/2 md:container')
+    expect(twMerge('md:w-1/2 md:container')).toBe('md:container')
+    expect(twMerge('max-w-none size-8 container')).toBe('max-w-none size-8 container')
+    expect(twMerge('@container w-1/2')).toBe('@container w-1/2')
+})

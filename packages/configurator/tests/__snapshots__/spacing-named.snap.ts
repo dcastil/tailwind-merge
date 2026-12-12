@@ -1600,6 +1600,7 @@ export const getConfig = () => {
             'forced-color-adjust': [{ 'forced-color-adjust': ['auto', 'none'] }],
         },
         conflictingClassGroups: {
+            container: ['w'],
             'container-named': ['container-type'],
             overflow: ['overflow-x', 'overflow-y'],
             overscroll: ['overscroll-x', 'overscroll-y'],

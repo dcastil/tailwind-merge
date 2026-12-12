@@ -1646,6 +1646,7 @@ export const getConfig = () => {
             'utility.extend-touch-target': ['extend-touch-target'],
         },
         conflictingClassGroups: {
+            container: ['w'],
             'container-named': ['container-type'],
             overflow: ['overflow-x', 'overflow-y'],
             overscroll: ['overscroll-x', 'overscroll-y'],

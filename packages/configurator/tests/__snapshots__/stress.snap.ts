@@ -1840,6 +1840,7 @@ export const getConfig = () => {
             'utility.pulse': ['pulse', { pulse: [isAny] }],
         },
         conflictingClassGroups: {
+            container: ['w'],
             'container-named': ['container-type'],
             overflow: ['overflow-x', 'overflow-y'],
             overscroll: ['overscroll-x', 'overscroll-y'],
