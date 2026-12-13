@@ -2549,7 +2549,7 @@ export const getDefaultConfig = () => {
             mx: ['ms', 'me', 'mr', 'ml'],
             my: ['mbs', 'mbe', 'mt', 'mb'],
             size: ['w', 'h', 'inline-size', 'block-size'],
-            // Kept for compatibility although Tailwind CSS v4 doesn't need it: font sizes without a line-height modifier don't override an earlier `leading-*` class (see `conflictingClassGroupModifiers` below). Removing it in v3.7.1 changed merge results that projects relied on, so it was restored and stays until the next major version. Overriding it with an empty array opts into the Tailwind CSS v4 behavior, see the configuration docs.
+            // Kept for compatibility although Tailwind CSS v4 doesn't need it: font sizes without a line-height modifier don't override an earlier `leading-*` class (see `conflictingClassGroupModifiers` below). Removing it in v3.7.1 changed merge results that projects relied on, so it was restored and stays until the next major version. Setting `tailwindCssV4FontSizeBehavior` to `true` (or overriding it with an empty array) opts into the Tailwind CSS v4 behavior, see the configuration docs.
             'font-size': ['leading'],
             'fvn-normal': [
                 'fvn-ordinal',

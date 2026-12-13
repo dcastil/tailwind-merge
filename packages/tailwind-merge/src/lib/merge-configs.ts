@@ -9,6 +9,7 @@ export const mergeConfigs = <ClassGroupIds extends string, ThemeGroupIds extends
     {
         cacheSize,
         prefix,
+        tailwindCssV4FontSizeBehavior,
         experimentalParseClassName,
         extend = {},
         override = {},
@@ -16,6 +17,7 @@ export const mergeConfigs = <ClassGroupIds extends string, ThemeGroupIds extends
 ) => {
     overrideProperty(baseConfig, 'cacheSize', cacheSize)
     overrideProperty(baseConfig, 'prefix', prefix)
+    overrideProperty(baseConfig, 'tailwindCssV4FontSizeBehavior', tailwindCssV4FontSizeBehavior)
     overrideProperty(baseConfig, 'experimentalParseClassName', experimentalParseClassName)
 
     overrideConfigProperties(baseConfig.theme, override.theme)
