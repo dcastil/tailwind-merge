@@ -302,6 +302,13 @@ test('filter-none conflicts with the filter classes in both directions', () => {
     expect(twMerge('filter-none blur-sm grayscale')).toBe('blur-sm grayscale')
     expect(twMerge('hover:filter-none hover:blur-sm')).toBe('hover:blur-sm')
 
+    // An arbitrary `filter` value also comes after the other filter classes in Tailwind's stylesheet, so a later filter class removes it, even with `filter-none` in between.
+    expect(twMerge('filter-[blur(7px)] brightness-150')).toBe('brightness-150')
+    expect(twMerge('filter-(--my-filter) blur-sm')).toBe('blur-sm')
+    expect(twMerge('filter-[blur(7px)] filter-none brightness-150')).toBe('brightness-150')
+    // `filter` sets the same `filter` value as the other filter classes, so it can go as well.
+    expect(twMerge('filter blur-sm')).toBe('blur-sm')
+
     // `filter-none` still merges with the other `filter` classes.
     expect(twMerge('filter-none filter')).toBe('filter')
     expect(twMerge('filter filter-none')).toBe('filter-none')
@@ -314,7 +321,6 @@ test('filter-none conflicts with the filter classes in both directions', () => {
     )
     expect(twMerge('filter-none drop-shadow-none')).toBe('drop-shadow-none')
     expect(twMerge('drop-shadow-none filter-none')).toBe('filter-none')
-    expect(twMerge('filter blur-sm')).toBe('filter blur-sm')
     expect(twMerge('blur-sm filter')).toBe('blur-sm filter')
     expect(twMerge('filter-none drop-shadow-red-500')).toBe('filter-none drop-shadow-red-500')
     expect(twMerge('drop-shadow-red-500 filter-none')).toBe('drop-shadow-red-500 filter-none')
@@ -343,6 +349,15 @@ test('backdrop-filter-none conflicts with the backdrop filter classes in both di
         'hover:backdrop-blur-sm',
     )
 
+    // An arbitrary `backdrop-filter` value also comes after the other backdrop filter classes in Tailwind's stylesheet, so a later backdrop filter class removes it, even with `backdrop-filter-none` in between.
+    expect(twMerge('backdrop-filter-[blur(7px)] backdrop-brightness-150')).toBe(
+        'backdrop-brightness-150',
+    )
+    expect(
+        twMerge('backdrop-filter-[blur(7px)] backdrop-filter-none backdrop-brightness-150'),
+    ).toBe('backdrop-brightness-150')
+    expect(twMerge('backdrop-filter backdrop-blur-sm')).toBe('backdrop-blur-sm')
+
     // `backdrop-filter-none` still merges with the other `backdrop-filter` classes.
     expect(twMerge('backdrop-filter-none backdrop-filter')).toBe('backdrop-filter')
     expect(twMerge('backdrop-filter backdrop-filter-none')).toBe('backdrop-filter-none')
@@ -354,7 +369,6 @@ test('backdrop-filter-none conflicts with the backdrop filter classes in both di
     expect(twMerge('backdrop-blur-sm backdrop-brightness-50 backdrop-opacity-50')).toBe(
         'backdrop-blur-sm backdrop-brightness-50 backdrop-opacity-50',
     )
-    expect(twMerge('backdrop-filter backdrop-blur-sm')).toBe('backdrop-filter backdrop-blur-sm')
     expect(twMerge('backdrop-blur-sm backdrop-filter')).toBe('backdrop-blur-sm backdrop-filter')
     expect(twMerge('backdrop-filter-none hover:backdrop-blur-sm')).toBe(
         'backdrop-filter-none hover:backdrop-blur-sm',
