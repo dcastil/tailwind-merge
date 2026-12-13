@@ -190,6 +190,28 @@ test('supports Tailwind CSS v4.1 features', () => {
     expect(twMerge('drop-shadow-2xl drop-shadow-[shadow:foo]')).toBe('drop-shadow-[shadow:foo]')
 })
 
+test('merges arbitrary text shadow variables and none with text shadow sizes, not colors', () => {
+    expect(twMerge('text-shadow-md text-shadow-[var(--example-shadow)]')).toBe(
+        'text-shadow-[var(--example-shadow)]',
+    )
+    expect(twMerge('text-shadow-[var(--example-shadow,none)] text-shadow-lg')).toBe(
+        'text-shadow-lg',
+    )
+    expect(twMerge('text-shadow-md text-shadow-[none]')).toBe('text-shadow-[none]')
+    expect(twMerge('text-shadow-red-500 text-shadow-[var(--example-shadow)]')).toBe(
+        'text-shadow-red-500 text-shadow-[var(--example-shadow)]',
+    )
+    expect(twMerge('text-shadow-red-500 text-shadow-[none]')).toBe(
+        'text-shadow-red-500 text-shadow-[none]',
+    )
+    expect(twMerge('text-shadow-red-500 text-shadow-[color:var(--example-color)]')).toBe(
+        'text-shadow-[color:var(--example-color)]',
+    )
+    expect(twMerge('text-shadow-md text-shadow-(--example-shadow)')).toBe(
+        'text-shadow-(--example-shadow)',
+    )
+})
+
 test('supports Tailwind CSS v4.1.5 features', () => {
     expect(twMerge('h-12 h-lh')).toBe('h-lh')
     expect(twMerge('min-h-12 min-h-lh')).toBe('min-h-lh')
