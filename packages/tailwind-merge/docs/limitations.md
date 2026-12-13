@@ -113,6 +113,19 @@ twMerge('text-[theme(myCustomScale.value)] text-lg')
 twMerge('text-[length:theme(myCustomScale.value)] text-lg') // → 'text-lg'
 ```
 
+### Arbitrary values in `text-shadow-*` classes
+
+Tailwind compiles both `text-shadow-[var(--my-shadow)]` and `text-shadow-(--my-shadow)` to `text-shadow: var(--my-shadow)`. Likewise, `text-shadow-[none]` emits `text-shadow: none`. These classes override earlier shadow values, not shadow colors. To use a variable for the color, add the `color:` label; that emits `--tw-text-shadow-color` rather than `text-shadow`.
+
+```ts
+twMerge('text-shadow-md text-shadow-[var(--my-shadow)]') // → 'text-shadow-[var(--my-shadow)]'
+twMerge('text-shadow-md text-shadow-[none]') // → 'text-shadow-[none]'
+twMerge('text-shadow-red-500 text-shadow-[var(--my-shadow)]')
+// → 'text-shadow-red-500 text-shadow-[var(--my-shadow)]'
+twMerge('text-shadow-red-500 text-shadow-[color:var(--my-color)]')
+// → 'text-shadow-[color:var(--my-color)]'
+```
+
 ## Arbitrary properties don't merge with standard classes
 
 tailwind-merge does not resolve conflicts between arbitrary properties and their matching Tailwind classes to keep bundle size small.

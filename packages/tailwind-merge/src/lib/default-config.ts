@@ -30,6 +30,10 @@ import {
     isTshirtSize,
 } from './validators'
 
+// The bracket form of a text shadow variable sets the same property as its parenthesis shorthand.
+const isArbitraryTextShadow = (value: string) =>
+    (value.startsWith('[var(') && value.endsWith(')]')) || isArbitraryShadow(value)
+
 export const getDefaultConfig = () => {
     /**
      * Theme getters for theme variable namespaces
@@ -1678,9 +1682,10 @@ export const getDefaultConfig = () => {
                 {
                     'text-shadow': [
                         'none',
+                        '[none]',
                         themeTextShadow,
                         isArbitraryVariableShadow,
-                        isArbitraryShadow,
+                        isArbitraryTextShadow,
                     ],
                 },
             ],
