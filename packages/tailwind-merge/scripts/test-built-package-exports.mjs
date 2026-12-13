@@ -1,9 +1,12 @@
 import assert from 'assert'
 
-// Not ideal, but there seems to be no way to point the import resolver to the package.json file if this isn't a npm package.
-import { getDefaultConfig, twMerge } from '../dist/bundle-mjs.mjs'
-import { twMerge as twMergeEs5 } from '../dist/es5/bundle-mjs.mjs'
-import { createClassGroupUtils, createClassGroupLookup, createParseClassName } from '../dist/unstable-mjs.mjs'
+import { getDefaultConfig, twMerge } from 'tailwind-merge'
+import { twMerge as twMergeEs5 } from 'tailwind-merge/es5'
+import {
+    createClassGroupUtils,
+    createClassGroupLookup,
+    createParseClassName,
+} from 'tailwind-merge/unstable-do-not-import'
 
 assertBuiltTwMerge(twMerge)
 assertBuiltTwMerge(twMergeEs5)
