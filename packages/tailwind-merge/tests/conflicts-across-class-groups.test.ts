@@ -159,6 +159,19 @@ test('font-size classes override leading when the Tailwind CSS v4 option is disa
     expect(twMerge('leading-6 text-[1.5rem]')).toBe('text-[1.5rem]')
 })
 
+test('the Tailwind CSS v4 option keeps custom font-size conflicts', () => {
+    const twMerge = extendTailwindMerge({
+        tailwindCssV4FontSizeBehavior: true,
+        extend: {
+            conflictingClassGroups: {
+                'font-size': ['tracking'],
+            },
+        },
+    })
+
+    expect(twMerge('tracking-wide leading-6 text-lg')).toBe('leading-6 text-lg')
+})
+
 test('line-clamp classes do create conflicts correctly', () => {
     expect(twMerge('overflow-auto inline line-clamp-1')).toBe('line-clamp-1')
     expect(twMerge('line-clamp-1 overflow-auto inline')).toBe('line-clamp-1 overflow-auto inline')

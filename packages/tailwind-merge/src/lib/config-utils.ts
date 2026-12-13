@@ -10,11 +10,16 @@ export const createConfigUtils = (config: AnyConfig) => {
     // The Tailwind CSS v4 font-size behavior is opt-in until the next major version.
     // Resolve it here so it also applies to configs that don't pass through `mergeConfigs`.
     if (config.tailwindCssV4FontSizeBehavior) {
+        const fontSizeConflicts = config.conflictingClassGroups['font-size'] ?? []
+
         config = {
             ...config,
             conflictingClassGroups: {
                 ...config.conflictingClassGroups,
-                'font-size': [],
+                // Only drop the `leading` conflict; custom font-size conflicts stay.
+                'font-size': fontSizeConflicts.filter(
+                    (classGroupId) => classGroupId !== 'leading',
+                ),
             },
         }
     }

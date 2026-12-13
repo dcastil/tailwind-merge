@@ -340,7 +340,7 @@ export const twMerge = extendTailwindMerge({
 
 With this config, `twMerge('leading-6 text-lg')` and `twMerge('leading-6 text-[1.5rem]')` keep both classes, while `twMerge('leading-6 text-lg/7')` still returns `'text-lg/7'`.
 
-The option removes the `font-size` conflict from `conflictingClassGroups` internally. If you already remove that conflict with an `override`, that keeps working and has the same effect.
+The option removes only the `leading` conflict from the `font-size` group in `conflictingClassGroups`; custom conflicts you add to that group stay. If you already remove the `font-size` conflict with an `override`, that keeps working, but an empty override also removes custom conflicts in that group.
 
 ### Postfix lookup class groups
 
