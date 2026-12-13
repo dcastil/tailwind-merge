@@ -1,11 +1,17 @@
 const assert = require('assert')
 
-const { getDefaultConfig, twMerge } = require('..')
-const { twMerge: twMergeEs5 } = require('../dist/es5/bundle-cjs.js')
-const { createClassGroupUtils, createClassGroupLookup, createParseClassName } = require('../dist/unstable-cjs.js')
+const { getDefaultConfig, twMerge } = require('tailwind-merge')
+const { twMerge: twMergeEs5 } = require('tailwind-merge/es5')
+const {
+    createClassGroupUtils,
+    createClassGroupLookup,
+    createParseClassName,
+} = require('tailwind-merge/unstable-do-not-import')
 
 assertBuiltTwMerge(twMerge)
 assertBuiltTwMerge(twMergeEs5)
+// Check the legacy main field separately from the named exports.
+assertBuiltTwMerge(require('..').twMerge)
 assert(createClassGroupUtils(getDefaultConfig()).getClassGroupId('bg-red-500') === 'bg-color')
 assert(createParseClassName(getDefaultConfig())('hover:p-4').baseClassName === 'p-4')
 assert.deepStrictEqual(createClassGroupLookup(getDefaultConfig())('hover:p-4!'), [
