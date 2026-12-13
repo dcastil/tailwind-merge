@@ -1820,12 +1820,16 @@ export const getDefaultConfig = () => {
                     filter: [
                         // Deprecated since Tailwind CSS v3.0.0
                         '',
-                        'none',
                         isArbitraryVariable,
                         isArbitraryValue,
                     ],
                 },
             ],
+            /**
+             * Filter None
+             * @see https://tailwindcss.com/docs/filter
+             */
+            'filter-none': ['filter-none'],
             /**
              * Blur
              * @see https://tailwindcss.com/docs/blur
@@ -1896,12 +1900,16 @@ export const getDefaultConfig = () => {
                     'backdrop-filter': [
                         // Deprecated since Tailwind CSS v3.0.0
                         '',
-                        'none',
                         isArbitraryVariable,
                         isArbitraryValue,
                     ],
                 },
             ],
+            /**
+             * Backdrop Filter None
+             * @see https://tailwindcss.com/docs/backdrop-filter
+             */
+            'backdrop-filter-none': ['backdrop-filter-none'],
             /**
              * Backdrop Blur
              * @see https://tailwindcss.com/docs/backdrop-blur
@@ -2665,6 +2673,52 @@ export const getDefaultConfig = () => {
             'mask-image-y-to-pos': ['mask-image-t-to-pos', 'mask-image-b-to-pos'],
             'mask-image-y-from-color': ['mask-image-t-from-color', 'mask-image-b-from-color'],
             'mask-image-y-to-color': ['mask-image-t-to-color', 'mask-image-b-to-color'],
+            // `filter-none` and arbitrary `filter` values set the `filter` property that every other filter utility declares as well, and Tailwind emits them after all of them.
+            filter: ['filter-none'],
+            'filter-none': [
+                'filter',
+                'blur',
+                'brightness',
+                'contrast',
+                'drop-shadow',
+                'grayscale',
+                'hue-rotate',
+                'invert',
+                'saturate',
+                'sepia',
+            ],
+            blur: ['filter', 'filter-none'],
+            brightness: ['filter', 'filter-none'],
+            contrast: ['filter', 'filter-none'],
+            'drop-shadow': ['filter', 'filter-none'],
+            grayscale: ['filter', 'filter-none'],
+            'hue-rotate': ['filter', 'filter-none'],
+            invert: ['filter', 'filter-none'],
+            saturate: ['filter', 'filter-none'],
+            sepia: ['filter', 'filter-none'],
+            // `backdrop-filter-none` and arbitrary `backdrop-filter` values do the same for the `backdrop-filter` property.
+            'backdrop-filter': ['backdrop-filter-none'],
+            'backdrop-filter-none': [
+                'backdrop-filter',
+                'backdrop-blur',
+                'backdrop-brightness',
+                'backdrop-contrast',
+                'backdrop-grayscale',
+                'backdrop-hue-rotate',
+                'backdrop-invert',
+                'backdrop-opacity',
+                'backdrop-saturate',
+                'backdrop-sepia',
+            ],
+            'backdrop-blur': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-brightness': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-contrast': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-grayscale': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-hue-rotate': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-invert': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-opacity': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-saturate': ['backdrop-filter', 'backdrop-filter-none'],
+            'backdrop-sepia': ['backdrop-filter', 'backdrop-filter-none'],
             // `scale-none` sets the `scale` property that every other scale utility declares as well, and Tailwind emits it after all of them.
             scale: ['scale-none'],
             'scale-x': ['scale-none'],
