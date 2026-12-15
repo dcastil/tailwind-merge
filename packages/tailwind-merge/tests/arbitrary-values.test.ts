@@ -133,6 +133,14 @@ test('handles ambiguous arbitrary values correctly', () => {
     )
 })
 
+test('keeps literal font families separate from font weights', () => {
+    expect(twMerge("font-bold font-['Open_Sans']")).toBe("font-bold font-['Open_Sans']")
+    expect(twMerge('font-[Inter] font-[600]')).toBe('font-[Inter] font-[600]')
+    expect(twMerge('font-serif font-[Open_Sans]')).toBe('font-[Open_Sans]')
+    expect(twMerge('font-["Open_Sans"] font-sans')).toBe('font-sans')
+    expect(twMerge('font-[Inter] font-[var(--weight)]')).toBe('font-[Inter] font-[var(--weight)]')
+})
+
 test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)')).toBe(
         'bg-(--other-red) bg-(position:-my-pos)',

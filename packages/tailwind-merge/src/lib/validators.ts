@@ -6,6 +6,8 @@ const tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/
 const lengthUnitRegex =
     /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/
 const fontRelativeLengthRegex = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/
+// Preserve weight keywords and functions like var() and calc() while letting literal font names through.
+const fontWeightRegex = /^(?:normal|bold|bolder|lighter)$|^[\w-]+\(/
 // Case-insensitive because CSS function names are, and includes Tailwind's `--alpha()` because it resolves to a color.
 const colorFunctionRegex =
     /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i
@@ -41,6 +43,10 @@ const isMaskPosition = (value: string) =>
 
 const isNever = () => false
 
+const isFontWeight = (value: string) => isNumber(value) || fontWeightRegex.test(value)
+
+const isFontFamily = (value: string) => !isFontWeight(value)
+
 const isShadow = (value: string) => shadowRegex.test(value)
 
 const isImage = (value: string) => imageRegex.test(value)
@@ -67,10 +73,11 @@ export const isArbitraryMaskPosition = (value: string) =>
 export const isArbitraryNumber = (value: string) =>
     getIsArbitraryValue(value, isLabelNumber, isNumber)
 
-export const isArbitraryWeight = (value: string) => getIsArbitraryValue(value, isLabelWeight, isAny)
+export const isArbitraryWeight = (value: string) =>
+    getIsArbitraryValue(value, isLabelWeight, isFontWeight)
 
 export const isArbitraryFamilyName = (value: string) =>
-    getIsArbitraryValue(value, isLabelFamilyName, isNever)
+    getIsArbitraryValue(value, isLabelFamilyName, isFontFamily)
 
 export const isArbitraryPosition = (value: string) =>
     getIsArbitraryValue(value, isLabelPosition, isNever)

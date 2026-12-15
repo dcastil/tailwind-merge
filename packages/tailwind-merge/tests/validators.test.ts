@@ -76,8 +76,11 @@ test('isNamedContainerQuery', () => {
 test('isArbitraryFamilyName', () => {
     expect(isArbitraryFamilyName('[family-name:Open_Sans]')).toBe(true)
     expect(isArbitraryFamilyName('[family-name:var(--my-font)]')).toBe(true)
+    expect(isArbitraryFamilyName('[Open_Sans]')).toBe(true)
+    expect(isArbitraryFamilyName("['Open_Sans',sans-serif]")).toBe(true)
 
-    expect(isArbitraryFamilyName('[Open_Sans]')).toBe(false)
+    expect(isArbitraryFamilyName('[400]')).toBe(false)
+    expect(isArbitraryFamilyName('[var(--weight)]')).toBe(false)
     expect(isArbitraryFamilyName('[number:400]')).toBe(false)
     expect(isArbitraryFamilyName('[weight:400]')).toBe(false)
     expect(isArbitraryFamilyName('family-name:test')).toBe(false)
@@ -207,7 +210,11 @@ test('isArbitraryWeight', () => {
     expect(isArbitraryWeight('[number:var(--my-weight)]')).toBe(true)
     expect(isArbitraryWeight('[400]')).toBe(true)
     expect(isArbitraryWeight('[bold]')).toBe(true)
+    expect(isArbitraryWeight('[var(--weight)]')).toBe(true)
+    expect(isArbitraryWeight('[calc(400_+_100)]')).toBe(true)
 
+    expect(isArbitraryWeight('[Inter]')).toBe(false)
+    expect(isArbitraryWeight('["Open_Sans"]')).toBe(false)
     expect(isArbitraryWeight('[family-name:test]')).toBe(false)
     expect(isArbitraryWeight('weight:400')).toBe(false)
     expect(isArbitraryWeight('(weight:400)')).toBe(false)
