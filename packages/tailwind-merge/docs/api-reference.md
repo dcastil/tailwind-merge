@@ -315,6 +315,7 @@ interface Validators {
     isArbitraryLength(value: string): boolean
     isArbitraryMaskPosition(value: string): boolean
     isArbitraryNumber(value: string): boolean
+    isArbitraryPercentage(value: string): boolean
     isArbitraryPosition(value: string): boolean
     isArbitraryShadow(value: string): boolean
     isArbitrarySize(value: string): boolean
@@ -372,6 +373,7 @@ These validators check arbitrary values (values in square brackets `[...]`):
 | `isArbitraryNumber`       | Checks for arbitrary numbers or `number:` labeled values                                  | `[450]`, `[number:var(--value)]`                                           | Font-weight, z-index              |
 | `isArbitraryWeight`       | Checks for arbitrary font weight values or `weight:`/`number:` labeled values             | `[400]`, `[bold]`, `[weight:var(--fw)]`                                    | Font-weight                       |
 | `isArbitraryFamilyName`   | Checks for `family-name:` labeled values                                                  | `[family-name:Open_Sans]`                                                  | Font-family                       |
+| `isArbitraryPercentage`   | Checks for `percentage:` labeled arbitrary values                                         | `[percentage:20%]`                                                         | Text-decoration thickness         |
 | `isArbitraryPosition`     | Checks for `position:` labeled values                                                     | `[position:200px_100px]`                                                   | Background-position               |
 | `isArbitraryMaskPosition` | Checks for lengths, numbers, angles, non-color functions, or any label except `color:`    | `[20px]`, `[.25turn]`, `[var(--position)]`                                 | Mask gradient stop positions      |
 | `isArbitrarySize`         | Checks for `size:` labeled values                                                         | `[size:200px_100px]`                                                       | Background-size                   |

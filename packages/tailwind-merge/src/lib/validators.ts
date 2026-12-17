@@ -72,6 +72,9 @@ export const isArbitraryWeight = (value: string) => getIsArbitraryValue(value, i
 export const isArbitraryFamilyName = (value: string) =>
     getIsArbitraryValue(value, isLabelFamilyName, isNever)
 
+export const isArbitraryPercentage = (value: string) =>
+    getIsArbitraryValue(value, isLabelPercentage, isNever)
+
 export const isArbitraryPosition = (value: string) =>
     getIsArbitraryValue(value, isLabelPosition, isNever)
 
@@ -143,6 +146,8 @@ const getIsArbitraryVariable = (
 }
 
 // Labels
+
+const isLabelPercentage = (label: string) => label === 'percentage'
 
 const isLabelPosition = (label: string) => label === 'position' || label === 'percentage'
 
