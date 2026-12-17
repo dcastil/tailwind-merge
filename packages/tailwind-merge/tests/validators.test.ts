@@ -10,6 +10,7 @@ const {
     isArbitraryLength,
     isArbitraryMaskPosition,
     isArbitraryNumber,
+    isArbitraryPercentage,
     isArbitraryPosition,
     isArbitraryShadow,
     isArbitrarySize,
@@ -173,6 +174,14 @@ test('isArbitraryMaskPosition', () => {
     expect(isArbitraryMaskPosition('[--alpha(red/50%)]')).toBe(false)
     expect(isArbitraryMaskPosition('20%')).toBe(false)
     expect(isArbitraryMaskPosition('(length:--position)')).toBe(false)
+})
+
+test('isArbitraryPercentage', () => {
+    expect(isArbitraryPercentage('[percentage:20%]')).toBe(true)
+    expect(isArbitraryPercentage('[percentage:var(--thickness)]')).toBe(true)
+    expect(isArbitraryPercentage('[position:var(--color)]')).toBe(false)
+    expect(isArbitraryPercentage('[20%]')).toBe(false)
+    expect(isArbitraryPercentage('(percentage:--thickness)')).toBe(false)
 })
 
 test('isArbitraryPosition', () => {

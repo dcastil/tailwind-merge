@@ -107,6 +107,15 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('decoration-(percentage:--my-thickness) decoration-red-500')).toBe(
         'decoration-(percentage:--my-thickness) decoration-red-500',
     )
+    expect(twMerge('decoration-[percentage:20%] decoration-red-500')).toBe(
+        'decoration-[percentage:20%] decoration-red-500',
+    )
+    expect(twMerge('decoration-2 decoration-[percentage:var(--thickness)]')).toBe(
+        'decoration-[percentage:var(--thickness)]',
+    )
+    expect(twMerge('decoration-[position:var(--color)] decoration-2')).toBe(
+        'decoration-[position:var(--color)] decoration-2',
+    )
     expect(twMerge('decoration-(color:--my-color) decoration-2')).toBe(
         'decoration-(color:--my-color) decoration-2',
     )
@@ -366,9 +375,7 @@ test('supports Tailwind CSS v4.3 container query container features', () => {
 
     expect(twMerge('@container @container-size/sidebar')).toBe('@container-size/sidebar')
     expect(twMerge('@container-normal @container-size/sidebar')).toBe('@container-size/sidebar')
-    expect(twMerge('@container-size/sidebar @container')).toBe(
-        '@container-size/sidebar @container',
-    )
+    expect(twMerge('@container-size/sidebar @container')).toBe('@container-size/sidebar @container')
     expect(twMerge('@container/sidebar @container-normal')).toBe(
         '@container/sidebar @container-normal',
     )
