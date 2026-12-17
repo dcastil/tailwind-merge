@@ -72,6 +72,10 @@ export const isArbitraryWeight = (value: string) => getIsArbitraryValue(value, i
 export const isArbitraryFamilyName = (value: string) =>
     getIsArbitraryValue(value, isLabelFamilyName, isNever)
 
+export const isArbitraryOutlineWidth = (value: string) =>
+    getIsArbitraryValue(value, isLabelOutlineWidth, isLengthOnly) ||
+    getIsArbitraryVariable(value, isLabelOutlineWidth)
+
 export const isArbitraryPosition = (value: string) =>
     getIsArbitraryValue(value, isLabelPosition, isNever)
 
@@ -149,6 +153,9 @@ const isLabelPosition = (label: string) => label === 'position' || label === 'pe
 const isLabelImage = (label: string) => label === 'image' || label === 'url'
 
 const isLabelSize = (label: string) => label === 'length' || label === 'size' || label === 'bg-size'
+
+const isLabelOutlineWidth = (label: string) =>
+    label === 'length' || label === 'number' || label === 'percentage'
 
 const isLabelLength = (label: string) => label === 'length'
 

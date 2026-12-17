@@ -8,6 +8,7 @@ import {
     isArbitraryLength,
     isArbitraryMaskPosition,
     isArbitraryNumber,
+    isArbitraryOutlineWidth,
     isArbitraryPosition,
     isArbitraryShadow,
     isArbitrarySize,
@@ -1574,9 +1575,7 @@ export const getDefaultConfig = () => {
              * Outline Width
              * @see https://tailwindcss.com/docs/outline-width
              */
-            'outline-w': [
-                { outline: ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
-            ],
+            'outline-w': [{ outline: ['', isNumber, isArbitraryOutlineWidth] }],
             /**
              * Outline Color
              * @see https://tailwindcss.com/docs/outline-color

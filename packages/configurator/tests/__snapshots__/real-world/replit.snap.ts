@@ -29,6 +29,7 @@ export const getConfig = () => {
         isArbitrarySize,
         isArbitraryVariableImage,
         isArbitraryImage,
+        isArbitraryOutlineWidth,
         isArbitraryVariableShadow,
         isArbitraryShadow,
         isArbitraryVariableMaskPosition,
@@ -1527,7 +1528,7 @@ export const getConfig = () => {
                 'outline-offset-thin',
             ],
             'outline-w': [
-                { outline: ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { outline: ['', isNumber, isArbitraryOutlineWidth] },
                 'outline-regular',
                 'outline-thick',
                 'outline-thicker',
