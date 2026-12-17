@@ -29,6 +29,7 @@ export const getConfig = () => {
         isArbitrarySize,
         isArbitraryVariableImage,
         isArbitraryImage,
+        isArbitraryOutlineWidth,
         isArbitraryVariableShadow,
         isArbitraryShadow,
         isArbitraryVariableMaskPosition,
@@ -1388,7 +1389,7 @@ export const getConfig = () => {
             ],
             'outline-style': [{ outline: ['solid', 'dashed', 'dotted', 'double', 'none', 'hidden'] }],
             'outline-offset': [{ 'outline-offset': [isNumber, isArbitraryVariable, isArbitraryValue] }],
-            'outline-w': [{ outline: ['', isNumber, isArbitraryVariableLength, isArbitraryLength] }],
+            'outline-w': [{ outline: ['', isNumber, isArbitraryOutlineWidth] }],
             'outline-color': [{ outline: [...scaleColor, isArbitraryVariable, isArbitraryValue] }],
             shadow: [
                 {

@@ -315,6 +315,7 @@ interface Validators {
     isArbitraryLength(value: string): boolean
     isArbitraryMaskPosition(value: string): boolean
     isArbitraryNumber(value: string): boolean
+    isArbitraryOutlineWidth(value: string): boolean
     isArbitraryPosition(value: string): boolean
     isArbitraryShadow(value: string): boolean
     isArbitrarySize(value: string): boolean
@@ -377,6 +378,8 @@ These validators check arbitrary values (values in square brackets `[...]`):
 | `isArbitrarySize`         | Checks for `size:` labeled values                                                         | `[size:200px_100px]`                                                       | Background-size                   |
 | `isArbitraryImage`        | Checks for image-like values (starts with `image:`, `url:`, `linear-gradient(`, etc.)     | `[url('/path.png')]`, `[image:var(--img)]`                                 | Background-image                  |
 | `isArbitraryShadow`       | Checks for shadow patterns (two lengths separated by underscore, optionally with `inset`) | `[0_35px_60px_-15px_rgba(0,0,0,0.3)]`, `[inset_0_4px_8px_rgba(0,0,0,0.1)]` | Box-shadow, text-shadow           |
+
+`isArbitraryOutlineWidth` also accepts the parenthesized CSS-variable syntax. Both forms recognize the `length:`, `number:`, and `percentage:` labels for outline widths; unlabeled bracket values retain length inference.
 
 ### Arbitrary Variable Validators
 
