@@ -93,8 +93,8 @@ twMerge('bg-[size:30%_30%] bg-cover') // → 'bg-cover'
 
 Required labels:
 
-- `background-position`: use `position:` prefix (e.g., `bg-[position:30%_30%]`)
-- `background-size`: use `length:`, `size:`, or `percentage:` prefix (e.g., `bg-[size:200px_100px]`)
+- `background-position`: use `position:` or `percentage:` (e.g., `bg-[position:30%_30%]` or `bg-[percentage:var(--x)]`)
+- `background-size`: use `length:` or `size:` (e.g., `bg-[size:200px_100px]`)
 
 ### Arbitrary values in `text-*` classes
 
