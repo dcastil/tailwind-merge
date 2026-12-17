@@ -77,6 +77,7 @@ test('isArbitraryFamilyName', () => {
     expect(isArbitraryFamilyName('[family-name:Open_Sans]')).toBe(true)
     expect(isArbitraryFamilyName('[family-name:var(--my-font)]')).toBe(true)
     expect(isArbitraryFamilyName('[Open_Sans]')).toBe(true)
+    expect(isArbitraryFamilyName("['42dot_Sans']")).toBe(true)
     expect(isArbitraryFamilyName("['Open_Sans',sans-serif]")).toBe(true)
 
     expect(isArbitraryFamilyName('[400]')).toBe(false)

@@ -6,8 +6,8 @@ const tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/
 const lengthUnitRegex =
     /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/
 const fontRelativeLengthRegex = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/
-// Preserve weight keywords and functions like var() and calc() while letting literal font names through.
-const fontWeightRegex = /^(?:normal|bold|bolder|lighter)$|^[\w-]+\(/
+// Tailwind treats a leading digit as a weight, even when an underscore encodes a trailing space.
+const fontWeightRegex = /^(?:\d|(?:normal|bold|bolder|lighter)$|[\w-]+\()/
 // Case-insensitive because CSS function names are, and includes Tailwind's `--alpha()` because it resolves to a color.
 const colorFunctionRegex =
     /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i

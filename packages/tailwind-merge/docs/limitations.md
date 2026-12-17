@@ -65,7 +65,7 @@ Required labels:
 - `font-family`: use `family-name:` prefix (e.g., `font-(family-name:--my-font)`)
 - `font-weight`: no label needed, but you can use `weight:` or `number:` for clarity (e.g., `font-(weight:--my-weight)`)
 
-Literal font names in square brackets can be used without a label:
+Literal font names in square brackets can be used without a label. Quote names that start with a digit, as in `font-['42dot_Sans']`.
 
 ```ts
 twMerge('font-serif font-bold font-[Open_Sans]')
