@@ -143,6 +143,16 @@ test('keeps literal font families separate from font weights', () => {
     expect(twMerge('font-[Inter] font-[var(--weight)]')).toBe('font-[Inter] font-[var(--weight)]')
 })
 
+test.each(['normal', 'bold', 'bolder', 'lighter'])(
+    'treats font-[%s] as a font family',
+    (keyword) => {
+        const family = `font-[${keyword}]`
+        expect(twMerge('font-bold', family)).toBe(`font-bold ${family}`)
+        expect(twMerge(family, 'font-bold')).toBe(`${family} font-bold`)
+        expect(twMerge('font-serif', family)).toBe(family)
+    },
+)
+
 test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)')).toBe(
         'bg-(--other-red) bg-(position:-my-pos)',
