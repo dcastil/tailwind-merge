@@ -65,10 +65,17 @@ Required labels:
 - `font-family`: use `family-name:` prefix (e.g., `font-(family-name:--my-font)`)
 - `font-weight`: no label needed, but you can use `weight:` or `number:` for clarity (e.g., `font-(weight:--my-weight)`)
 
-The same applies to arbitrary values with square brackets:
+Literal font names in square brackets can be used without a label. Quote names that start with a digit, as in `font-['42dot_Sans']`.
 
 ```ts
-// ⚠️ Unlabeled arbitrary values default to font-weight
+twMerge('font-serif font-bold font-[Open_Sans]')
+// → 'font-bold font-[Open_Sans]'
+```
+
+For CSS variables in square brackets, use the same labels as above:
+
+```ts
+// ⚠️ Unlabeled CSS variables default to font-weight
 twMerge('font-[var(--family)] font-[var(--weight)]')
 // → 'font-[var(--weight)]'
 
