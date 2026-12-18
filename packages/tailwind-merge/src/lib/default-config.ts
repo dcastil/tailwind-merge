@@ -30,6 +30,9 @@ import {
     isTshirtSize,
 } from './validators'
 
+const isArbitraryStrokeWidthHint = (value: string) =>
+    /^\[percentage:.+\]$|^\((?:number|percentage):.+\)$/.test(value)
+
 export const getDefaultConfig = () => {
     /**
      * Theme getters for theme variable namespaces
@@ -2500,6 +2503,7 @@ export const getDefaultConfig = () => {
                         isArbitraryVariableLength,
                         isArbitraryLength,
                         isArbitraryNumber,
+                        isArbitraryStrokeWidthHint,
                     ],
                 },
             ],
