@@ -361,6 +361,8 @@ These validators check for basic patterns and types:
 | `isPercent`             | Matches percentage values                                                                                                | `12.5%`, `50%`                               |
 | `isTshirtSize`          | Matches T-shirt sizes, optionally with number prefix                                                                     | `sm`, `xl`, `2xl`                            |
 
+`isArbitraryStrokeWidthHint` matches bracketed `percentage:` and parenthesized `number:` or `percentage:` hints used by SVG stroke width.
+
 ### Arbitrary Value Validators
 
 These validators check arbitrary values (values in square brackets `[...]`):

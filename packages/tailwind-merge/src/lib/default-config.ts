@@ -11,6 +11,7 @@ import {
     isArbitraryPosition,
     isArbitraryShadow,
     isArbitrarySize,
+    isArbitraryStrokeWidthHint,
     isArbitraryValue,
     isArbitraryVariable,
     isArbitraryVariableFamilyName,
@@ -29,9 +30,6 @@ import {
     isPercent,
     isTshirtSize,
 } from './validators'
-
-const isArbitraryStrokeWidthHint = (value: string) =>
-    /^\[percentage:.+\]$|^\((?:number|percentage):.+\)$/.test(value)
 
 export const getDefaultConfig = () => {
     /**

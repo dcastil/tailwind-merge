@@ -34,6 +34,7 @@ export const getConfig = () => {
         isArbitraryVariableMaskPosition,
         isArbitraryMaskPosition,
         isArbitraryNumber,
+        isArbitraryStrokeWidthHint,
     } = v
 
     /** The bare `--spacing` multiplier is set, which makes every number a valid spacing value (e.g. p-13). */
@@ -1634,7 +1635,13 @@ export const getConfig = () => {
             fill: [{ fill: ['none', ...scaleColor, isArbitraryVariable, isArbitraryValue] }],
             'stroke-w': [
                 {
-                    stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber],
+                    stroke: [
+                        isNumber,
+                        isArbitraryVariableLength,
+                        isArbitraryLength,
+                        isArbitraryNumber,
+                        isArbitraryStrokeWidthHint,
+                    ],
                 },
             ],
             stroke: [{ stroke: ['none', ...scaleColor, isArbitraryVariable, isArbitraryValue] }],
