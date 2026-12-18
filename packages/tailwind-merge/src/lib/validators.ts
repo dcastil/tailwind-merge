@@ -56,6 +56,9 @@ export const isNamedContainerQuery = (value: string) =>
 
 export const isArbitrarySize = (value: string) => getIsArbitraryValue(value, isLabelSize, isNever)
 
+export const isArbitraryStrokeWidthHint = (value: string) =>
+    /^\[percentage:.+\]$|^\((?:number|percentage):.+\)$/.test(value)
+
 export const isArbitraryValue = (value: string) => arbitraryValueRegex.test(value)
 
 export const isArbitraryLength = (value: string) =>
