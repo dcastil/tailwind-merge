@@ -42,6 +42,7 @@ const createClassPartObject = (
 })
 
 const CLASS_PART_SEPARATOR = '-'
+const CLASS_PART_SEPARATOR_CODE = 45 // '-'
 
 const EMPTY_CONFLICTS: readonly AnyClassGroupIds[] = []
 // I use two dots here because one dot is used as prefix for class groups in plugins
@@ -56,10 +57,10 @@ export const createClassGroupUtils = (config: AnyConfig) => {
             return getGroupIdForArbitraryProperty(className)
         }
 
-        const classParts = className.split(CLASS_PART_SEPARATOR)
-        // Classes like `-inset-1` produce an empty string as first classPart. We assume that classes for negative values are used correctly and skip it.
-        const startIndex = classParts[0] === '' && classParts.length > 1 ? 1 : 0
-        return getGroupRecursive(classParts, startIndex, classMap)
+        // Classes like `-inset-1` start with an empty class part. We assume that classes for negative values are used correctly and skip it.
+        // Class parts are read in place by position instead of splitting the class name into an array.
+        const startPosition = className.charCodeAt(0) === CLASS_PART_SEPARATOR_CODE ? 1 : 0
+        return getGroupRecursive(className, startPosition, classMap)
     }
 
     const getConflictingClassGroupIds = (
@@ -91,21 +92,27 @@ export const createClassGroupUtils = (config: AnyConfig) => {
     }
 }
 
+/**
+ * `position` is the start of the current class part in `className`. A position past the end
+ * means there are no class parts left.
+ */
 const getGroupRecursive = (
-    classParts: string[],
-    startIndex: number,
+    className: string,
+    position: number,
     classPartObject: ClassPartObject,
 ): AnyClassGroupIds | undefined => {
-    const classPathsLength = classParts.length - startIndex
-    if (classPathsLength === 0) {
+    const classNameLength = className.length
+    if (position > classNameLength) {
         return classPartObject.classGroupId
     }
 
-    const currentClassPart = classParts[startIndex]!
-    const nextClassPartObject = classPartObject.nextPart.get(currentClassPart)
+    let partEnd = className.indexOf(CLASS_PART_SEPARATOR, position)
+    if (partEnd === -1) partEnd = classNameLength
+
+    const nextClassPartObject = classPartObject.nextPart.get(className.slice(position, partEnd))
 
     if (nextClassPartObject) {
-        const result = getGroupRecursive(classParts, startIndex + 1, nextClassPartObject)
+        const result = getGroupRecursive(className, partEnd + 1, nextClassPartObject)
         if (result) return result
     }
 
@@ -114,11 +121,8 @@ const getGroupRecursive = (
         return undefined
     }
 
-    // Build classRest string efficiently by joining from startIndex onwards
-    const classRest =
-        startIndex === 0
-            ? classParts.join(CLASS_PART_SEPARATOR)
-            : classParts.slice(startIndex).join(CLASS_PART_SEPARATOR)
+    // The rest of the class name from the current class part onwards
+    const classRest = position === 0 ? className : className.slice(position)
     const validatorsLength = validators.length
 
     for (let i = 0; i < validatorsLength; i++) {
