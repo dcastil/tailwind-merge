@@ -477,6 +477,33 @@ twMerge('border-custom-color border-brand-primary') // → 'border-brand-primary
 
 This applies to all color utilities: `bg-*`, `text-*`, `border-*`, `ring-*`, etc.
 
+#### Example: Adding a named z-index utility
+
+Tailwind CSS can generate `z-modal` from a custom `--z-index-modal` theme variable:
+
+```css
+@theme {
+    --z-index-modal: 100;
+}
+```
+
+The default tailwind-merge config has no `zIndex` theme key. Extend the existing `z` class group with the suffix `modal` so the named utility conflicts with built-in z-index utilities:
+
+```ts
+import { extendTailwindMerge } from 'tailwind-merge'
+
+const customTwMerge = extendTailwindMerge({
+    extend: {
+        classGroups: {
+            z: [{ z: ['modal'] }],
+        },
+    },
+})
+
+customTwMerge('z-modal z-0') // → 'z-0'
+customTwMerge('z-0 z-modal') // → 'z-modal'
+```
+
 ### Extending the tailwind-merge config
 
 If you only need to slightly modify the default tailwind-merge config, [`extendTailwindMerge`](./api-reference.md#extendtailwindmerge) is the easiest way to extend the config. You provide it a `configExtension` object which gets [merged](./api-reference.md#mergeconfigs) with the default config. Therefore, all keys here are optional.

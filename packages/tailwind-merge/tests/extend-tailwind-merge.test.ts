@@ -34,6 +34,22 @@ test('extendTailwindMerge works correctly with single config', () => {
     expect(tailwindMerge('hover:focus:p-10 focus:hover:p-20')).toBe('focus:hover:p-20')
 })
 
+test('extendTailwindMerge recognizes named utilities added to the z-index group', () => {
+    const customTwMerge = extendTailwindMerge({
+        extend: {
+            classGroups: {
+                z: [{ z: ['modal'] }],
+            },
+        },
+    })
+
+    expect(customTwMerge('z-modal z-0')).toBe('z-0')
+    expect(customTwMerge('z-0 z-modal')).toBe('z-modal')
+    expect(customTwMerge('z-modal z-[7]')).toBe('z-[7]')
+    expect(customTwMerge('z-modal hover:z-0')).toBe('z-modal hover:z-0')
+    expect(customTwMerge('hover:z-modal hover:z-0')).toBe('hover:z-0')
+})
+
 test('extendTailwindMerge works corectly with multiple configs', () => {
     const tailwindMerge = extendTailwindMerge<string>(
         {
