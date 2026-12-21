@@ -42,6 +42,24 @@ twMerge('text-sm ui-text-special') // → 'text-sm ui-text-special'
 <Component className={twJoin(twMerge('text-lg', props.className), 'text-custom')} />
 ```
 
+## The default `twMerge` does not read custom `@utility` definitions
+
+Tailwind CSS can compile an `@utility` without the default `twMerge` knowing which classes conflict. If you define a `corner-shape-*` utility with `scoop` and `bevel` values, register those classes in the same [class group](./configuration.md#class-groups):
+
+```ts
+import { extendTailwindMerge, twMerge } from 'tailwind-merge'
+
+twMerge('corner-shape-scoop corner-shape-bevel') // Keeps both classes.
+
+const merge = extendTailwindMerge<'corner-shape'>({
+    extend: {
+        classGroups: { 'corner-shape': [{ 'corner-shape': ['scoop', 'bevel'] }] },
+    },
+})
+
+merge('corner-shape-scoop corner-shape-bevel') // Keeps only 'corner-shape-bevel'.
+```
+
 ## You need to use labels in ambiguous arbitrary value classes
 
 tailwind-merge detects the type of class by parsing the class name. Some arbitrary value patterns are ambiguous and need explicit labels.
