@@ -279,7 +279,7 @@ function mergeConfigs<ClassGroupIds extends string, ThemeGroupIds extends string
 ): GenericConfig
 ```
 
-Helper function to merge multiple tailwind-merge configs. Properties with the value `undefined` are skipped.
+Merges the extension into `baseConfig`, mutating and returning the same object. Properties with the value `undefined` are skipped. To keep independent configurations, start with a fresh base for each call.
 
 When using TypeScript, you need to pass a union of all class group IDs and theme group IDs used in `configExtension` as generic arguments to `mergeConfigs` or pass `string` to both arguments to allow any IDs.
 
