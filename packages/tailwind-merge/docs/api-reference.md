@@ -6,7 +6,7 @@ Reference to all exports of tailwind-merge.
 
 ```ts
 function twMerge(
-    ...classLists: Array<string | undefined | null | false | 0 | typeof classLists>
+    ...classLists: ClassNameValue[]
 ): string
 ```
 
@@ -18,7 +18,7 @@ If `twMerge` doesn't work for you, you can create your own custom merge function
 
 ```ts
 function twJoin(
-    ...classLists: Array<string | undefined | null | false | 0 | typeof classLists>
+    ...classLists: ClassNameValue[]
 ): string
 ```
 
@@ -445,7 +445,7 @@ TypeScript type for all theme group IDs defined in the default config of tailwin
 ## `ClassNameValue`
 
 ```ts
-type ClassNameValue = string | null | undefined | 0 | false | ClassNameValue[]
+type ClassNameValue = string | null | undefined | 0 | 0n | false | readonly ClassNameValue[]
 ```
 
 TypeScript type for arguments accepted by [`twMerge`](#twmerge) and [`twJoin`](#twjoin). You might want to use it if you wrap any of those with your own function.
