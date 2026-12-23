@@ -114,6 +114,13 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('shadow-inner shadow-lg')).toBe('shadow-lg')
     expect(twMerge('shadow-lg shadow-inner')).toBe('shadow-inner')
     expect(twMerge('shadow-initial shadow-inner')).toBe('shadow-initial shadow-inner')
+    // bg-gradient-to-* is deprecated in v4 but still sets background-image, so it conflicts with other background images and not with background colors
+    expect(twMerge('bg-red-500 bg-gradient-to-r')).toBe('bg-red-500 bg-gradient-to-r')
+    expect(twMerge('bg-gradient-to-r bg-red-500')).toBe('bg-gradient-to-r bg-red-500')
+    expect(twMerge('bg-gradient-to-r bg-linear-to-l')).toBe('bg-linear-to-l')
+    expect(twMerge('bg-linear-to-l bg-gradient-to-r')).toBe('bg-gradient-to-r')
+    expect(twMerge('bg-gradient-to-r bg-none')).toBe('bg-none')
+    expect(twMerge('bg-gradient-to-r bg-gradient-to-l')).toBe('bg-gradient-to-l')
 })
 
 test('supports Tailwind CSS v4.1 features', () => {

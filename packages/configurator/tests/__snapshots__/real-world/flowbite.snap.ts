@@ -966,6 +966,7 @@ export const getConfig = () => {
                                 isArbitraryVariable,
                                 isArbitraryValue,
                             ],
+                            gradient: [{ to: ['t', 'tr', 'r', 'br', 'b', 'bl', 'l', 'tl'] }],
                             radial: ['', isArbitraryVariable, isArbitraryValue],
                             conic: ['', isInteger, isArbitraryVariable, isArbitraryValue],
                         },
