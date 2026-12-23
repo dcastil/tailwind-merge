@@ -1290,6 +1290,8 @@ export const getDefaultConfig = () => {
                                 isArbitraryVariable,
                                 isArbitraryValue,
                             ],
+                            // Deprecated since Tailwind CSS v4.0.0
+                            gradient: [{ to: ['t', 'tr', 'r', 'br', 'b', 'bl', 'l', 'tl'] }],
                             radial: ['', isArbitraryVariable, isArbitraryValue],
                             conic: ['', isInteger, isArbitraryVariable, isArbitraryValue],
                         },
