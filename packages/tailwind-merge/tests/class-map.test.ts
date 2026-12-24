@@ -100,7 +100,12 @@ test('class map has correct class groups at first part', () => {
         contents: ['display'],
         contrast: ['contrast'],
         cursor: ['cursor'],
-        decoration: ['text-decoration-color', 'text-decoration-style', 'text-decoration-thickness'],
+        decoration: [
+            'box-decoration',
+            'text-decoration-color',
+            'text-decoration-style',
+            'text-decoration-thickness',
+        ],
         delay: ['delay'],
         diagonal: ['fvn-fraction'],
         divide: [

@@ -114,6 +114,16 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('shadow-inner shadow-lg')).toBe('shadow-lg')
     expect(twMerge('shadow-lg shadow-inner')).toBe('shadow-inner')
     expect(twMerge('shadow-initial shadow-inner')).toBe('shadow-initial shadow-inner')
+    // decoration-slice and decoration-clone are the deprecated names of box-decoration-*, so they conflict with those and not with text decoration utilities
+    expect(twMerge('decoration-red-500 decoration-clone')).toBe(
+        'decoration-red-500 decoration-clone',
+    )
+    expect(twMerge('decoration-clone decoration-red-500')).toBe(
+        'decoration-clone decoration-red-500',
+    )
+    expect(twMerge('decoration-slice decoration-clone')).toBe('decoration-clone')
+    expect(twMerge('box-decoration-slice decoration-clone')).toBe('decoration-clone')
+    expect(twMerge('decoration-clone box-decoration-slice')).toBe('box-decoration-slice')
 })
 
 test('supports Tailwind CSS v4.1 features', () => {
