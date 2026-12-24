@@ -321,8 +321,18 @@ export const getConfig = () => {
                     ],
                 },
             ],
-            grow: [{ grow: ['', isNumber, isArbitraryVariable, isArbitraryValue] }],
-            shrink: [{ shrink: ['', isNumber, isArbitraryVariable, isArbitraryValue] }],
+            grow: [
+                {
+                    grow: ['', isNumber, isArbitraryVariable, isArbitraryValue],
+                    'flex-grow': ['', isNumber, isArbitraryVariable, isArbitraryValue],
+                },
+            ],
+            shrink: [
+                {
+                    shrink: ['', isNumber, isArbitraryVariable, isArbitraryValue],
+                    'flex-shrink': ['', isNumber, isArbitraryVariable, isArbitraryValue],
+                },
+            ],
             order: [
                 {
                     order: [isInteger, 'first', 'last', 'none', isArbitraryVariable, isArbitraryValue],
@@ -853,7 +863,7 @@ export const getConfig = () => {
             'text-decoration-color': [{ decoration: [...scaleColor, isArbitraryVariable, isArbitraryValue] }],
             'underline-offset': [{ 'underline-offset': [isNumber, 'auto', isArbitraryVariable, isArbitraryValue] }],
             'text-transform': ['uppercase', 'lowercase', 'capitalize', 'normal-case'],
-            'text-overflow': ['text-ellipsis', 'text-clip'],
+            'text-overflow': ['text-ellipsis', 'text-clip', 'overflow-ellipsis'],
             truncate: ['truncate'],
             'text-wrap': [{ text: ['wrap', 'nowrap', 'balance', 'pretty'] }],
             indent: [{ indent: [isArbitraryVariable, isArbitraryValue, ...scaleSpacing] }],

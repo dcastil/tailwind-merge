@@ -75,6 +75,13 @@ test('supports Tailwind CSS v4.0 features', () => {
     expect(twMerge('bg-conic-10 bg-conic')).toBe('bg-conic')
     expect(twMerge('bg-radial bg-conic/decreasing')).toBe('bg-conic/decreasing')
     expect(twMerge('bg-red-500 bg-conic')).toBe('bg-red-500 bg-conic')
+    expect(twMerge('flex-grow grow-0')).toBe('grow-0')
+    expect(twMerge('grow-0 flex-grow')).toBe('flex-grow')
+    expect(twMerge('flex-grow-0 flex-grow')).toBe('flex-grow')
+    expect(twMerge('flex-shrink shrink-0')).toBe('shrink-0')
+    expect(twMerge('shrink-0 flex-shrink')).toBe('flex-shrink')
+    expect(twMerge('overflow-ellipsis text-clip')).toBe('text-clip')
+    expect(twMerge('overflow-ellipsis truncate')).toBe('truncate')
     expect(twMerge('ring-4 ring-orange inset-ring inset-ring-3 inset-ring-blue')).toBe(
         'ring-4 ring-orange inset-ring-3 inset-ring-blue',
     )
