@@ -115,7 +115,7 @@ export const getConfig = () => {
                 },
             ],
             'break-inside': [{ 'break-inside': ['auto', 'avoid', 'avoid-page', 'avoid-column'] }],
-            'box-decoration': [{ 'box-decoration': ['slice', 'clone'] }],
+            'box-decoration': [{ 'box-decoration': ['slice', 'clone'], decoration: ['slice', 'clone'] }],
             box: [{ box: ['border', 'content'] }],
             display: [
                 'block',
