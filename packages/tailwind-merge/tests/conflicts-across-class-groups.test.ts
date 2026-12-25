@@ -282,3 +282,54 @@ test('scale-none conflicts with the scale classes in both directions', () => {
     )
     expect(twMerge('scale-none hover:scale-x-50')).toBe('scale-none hover:scale-x-50')
 })
+
+test('transform-none conflicts with the transform classes in both directions', () => {
+    expect(twMerge('transform transform-none')).toBe('transform-none')
+    expect(twMerge('transform-gpu transform-none')).toBe('transform-none')
+    expect(twMerge('transform-cpu transform-none')).toBe('transform-none')
+    expect(twMerge('transform-[scale(2)] transform-none')).toBe('transform-none')
+    expect(twMerge('transform-(--my-transform) transform-none')).toBe('transform-none')
+    expect(twMerge('rotate-x-45 transform-none')).toBe('transform-none')
+    expect(twMerge('rotate-y-45 transform-none')).toBe('transform-none')
+    expect(twMerge('rotate-z-45 transform-none')).toBe('transform-none')
+    expect(twMerge('skew-6 transform-none')).toBe('transform-none')
+    expect(twMerge('skew-x-6 transform-none')).toBe('transform-none')
+    expect(twMerge('skew-y-6 transform-none')).toBe('transform-none')
+    expect(twMerge('rotate-x-45 rotate-y-12 skew-x-6 skew-y-3 transform-gpu transform-none')).toBe(
+        'transform-none',
+    )
+
+    // `transform-none` comes after the other transform classes in Tailwind's stylesheet, so it would win in the browser if both were kept.
+    expect(twMerge('transform-none transform')).toBe('transform')
+    expect(twMerge('transform-none transform-gpu')).toBe('transform-gpu')
+    expect(twMerge('transform-none transform-cpu')).toBe('transform-cpu')
+    expect(twMerge('transform-none transform-[scale(2)]')).toBe('transform-[scale(2)]')
+    expect(twMerge('transform-none transform-(--my-transform)')).toBe('transform-(--my-transform)')
+    expect(twMerge('transform-none rotate-x-45')).toBe('rotate-x-45')
+    expect(twMerge('transform-none rotate-y-45')).toBe('rotate-y-45')
+    expect(twMerge('transform-none rotate-z-45')).toBe('rotate-z-45')
+    expect(twMerge('transform-none skew-6')).toBe('skew-6')
+    expect(twMerge('transform-none skew-x-6')).toBe('skew-x-6')
+    expect(twMerge('transform-none skew-y-6')).toBe('skew-y-6')
+    expect(twMerge('transform-none -skew-x-12')).toBe('-skew-x-12')
+    expect(twMerge('transform-none rotate-x-[30deg]')).toBe('rotate-x-[30deg]')
+    expect(twMerge('transform-none skew-y-(--my-skew)')).toBe('skew-y-(--my-skew)')
+    expect(twMerge('transform-none rotate-x-45 skew-y-6')).toBe('rotate-x-45 skew-y-6')
+    expect(twMerge('hover:transform-none hover:skew-x-6')).toBe('hover:skew-x-6')
+
+    // Other transform utilities still compose with each other, and independent properties and variants stay untouched.
+    expect(twMerge('transform-gpu rotate-x-45 rotate-y-12 skew-x-6 skew-y-3')).toBe(
+        'transform-gpu rotate-x-45 rotate-y-12 skew-x-6 skew-y-3',
+    )
+    expect(twMerge('rotate-x-45 skew-x-6 transform-gpu')).toBe('rotate-x-45 skew-x-6 transform-gpu')
+    expect(twMerge('rotate-45 scale-50 translate-x-4 transform-none')).toBe(
+        'rotate-45 scale-50 translate-x-4 transform-none',
+    )
+    expect(twMerge('transform-none rotate-45 scale-50 translate-x-4')).toBe(
+        'transform-none rotate-45 scale-50 translate-x-4',
+    )
+    expect(twMerge('transform-3d transform-border origin-center transform-none')).toBe(
+        'transform-3d transform-border origin-center transform-none',
+    )
+    expect(twMerge('transform-none hover:skew-x-6')).toBe('transform-none hover:skew-x-6')
+})

@@ -1459,7 +1459,8 @@ export const getConfig = () => {
             skew: [{ skew: [isNumber, isArbitraryVariable, isArbitraryValue] }],
             'skew-x': [{ 'skew-x': [isNumber, isArbitraryVariable, isArbitraryValue] }],
             'skew-y': [{ 'skew-y': [isNumber, isArbitraryVariable, isArbitraryValue] }],
-            transform: [{ transform: [isArbitraryVariable, isArbitraryValue, '', 'none', 'gpu', 'cpu'] }],
+            transform: [{ transform: [isArbitraryVariable, isArbitraryValue, '', 'gpu', 'cpu'] }],
+            'transform-none': ['transform-none'],
             'transform-origin': [
                 {
                     origin: [
@@ -1671,6 +1672,14 @@ export const getConfig = () => {
             'scale-z': ['scale-none'],
             'scale-none': ['scale', 'scale-x', 'scale-y', 'scale-z', 'scale-3d'],
             'scale-3d': ['scale-none'],
+            'rotate-x': ['transform-none'],
+            'rotate-y': ['transform-none'],
+            'rotate-z': ['transform-none'],
+            skew: ['transform-none'],
+            'skew-x': ['transform-none'],
+            'skew-y': ['transform-none'],
+            transform: ['transform-none'],
+            'transform-none': ['transform', 'rotate-x', 'rotate-y', 'rotate-z', 'skew', 'skew-x', 'skew-y'],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': ['translate', 'translate-x', 'translate-y', 'translate-z', 'translate-3d'],
             'translate-x': ['translate-none'],
