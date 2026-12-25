@@ -2140,9 +2140,12 @@ export const getDefaultConfig = () => {
              * Transform
              * @see https://tailwindcss.com/docs/transform
              */
-            transform: [
-                { transform: [isArbitraryVariable, isArbitraryValue, '', 'none', 'gpu', 'cpu'] },
-            ],
+            transform: [{ transform: [isArbitraryVariable, isArbitraryValue, '', 'gpu', 'cpu'] }],
+            /**
+             * Transform None
+             * @see https://tailwindcss.com/docs/transform
+             */
+            'transform-none': ['transform-none'],
             /**
              * Transform Origin
              * @see https://tailwindcss.com/docs/transform-origin
@@ -2672,6 +2675,23 @@ export const getDefaultConfig = () => {
             'scale-z': ['scale-none'],
             'scale-none': ['scale', 'scale-x', 'scale-y', 'scale-z', 'scale-3d'],
             'scale-3d': ['scale-none'],
+            // `transform-none` sets the `transform` property that every other transform utility declares as well, and Tailwind emits it after all of them.
+            'rotate-x': ['transform-none'],
+            'rotate-y': ['transform-none'],
+            'rotate-z': ['transform-none'],
+            skew: ['transform-none'],
+            'skew-x': ['transform-none'],
+            'skew-y': ['transform-none'],
+            transform: ['transform-none'],
+            'transform-none': [
+                'transform',
+                'rotate-x',
+                'rotate-y',
+                'rotate-z',
+                'skew',
+                'skew-x',
+                'skew-y',
+            ],
             translate: ['translate-x', 'translate-y', 'translate-none'],
             'translate-none': [
                 'translate',
