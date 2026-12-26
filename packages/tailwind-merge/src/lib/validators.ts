@@ -35,6 +35,9 @@ const isLengthOnly = (value: string) =>
     (lengthUnitRegex.test(value) || fontRelativeLengthRegex.test(value)) &&
     !colorFunctionRegex.test(value)
 
+const isLineWidth = (value: string) =>
+    value === 'thin' || value === 'medium' || value === 'thick' || isLengthOnly(value)
+
 const isMaskPosition = (value: string) =>
     // Mask stops default to positions for variables and non-color CSS functions, including angles, so color functions need to be excluded explicitly.
     maskPositionRegex.test(value) && !colorFunctionRegex.test(value)
@@ -61,6 +64,9 @@ export const isArbitraryValue = (value: string) => arbitraryValueRegex.test(valu
 export const isArbitraryLength = (value: string) =>
     getIsArbitraryValue(value, isLabelLength, isLengthOnly)
 
+export const isArbitraryLineWidth = (value: string) =>
+    getIsArbitraryValue(value, isLabelLineWidth, isLineWidth)
+
 export const isArbitraryMaskPosition = (value: string) =>
     getIsArbitraryValue(value, isLabelMaskPosition, isMaskPosition)
 
@@ -84,6 +90,9 @@ export const isArbitraryVariable = (value: string) => arbitraryVariableRegex.tes
 
 export const isArbitraryVariableLength = (value: string) =>
     getIsArbitraryVariable(value, isLabelLength)
+
+export const isArbitraryVariableLineWidth = (value: string) =>
+    getIsArbitraryVariable(value, isLabelLineWidth)
 
 export const isArbitraryVariableMaskPosition = (value: string) =>
     getIsArbitraryVariable(value, isLabelMaskPosition, true)
@@ -151,6 +160,8 @@ const isLabelImage = (label: string) => label === 'image' || label === 'url'
 const isLabelSize = (label: string) => label === 'length' || label === 'size' || label === 'bg-size'
 
 const isLabelLength = (label: string) => label === 'length'
+
+const isLabelLineWidth = (label: string) => label === 'line-width' || isLabelLength(label)
 
 const isLabelMaskPosition = (label: string) => label !== 'color'
 

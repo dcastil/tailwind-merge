@@ -29,6 +29,8 @@ export const getConfig = () => {
         isArbitrarySize,
         isArbitraryVariableImage,
         isArbitraryImage,
+        isArbitraryVariableLineWidth,
+        isArbitraryLineWidth,
         isArbitraryVariableShadow,
         isArbitraryShadow,
         isArbitraryVariableMaskPosition,
@@ -1043,47 +1045,47 @@ export const getConfig = () => {
                 },
             ],
             'border-w': [
-                { border: ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { border: ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-hairline',
             ],
             'border-w-x': [
-                { 'border-x': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-x': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-x-hairline',
             ],
             'border-w-y': [
-                { 'border-y': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-y': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-y-hairline',
             ],
             'border-w-s': [
-                { 'border-s': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-s': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-s-hairline',
             ],
             'border-w-e': [
-                { 'border-e': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-e': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-e-hairline',
             ],
             'border-w-bs': [
-                { 'border-bs': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-bs': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-bs-hairline',
             ],
             'border-w-be': [
-                { 'border-be': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-be': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-be-hairline',
             ],
             'border-w-t': [
-                { 'border-t': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-t': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-t-hairline',
             ],
             'border-w-r': [
-                { 'border-r': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-r': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-r-hairline',
             ],
             'border-w-b': [
-                { 'border-b': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-b': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-b-hairline',
             ],
             'border-w-l': [
-                { 'border-l': ['', isNumber, isArbitraryVariableLength, isArbitraryLength] },
+                { 'border-l': ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] },
                 'border-l-hairline',
             ],
             'divide-x': [

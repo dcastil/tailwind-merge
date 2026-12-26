@@ -38,6 +38,22 @@ test('handles quarter-millimeter lengths correctly', () => {
     expect(twMerge('outline-[1Q] outline-red-500')).toBe('outline-[1Q] outline-red-500')
 })
 
+test('merges arbitrary border width keywords independently of colors', () => {
+    expect(twMerge('border-red-500 border-[thin]')).toBe('border-red-500 border-[thin]')
+    expect(twMerge('border-[thick] border-red-500')).toBe('border-[thick] border-red-500')
+    expect(twMerge('border-t-2 border-t-[medium]')).toBe('border-t-[medium]')
+    expect(twMerge('border-x-[thin] border-2')).toBe('border-2')
+    expect(twMerge('border-[thick] border-[thin]')).toBe('border-[thin]')
+})
+
+test('treats the line-width label as a border width', () => {
+    expect(twMerge('border-2 border-[line-width:var(--w)]')).toBe('border-[line-width:var(--w)]')
+    expect(twMerge('border-x-(line-width:--w) border-x-red-500')).toBe(
+        'border-x-(line-width:--w) border-x-red-500',
+    )
+    expect(twMerge('border-(--color) border-red-500')).toBe('border-red-500')
+})
+
 test('merges font-relative lengths independently of colors', () => {
     expect(twMerge('text-red-500 text-[1ic]')).toBe('text-red-500 text-[1ic]')
     expect(twMerge('text-[1ric] text-red-500')).toBe('text-[1ric] text-red-500')

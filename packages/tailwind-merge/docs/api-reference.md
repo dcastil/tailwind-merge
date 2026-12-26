@@ -313,6 +313,7 @@ interface Validators {
     isArbitraryFamilyName(value: string): boolean
     isArbitraryImage(value: string): boolean
     isArbitraryLength(value: string): boolean
+    isArbitraryLineWidth(value: string): boolean
     isArbitraryMaskPosition(value: string): boolean
     isArbitraryNumber(value: string): boolean
     isArbitraryPosition(value: string): boolean
@@ -323,6 +324,7 @@ interface Validators {
     isArbitraryVariableFamilyName(value: string): boolean
     isArbitraryVariableImage(value: string): boolean
     isArbitraryVariableLength(value: string): boolean
+    isArbitraryVariableLineWidth(value: string): boolean
     isArbitraryVariableMaskPosition(value: string): boolean
     isArbitraryVariablePosition(value: string): boolean
     isArbitraryVariableShadow(value: string): boolean
@@ -369,6 +371,7 @@ These validators check arbitrary values (values in square brackets `[...]`):
 | ------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------- |
 | `isArbitraryValue`        | Checks if value is enclosed in brackets                                                   | `[something]`                                                              | Generic arbitrary value detection |
 | `isArbitraryLength`       | Checks for arbitrary length values                                                        | `[3%]`, `[4px]`, `[length:var(--my-var)]`                                  | Width, height, spacing            |
+| `isArbitraryLineWidth`    | Checks for lengths, thin, medium, thick, or a `line-width:` label                         | `[thin]`, `[line-width:var(--w)]`                                          | Border widths                     |
 | `isArbitraryNumber`       | Checks for arbitrary numbers or `number:` labeled values                                  | `[450]`, `[number:var(--value)]`                                           | Font-weight, z-index              |
 | `isArbitraryWeight`       | Checks for arbitrary font weight values or `weight:`/`number:` labeled values             | `[400]`, `[bold]`, `[weight:var(--fw)]`                                    | Font-weight                       |
 | `isArbitraryFamilyName`   | Checks for `family-name:` labeled values                                                  | `[family-name:Open_Sans]`                                                  | Font-family                       |
@@ -386,6 +389,7 @@ These validators check arbitrary CSS variables (values in parentheses `(...)`):
 | --------------------------------- | ----------------------------------------------------------------- | --------------------------------------- | ---------------------------- |
 | `isArbitraryVariable`             | Checks if value is a CSS variable in parentheses                  | `(--my-var)`                            | Generic CSS variable         |
 | `isArbitraryVariableLength`       | Checks for variables with `length` label                          | `(length:--my-length)`                  | Length properties            |
+| `isArbitraryVariableLineWidth`    | Checks for variables with a `length:` or `line-width:` label      | `(line-width:--w)`                      | Border widths                |
 | `isArbitraryVariableSize`         | Checks for variables with `size`, `length`, or `percentage` label | `(size:--my-size)`                      | Size properties              |
 | `isArbitraryVariablePosition`     | Checks for variables with `position` label                        | `(position:--my-position)`              | Position properties          |
 | `isArbitraryVariableMaskPosition` | Checks for variables with any label except `color`, or no label   | `(length:--my-stop)`, `(--my-stop)`     | Mask gradient stop positions |
