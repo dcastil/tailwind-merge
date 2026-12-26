@@ -56,6 +56,9 @@ twMerge('text-[calc(1rem+2px)] text-lg') // → 'text-lg'
 // Length detected by unit
 twMerge('text-[14px] text-[16px]') // → 'text-[16px]'
 
+// Border width keywords (thin, medium, thick) don't conflict with border colors
+twMerge('border-red-500 border-[thin]') // → 'border-red-500 border-[thin]'
+
 // Color detected by hex format
 twMerge('text-[#ff0000] text-[#00ff00]') // → 'text-[#00ff00]'
 

@@ -6,6 +6,7 @@ import {
     isArbitraryFamilyName,
     isArbitraryImage,
     isArbitraryLength,
+    isArbitraryLineWidth,
     isArbitraryMaskPosition,
     isArbitraryNumber,
     isArbitraryPosition,
@@ -16,6 +17,7 @@ import {
     isArbitraryVariableFamilyName,
     isArbitraryVariableImage,
     isArbitraryVariableLength,
+    isArbitraryVariableLineWidth,
     isArbitraryVariableMaskPosition,
     isArbitraryVariablePosition,
     isArbitraryVariableShadow,
@@ -200,6 +202,8 @@ export const getDefaultConfig = () => {
         ] as const
     const scaleBorderWidth = () =>
         ['', isNumber, isArbitraryVariableLength, isArbitraryLength] as const
+    const scaleBorderSideWidth = () =>
+        ['', isNumber, isArbitraryVariableLineWidth, isArbitraryLineWidth] as const
     const scaleLineStyle = () => ['solid', 'dashed', 'dotted', 'double'] as const
     const scaleBlendMode = () =>
         [
@@ -1417,57 +1421,57 @@ export const getDefaultConfig = () => {
              * Border Width
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w': [{ border: scaleBorderWidth() }],
+            'border-w': [{ border: scaleBorderSideWidth() }],
             /**
              * Border Width Inline
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-x': [{ 'border-x': scaleBorderWidth() }],
+            'border-w-x': [{ 'border-x': scaleBorderSideWidth() }],
             /**
              * Border Width Block
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-y': [{ 'border-y': scaleBorderWidth() }],
+            'border-w-y': [{ 'border-y': scaleBorderSideWidth() }],
             /**
              * Border Width Inline Start
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-s': [{ 'border-s': scaleBorderWidth() }],
+            'border-w-s': [{ 'border-s': scaleBorderSideWidth() }],
             /**
              * Border Width Inline End
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-e': [{ 'border-e': scaleBorderWidth() }],
+            'border-w-e': [{ 'border-e': scaleBorderSideWidth() }],
             /**
              * Border Width Block Start
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-bs': [{ 'border-bs': scaleBorderWidth() }],
+            'border-w-bs': [{ 'border-bs': scaleBorderSideWidth() }],
             /**
              * Border Width Block End
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-be': [{ 'border-be': scaleBorderWidth() }],
+            'border-w-be': [{ 'border-be': scaleBorderSideWidth() }],
             /**
              * Border Width Top
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-t': [{ 'border-t': scaleBorderWidth() }],
+            'border-w-t': [{ 'border-t': scaleBorderSideWidth() }],
             /**
              * Border Width Right
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-r': [{ 'border-r': scaleBorderWidth() }],
+            'border-w-r': [{ 'border-r': scaleBorderSideWidth() }],
             /**
              * Border Width Bottom
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-b': [{ 'border-b': scaleBorderWidth() }],
+            'border-w-b': [{ 'border-b': scaleBorderSideWidth() }],
             /**
              * Border Width Left
              * @see https://tailwindcss.com/docs/border-width
              */
-            'border-w-l': [{ 'border-l': scaleBorderWidth() }],
+            'border-w-l': [{ 'border-l': scaleBorderSideWidth() }],
             /**
              * Divide Width X
              * @see https://tailwindcss.com/docs/border-width#between-children

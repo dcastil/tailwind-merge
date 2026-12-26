@@ -8,6 +8,7 @@ const {
     isArbitraryFamilyName,
     isArbitraryImage,
     isArbitraryLength,
+    isArbitraryLineWidth,
     isArbitraryMaskPosition,
     isArbitraryNumber,
     isArbitraryPosition,
@@ -18,6 +19,7 @@ const {
     isArbitraryVariableFamilyName,
     isArbitraryVariableImage,
     isArbitraryVariableLength,
+    isArbitraryVariableLineWidth,
     isArbitraryVariableMaskPosition,
     isArbitraryVariablePosition,
     isArbitraryVariableShadow,
@@ -141,6 +143,25 @@ test('isArbitraryNumber', () => {
     expect(isArbitraryNumber('[black]')).toBe(false)
     expect(isArbitraryNumber('black')).toBe(false)
     expect(isArbitraryNumber('450')).toBe(false)
+})
+
+test('isArbitraryLineWidth', () => {
+    expect(isArbitraryLineWidth('[thin]')).toBe(true)
+    expect(isArbitraryLineWidth('[medium]')).toBe(true)
+    expect(isArbitraryLineWidth('[thick]')).toBe(true)
+    expect(isArbitraryLineWidth('[2px]')).toBe(true)
+    expect(isArbitraryLineWidth('[length:var(--w)]')).toBe(true)
+    expect(isArbitraryLineWidth('[line-width:var(--w)]')).toBe(true)
+    expect(isArbitraryLineWidth('[color:var(--w)]')).toBe(false)
+    expect(isArbitraryLineWidth('[mediumblue]')).toBe(false)
+    expect(isArbitraryLength('[thin]')).toBe(false)
+})
+
+test('isArbitraryVariableLineWidth', () => {
+    expect(isArbitraryVariableLineWidth('(length:--w)')).toBe(true)
+    expect(isArbitraryVariableLineWidth('(line-width:--w)')).toBe(true)
+    expect(isArbitraryVariableLineWidth('(color:--w)')).toBe(false)
+    expect(isArbitraryVariableLineWidth('(--w)')).toBe(false)
 })
 
 test('isArbitraryMaskPosition', () => {
