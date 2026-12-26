@@ -133,6 +133,31 @@ test('handles ambiguous arbitrary values correctly', () => {
     )
 })
 
+test('keeps literal font families separate from font weights', () => {
+    expect(twMerge("font-bold font-['Open_Sans']")).toBe("font-bold font-['Open_Sans']")
+    expect(twMerge('font-[Inter] font-[600]')).toBe('font-[Inter] font-[600]')
+    expect(twMerge('font-serif font-[600_]')).toBe('font-serif font-[600_]')
+    expect(twMerge('font-[600_] font-serif')).toBe('font-[600_] font-serif')
+    expect(twMerge('font-serif font-[Open_Sans]')).toBe('font-[Open_Sans]')
+    expect(twMerge('font-["Open_Sans"] font-sans')).toBe('font-sans')
+    expect(twMerge('font-[Inter] font-[var(--weight)]')).toBe('font-[Inter] font-[var(--weight)]')
+})
+
+test.each([
+    'normal',
+    'bold',
+    'bolder',
+    'lighter',
+    'theme(fontFamily.mono)',
+    '--theme(--font-mono)',
+    'env(app-font,serif)',
+])('treats font-[%s] as a font family', (value) => {
+    const family = `font-[${value}]`
+    expect(twMerge('font-bold', family)).toBe(`font-bold ${family}`)
+    expect(twMerge(family, 'font-bold')).toBe(`${family} font-bold`)
+    expect(twMerge('font-serif', family)).toBe(family)
+})
+
 test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)')).toBe(
         'bg-(--other-red) bg-(position:-my-pos)',
