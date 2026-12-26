@@ -194,9 +194,15 @@ test('isArbitraryShadow', () => {
     expect(isArbitraryShadow('[0.5rem_-0_#123456]')).toBe(true)
     expect(isArbitraryShadow('[0.5rem_-0.005vh_#123456]')).toBe(true)
     expect(isArbitraryShadow('[0.5rem_-0.005vh]')).toBe(true)
+    expect(isArbitraryShadow('[var(--shadow)]')).toBe(true)
+    expect(isArbitraryShadow('[var(--ring),0_1px_2px_red]')).toBe(true)
+    expect(isArbitraryShadow('[0_var(--offset)_4px_red]')).toBe(true)
+    expect(isArbitraryShadow('[none]')).toBe(true)
 
     expect(isArbitraryShadow('[rgba(5,5,5,5)]')).toBe(false)
     expect(isArbitraryShadow('[#00f]')).toBe(false)
+    expect(isArbitraryShadow('[color-mix(in_oklab,red,blue)]')).toBe(false)
+    expect(isArbitraryShadow('[color:var(--color)]')).toBe(false)
     expect(isArbitraryShadow('[something-else]')).toBe(false)
 })
 

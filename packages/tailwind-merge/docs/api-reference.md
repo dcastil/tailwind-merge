@@ -376,7 +376,7 @@ These validators check arbitrary values (values in square brackets `[...]`):
 | `isArbitraryMaskPosition` | Checks for lengths, numbers, angles, non-color functions, or any label except `color:`    | `[20px]`, `[.25turn]`, `[var(--position)]`                                 | Mask gradient stop positions      |
 | `isArbitrarySize`         | Checks for `size:` labeled values                                                         | `[size:200px_100px]`                                                       | Background-size                   |
 | `isArbitraryImage`        | Checks for image-like values (starts with `image:`, `url:`, `linear-gradient(`, etc.)     | `[url('/path.png')]`, `[image:var(--img)]`                                 | Background-image                  |
-| `isArbitraryShadow`       | Checks for shadow patterns (two lengths separated by underscore, optionally with `inset`) | `[0_35px_60px_-15px_rgba(0,0,0,0.3)]`, `[inset_0_4px_8px_rgba(0,0,0,0.1)]` | Box-shadow, text-shadow           |
+| `isArbitraryShadow`       | Checks for `shadow:` labeled values, `none`, and unlabeled values which are not one color | `[0_35px_60px_-15px_rgba(0,0,0,0.3)]`, `[inset_0_4px_8px_rgba(0,0,0,0.1)]` | Box-shadow, text-shadow           |
 
 ### Arbitrary Variable Validators
 

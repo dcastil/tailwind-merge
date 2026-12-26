@@ -11,8 +11,6 @@ const colorFunctionRegex =
     /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i
 const maskPositionRegex =
     /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i
-// Shadow always begins with x and y offset separated by underscore optionally prepended by inset
-const shadowRegex = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/
 const imageRegex =
     /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/
 
@@ -41,7 +39,9 @@ const isMaskPosition = (value: string) =>
 
 const isNever = () => false
 
-const isShadow = (value: string) => shadowRegex.test(value)
+// Tailwind treats every unlabeled value that isn't a color as a shadow, including `var(--shadow)`. Single words other than `none` are left out because they could be named colors.
+const isShadow = (value: string) =>
+    value === 'none' || (/[_(]/.test(value) && !colorFunctionRegex.test(value))
 
 const isImage = (value: string) => imageRegex.test(value)
 

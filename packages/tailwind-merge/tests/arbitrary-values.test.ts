@@ -142,6 +142,16 @@ test('handles arbitrary custom properties correctly', () => {
             'shadow-xs shadow-(shadow:--something) shadow-red shadow-(--some-other-shadow) shadow-(color:--some-color)',
         ),
     ).toBe('shadow-(--some-other-shadow) shadow-(color:--some-color)')
+    expect(twMerge('shadow-lg shadow-red-500 shadow-[var(--shadow)]')).toBe(
+        'shadow-red-500 shadow-[var(--shadow)]',
+    )
+    expect(twMerge('shadow-[0_var(--offset)_4px_red] shadow-none')).toBe('shadow-none')
+    expect(twMerge('inset-shadow-sm inset-shadow-[var(--shadow)]')).toBe(
+        'inset-shadow-[var(--shadow)]',
+    )
+    expect(twMerge('drop-shadow-lg drop-shadow-[var(--shadow)]')).toBe(
+        'drop-shadow-[var(--shadow)]',
+    )
     expect(twMerge('font-(--a) font-(--b)')).toBe('font-(--b)')
     expect(twMerge('font-(weight:--a) font-(--b)')).toBe('font-(--b)')
     expect(twMerge('font-(family-name:--a) font-(--b)')).toBe('font-(family-name:--a) font-(--b)')
