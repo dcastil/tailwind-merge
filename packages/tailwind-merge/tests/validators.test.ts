@@ -186,6 +186,10 @@ test('isArbitraryPosition', () => {
 })
 
 test('isArbitraryShadow', () => {
+    expect(isArbitraryShadow('[0_calc(var(--gap)*2)_8px]')).toBe(true)
+    expect(isArbitraryShadow('[inset_clamp(1px,2vw,4px)_max(2px,1vw)]')).toBe(true)
+    expect(isArbitraryShadow('[--spacing(2)_0]')).toBe(true)
+    expect(isArbitraryShadow('[rgb(0_0_0/50%)]')).toBe(false)
     expect(isArbitraryShadow('[0_35px_60px_-15px_rgba(0,0,0,0.3)]')).toBe(true)
     expect(isArbitraryShadow('[inset_0_1px_0,inset_0_-1px_0]')).toBe(true)
     expect(isArbitraryShadow('[0_0_#00f]')).toBe(true)
