@@ -11,8 +11,10 @@ const colorFunctionRegex =
     /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i
 const maskPositionRegex =
     /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i
-// Shadow always begins with x and y offset separated by underscore optionally prepended by inset
-const shadowRegex = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/
+// Shadow always begins with x and y offset separated by underscore optionally prepended by inset.
+// Each offset is a length or a function that returns one, like a calculation.
+const shadowRegex =
+    /^(?:inset_)?(?:-?(?:(?:\d*\.)?\d+[a-z]+|0)|(?:calc|min|max|clamp|--spacing)\(.+\))_(?:-?(?:(?:\d*\.)?\d+[a-z]+|0)|(?:calc|min|max|clamp|--spacing)\(.+\))/
 const imageRegex =
     /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/
 

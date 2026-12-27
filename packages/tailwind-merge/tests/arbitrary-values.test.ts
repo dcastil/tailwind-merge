@@ -29,6 +29,14 @@ test('handles simple conflicts with arbitrary values correctly', () => {
     expect(twMerge('text-[0.5px] text-(--my-0)')).toBe('text-[0.5px] text-(--my-0)')
 })
 
+test('merges calculated shadow offsets independently of shadow colors', () => {
+    const shadow = 'shadow-[0_calc(var(--gap)*2)_8px]'
+    expect(twMerge(shadow, 'shadow-red-500')).toBe(shadow + ' shadow-red-500')
+    expect(twMerge('shadow-red-500', shadow)).toBe('shadow-red-500 ' + shadow)
+    expect(twMerge('shadow-md', shadow)).toBe(shadow)
+    expect(twMerge('shadow-[min(2vw,8px)_0_4px]', 'shadow-md')).toBe('shadow-md')
+})
+
 test('handles quarter-millimeter lengths correctly', () => {
     expect(twMerge('text-[1Q] text-red-500')).toBe('text-[1Q] text-red-500')
     expect(twMerge('text-red-500 text-[1Q]')).toBe('text-red-500 text-[1Q]')
