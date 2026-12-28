@@ -79,6 +79,8 @@ twMerge('font-[family-name:var(--family)] font-[var(--weight)]')
 
 ### Arbitrary `background-position` and `background-size` classes
 
+Size keywords (`cover`, `contain` and `auto`) and pairs such as `bg-[auto_100%]` or `mask-[24px_auto]` are recognized without a label.
+
 When using a class like `bg-[30%_30%]`, tailwind-merge can't determine whether the class is a `background-position` or `background-size` class.
 
 ```ts

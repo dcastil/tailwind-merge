@@ -35,6 +35,21 @@ const isLengthOnly = (value: string) =>
     (lengthUnitRegex.test(value) || fontRelativeLengthRegex.test(value)) &&
     !colorFunctionRegex.test(value)
 
+// A bare length can also be a position. An auto axis makes the size unambiguous.
+const isSize = (value: string) => {
+    if (value === 'cover' || value === 'contain' || value === 'auto' || value === 'auto_auto') {
+        return true
+    }
+
+    const dimension = value.startsWith('auto_')
+        ? value.slice(5)
+        : value.endsWith('_auto')
+          ? value.slice(0, -5)
+          : ''
+
+    return /^([0-9]*\.)?[0-9]+(%|[a-zA-Z]+)$/.test(dimension) && isLengthOnly(dimension)
+}
+
 const isMaskPosition = (value: string) =>
     // Mask stops default to positions for variables and non-color CSS functions, including angles, so color functions need to be excluded explicitly.
     maskPositionRegex.test(value) && !colorFunctionRegex.test(value)
@@ -54,7 +69,7 @@ export const isNamedContainerQuery = (value: string) =>
         (value[11] === 's' && value[16] !== undefined && value.startsWith('-size/', 10)) ||
         (value[11] === 'n' && value[18] !== undefined && value.startsWith('-normal/', 10)))
 
-export const isArbitrarySize = (value: string) => getIsArbitraryValue(value, isLabelSize, isNever)
+export const isArbitrarySize = (value: string) => getIsArbitraryValue(value, isLabelSize, isSize)
 
 export const isArbitraryValue = (value: string) => arbitraryValueRegex.test(value)
 

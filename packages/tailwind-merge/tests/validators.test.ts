@@ -214,6 +214,13 @@ test('isArbitraryWeight', () => {
 })
 
 test('isArbitrarySize', () => {
+    expect(isArbitrarySize('[contain]')).toBe(true)
+    expect(isArbitrarySize('[auto]')).toBe(true)
+    expect(isArbitrarySize('[auto_auto]')).toBe(true)
+    expect(isArbitrarySize('[auto_2rem]')).toBe(true)
+    expect(isArbitrarySize('[50%_auto]')).toBe(true)
+    expect(isArbitrarySize('[auto_red]')).toBe(false)
+    expect(isArbitrarySize('[color:auto]')).toBe(false)
     expect(isArbitrarySize('[size:2px]')).toBe(true)
     expect(isArbitrarySize('[size:bla]')).toBe(true)
     expect(isArbitrarySize('[length:bla]')).toBe(true)
