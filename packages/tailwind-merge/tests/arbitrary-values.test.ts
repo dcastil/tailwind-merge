@@ -95,6 +95,14 @@ test('handles complex arbitrary value conflicts correctly', () => {
     expect(twMerge('line-clamp-2 line-clamp-[var(--lines)]')).toBe('line-clamp-[var(--lines)]')
 })
 
+test('recognizes unambiguous background and mask sizes without labels', () => {
+    expect(twMerge('bg-red-500 bg-cover bg-[auto_100%]')).toBe('bg-red-500 bg-[auto_100%]')
+    expect(twMerge('bg-[24px_auto] bg-center bg-contain')).toBe('bg-center bg-contain')
+    expect(twMerge('mask-cover mask-[100%_auto]')).toBe('mask-[100%_auto]')
+    expect(twMerge('bg-[cover] bg-auto')).toBe('bg-auto')
+    expect(twMerge('bg-[30%_30%] bg-cover')).toBe('bg-[30%_30%] bg-cover')
+})
+
 test('handles ambiguous arbitrary values correctly', () => {
     expect(twMerge('mt-2 mt-[calc(theme(fontSize.4xl)/1.125)]')).toBe(
         'mt-[calc(theme(fontSize.4xl)/1.125)]',
