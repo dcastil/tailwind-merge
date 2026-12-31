@@ -133,6 +133,20 @@ test('handles ambiguous arbitrary values correctly', () => {
     )
 })
 
+test('merges generic font families without removing font weights', () => {
+    expect(twMerge('font-sans font-bold font-[generic-name:serif]')).toBe(
+        'font-bold font-[generic-name:serif]',
+    )
+    expect(twMerge('font-[generic-name:serif] font-mono')).toBe('font-mono')
+    expect(twMerge('font-[generic-name:var(--a)] font-[var(--b)]')).toBe(
+        'font-[generic-name:var(--a)] font-[var(--b)]',
+    )
+    expect(twMerge('font-(generic-name:--my-font) font-bold font-mono')).toBe('font-bold font-mono')
+    expect(twMerge('font-[family-name:Inter] font-(--weight) font-(generic-name:--font)')).toBe(
+        'font-(--weight) font-(generic-name:--font)',
+    )
+})
+
 test('handles arbitrary custom properties correctly', () => {
     expect(twMerge('bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)')).toBe(
         'bg-(--other-red) bg-(position:-my-pos)',

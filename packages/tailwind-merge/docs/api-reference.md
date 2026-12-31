@@ -371,7 +371,7 @@ These validators check arbitrary values (values in square brackets `[...]`):
 | `isArbitraryLength`       | Checks for arbitrary length values                                                        | `[3%]`, `[4px]`, `[length:var(--my-var)]`                                  | Width, height, spacing            |
 | `isArbitraryNumber`       | Checks for arbitrary numbers or `number:` labeled values                                  | `[450]`, `[number:var(--value)]`                                           | Font-weight, z-index              |
 | `isArbitraryWeight`       | Checks for arbitrary font weight values or `weight:`/`number:` labeled values             | `[400]`, `[bold]`, `[weight:var(--fw)]`                                    | Font-weight                       |
-| `isArbitraryFamilyName`   | Checks for `family-name:` labeled values                                                  | `[family-name:Open_Sans]`                                                  | Font-family                       |
+| `isArbitraryFamilyName`   | Checks for `family-name:` or `generic-name:` labeled values                               | `[family-name:Open_Sans]`, `[generic-name:serif]`                          | Font-family                       |
 | `isArbitraryPosition`     | Checks for `position:` labeled values                                                     | `[position:200px_100px]`                                                   | Background-position               |
 | `isArbitraryMaskPosition` | Checks for lengths, numbers, angles, non-color functions, or any label except `color:`    | `[20px]`, `[.25turn]`, `[var(--position)]`                                 | Mask gradient stop positions      |
 | `isArbitrarySize`         | Checks for `size:` labeled values                                                         | `[size:200px_100px]`                                                       | Background-size                   |
@@ -390,7 +390,7 @@ These validators check arbitrary CSS variables (values in parentheses `(...)`):
 | `isArbitraryVariablePosition`     | Checks for variables with `position` label                        | `(position:--my-position)`              | Position properties          |
 | `isArbitraryVariableMaskPosition` | Checks for variables with any label except `color`, or no label   | `(length:--my-stop)`, `(--my-stop)`     | Mask gradient stop positions |
 | `isArbitraryVariableImage`        | Checks for variables with `image` or `url` label                  | `(image:--my-image)`                    | Image properties             |
-| `isArbitraryVariableFamilyName`   | Checks for variables with `family-name` label                     | `(family-name:--my-font)`               | Font-family                  |
+| `isArbitraryVariableFamilyName`   | Checks for variables with `family-name` or `generic-name` label   | `(family-name:--my-font)`               | Font-family                  |
 | `isArbitraryVariableWeight`       | Checks for variables with `weight` or `number` label, or no label | `(weight:--my-fw)`, `(--my-weight)`     | Font-weight                  |
 | `isArbitraryVariableShadow`       | Checks for variables with `shadow` label or no label              | `(shadow:--my-shadow)`, `(--my-shadow)` | Shadow properties            |
 

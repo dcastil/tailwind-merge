@@ -156,7 +156,7 @@ const isLabelMaskPosition = (label: string) => label !== 'color'
 
 const isLabelNumber = (label: string) => label === 'number'
 
-const isLabelFamilyName = (label: string) => label === 'family-name'
+const isLabelFamilyName = (label: string) => label === 'family-name' || label === 'generic-name'
 
 const isLabelWeight = (label: string) => label === 'number' || label === 'weight'
 

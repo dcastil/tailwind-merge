@@ -76,6 +76,8 @@ test('isNamedContainerQuery', () => {
 test('isArbitraryFamilyName', () => {
     expect(isArbitraryFamilyName('[family-name:Open_Sans]')).toBe(true)
     expect(isArbitraryFamilyName('[family-name:var(--my-font)]')).toBe(true)
+    expect(isArbitraryFamilyName('[generic-name:serif]')).toBe(true)
+    expect(isArbitraryFamilyName('[generic-name:var(--my-font)]')).toBe(true)
 
     expect(isArbitraryFamilyName('[Open_Sans]')).toBe(false)
     expect(isArbitraryFamilyName('[number:400]')).toBe(false)
@@ -209,6 +211,7 @@ test('isArbitraryWeight', () => {
     expect(isArbitraryWeight('[bold]')).toBe(true)
 
     expect(isArbitraryWeight('[family-name:test]')).toBe(false)
+    expect(isArbitraryWeight('[generic-name:serif]')).toBe(false)
     expect(isArbitraryWeight('weight:400')).toBe(false)
     expect(isArbitraryWeight('(weight:400)')).toBe(false)
 })
@@ -255,6 +258,7 @@ test('isArbitraryVariable', () => {
 
 test('isArbitraryVariableFamilyName', () => {
     expect(isArbitraryVariableFamilyName('(family-name:test)')).toBe(true)
+    expect(isArbitraryVariableFamilyName('(generic-name:--my-font)')).toBe(true)
 
     expect(isArbitraryVariableFamilyName('(other:test)')).toBe(false)
     expect(isArbitraryVariableFamilyName('(test)')).toBe(false)
@@ -322,6 +326,7 @@ test('isArbitraryVariableWeight', () => {
     expect(isArbitraryVariableWeight('(--my-weight)')).toBe(true)
 
     expect(isArbitraryVariableWeight('(other:test)')).toBe(false)
+    expect(isArbitraryVariableWeight('(generic-name:--my-font)')).toBe(false)
     expect(isArbitraryVariableWeight('weight:test')).toBe(false)
     expect(isArbitraryVariableWeight('[weight:test]')).toBe(false)
 })
