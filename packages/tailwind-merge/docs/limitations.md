@@ -62,7 +62,7 @@ twMerge('font-(family-name:--my-family) font-(--my-weight)')
 
 Required labels:
 
-- `font-family`: use `family-name:` prefix (e.g., `font-(family-name:--my-font)`)
+- `font-family`: use `family-name:` or `generic-name:` prefix (e.g., `font-(family-name:--my-font)`, `font-(generic-name:--my-font)`)
 - `font-weight`: no label needed, but you can use `weight:` or `number:` for clarity (e.g., `font-(weight:--my-weight)`)
 
 The same applies to arbitrary values with square brackets:
