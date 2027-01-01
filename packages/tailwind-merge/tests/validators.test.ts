@@ -113,6 +113,8 @@ test('isArbitraryLength', () => {
     expect(isArbitraryLength('[50vw]')).toBe(true)
     expect(isArbitraryLength('[56vh]')).toBe(true)
     expect(isArbitraryLength('[length:var(--arbitrary)]')).toBe(true)
+    expect(isArbitraryLength('[length:var(--size,1rem)]')).toBe(true)
+    expect(isArbitraryLength('[calc(var(--size)+1px)]')).toBe(true)
 
     expect(isArbitraryLength('1')).toBe(false)
     expect(isArbitraryLength('3px')).toBe(false)
@@ -124,6 +126,7 @@ test('isArbitraryLength', () => {
     expect(isArbitraryLength('[-1*--spacing(4)]')).toBe(false)
     expect(isArbitraryLength('[var(--1ic)]')).toBe(false)
     expect(isArbitraryLength('[var(--1icon)]')).toBe(false)
+    expect(isArbitraryLength('[var(--brand,hsl(0_70%_50%))]')).toBe(false)
     expect(isArbitraryLength('[color(display-p3_1_0_0/50%)]')).toBe(false)
     expect(isArbitraryLength('[light-dark(white,rgb(0_0_0/50%))]')).toBe(false)
     expect(isArbitraryLength('[contrast-color(hsl(0_0%_0%))]')).toBe(false)

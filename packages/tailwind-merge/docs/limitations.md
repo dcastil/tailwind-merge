@@ -113,6 +113,8 @@ twMerge('text-[theme(myCustomScale.value)] text-lg')
 twMerge('text-[length:theme(myCustomScale.value)] text-lg') // → 'text-lg'
 ```
 
+Like Tailwind CSS, tailwind-merge doesn't infer a font size from the fallback inside `var()`. For example, `text-[var(--brand,hsl(0_70%_50%))]` sets the color and keeps `text-sm`. To set a font size with a fallback, use `text-[length:var(--size,1rem)]`.
+
 ## Arbitrary properties don't merge with standard classes
 
 tailwind-merge does not resolve conflicts between arbitrary properties and their matching Tailwind classes to keep bundle size small.
