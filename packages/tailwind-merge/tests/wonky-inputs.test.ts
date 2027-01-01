@@ -15,3 +15,10 @@ test('handles wonky inputs', () => {
         'block px-2 py-4',
     )
 })
+
+test('does not split classes on non-ASCII whitespace', () => {
+    // U+3000 and U+00A0 are not HTML class separators, so they stay inside the class
+    expect(twMerge("before:content-['\u5e8f\u3000\u7ae0']")).toBe("before:content-['\u5e8f\u3000\u7ae0']")
+    expect(twMerge("before:content-['a\u00a0b'] block")).toBe("before:content-['a\u00a0b'] block")
+    expect(twMerge('block\fpx-2\tpy-4')).toBe('block px-2 py-4')
+})

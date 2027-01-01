@@ -1,7 +1,9 @@
 import { ConfigUtils } from './config-utils'
 import { IMPORTANT_MODIFIER } from './parse-class-name'
 
-const SPLIT_CLASSES_REGEX = /\s+/
+// HTML separates classes on ASCII whitespace only, so other Unicode spaces
+// (e.g. U+00A0, U+3000) can be part of a class name and must not split it
+const CLASS_NAME_REGEX = /[^\t\n\f\r ]+/g
 
 export const mergeClassList = (classList: string, configUtils: ConfigUtils) => {
     const {
@@ -20,7 +22,11 @@ export const mergeClassList = (classList: string, configUtils: ConfigUtils) => {
      * @example 'md:!pr'
      */
     const classGroupsInConflict: string[] = []
-    const classNames = classList.trim().split(SPLIT_CLASSES_REGEX)
+    const classNames = classList.match(CLASS_NAME_REGEX)
+
+    if (!classNames) {
+        return ''
+    }
 
     let result = ''
 
