@@ -77,6 +77,7 @@ The hot paths are `src/lib/merge-classlist.ts` and `src/lib/class-group-utils.ts
     - `src/lib/validators.ts`
     - `tests/validators.test.ts`
     - Any impacted arbitrary-value tests
+    - Tailwind skips type inference for values starting with `var(`, regardless of the fallback. Keep that check out of `colorFunctionRegex`: unlabeled variables are positions in mask stops, not colors.
 
 ## Testing strategy in this repo
 

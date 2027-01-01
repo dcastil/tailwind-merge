@@ -10,6 +10,16 @@ test('handles color conflicts properly', () => {
     )
 })
 
+test('keeps widths and font sizes when a variable has a color fallback with percentages', () => {
+    const ringColor = 'focus-visible:ring-[var(--ring,oklch(90%_0.2_110))]'
+    expect(twMerge('focus-visible:ring-blue-500/50 focus-visible:ring-[3px]', ringColor)).toBe(
+        `focus-visible:ring-[3px] ${ringColor}`,
+    )
+    const textColor = 'text-[var(--brand,hsl(0_70%_50%))]'
+    expect(twMerge(textColor, 'text-sm')).toBe(`${textColor} text-sm`)
+    expect(twMerge(textColor, 'text-red-500')).toBe('text-red-500')
+})
+
 test('handles color() functions with percentages correctly', () => {
     expect(twMerge('text-sm text-[color(display-p3_1_0_0/50%)]')).toBe(
         'text-sm text-[color(display-p3_1_0_0/50%)]',

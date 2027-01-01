@@ -29,10 +29,10 @@ export const isTshirtSize = (value: string) => tshirtUnitRegex.test(value)
 export const isAny = () => true
 
 const isLengthOnly = (value: string) =>
-    // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
-    // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
-    // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
+    // Like Tailwind, don't infer a type from a variable's name or fallback.
+    !value.startsWith('var(') &&
     (lengthUnitRegex.test(value) || fontRelativeLengthRegex.test(value)) &&
+    // Percentages inside color functions such as hsl() aren't lengths.
     !colorFunctionRegex.test(value)
 
 const isMaskPosition = (value: string) =>
