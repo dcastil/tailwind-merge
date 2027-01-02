@@ -66,8 +66,8 @@
     "dependencies": {
         "@tailwindcss/node": "~4.3.5",
         "@tailwindcss/oxide": "~4.3.5",
-        "enhanced-resolve": "^5.27.0",
-        "postcss": "^8.5.34",
+        "enhanced-resolve": "^5.27.3",
+        "postcss": "^8.5.35",
         "tailwind-merge": "workspace:^"
     },
     "devDependencies": {
@@ -79,7 +79,7 @@
         "tailwindcss": "~4.3.5",
         "tsdown": "catalog:",
         "typescript": "catalog:",
-        "vite": "^8.4.0",
+        "vite": "^8.4.6",
         "vitest": "catalog:"
     }
 }

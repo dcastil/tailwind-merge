@@ -22,8 +22,8 @@
         "tailwindcss": "^4.3.3"
     },
     "dependencies": {
-        "enhanced-resolve": "^5.27.0",
-        "postcss": "^8.5.34"
+        "enhanced-resolve": "^5.27.3",
+        "postcss": "^8.5.35"
     },
     "devDependencies": {
         "@tailwindcss/node": "^4.3.5",

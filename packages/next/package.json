@@ -59,8 +59,8 @@
     "dependencies": {
         "@tailwindcss/node": "~4.3.5",
         "@tailwindcss/oxide": "~4.3.5",
-        "enhanced-resolve": "^5.27.0",
-        "postcss": "^8.5.34",
+        "enhanced-resolve": "^5.27.3",
+        "postcss": "^8.5.35",
         "tailwind-merge": "workspace:^"
     },
     "devDependencies": {
@@ -69,7 +69,7 @@
         "@tailwindcss/postcss": "~4.3.5",
         "@types/node": "catalog:",
         "eslint": "catalog:",
-        "next": "^16.4.6",
+        "next": "^16.5.3",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "tailwindcss": "~4.3.5",
